@@ -1,0 +1,263 @@
+views:
+- title: Home
+  path: home
+  icon: mdi:home
+  type: sections
+  max_columns: 2
+  dense_section_placement: false
+  sections:
+  - type: grid
+    column_span: 2
+    cards:
+    - type: custom:ar-glass-universal-overview
+      mode: header
+      name: Seleziona il nome
+      icon: mdi:home-automation
+      grid_options:
+        columns: full
+        rows: auto
+  - type: grid
+    column_span: 2
+    cards:
+    - type: custom:ar-glass-universal-overview
+      mode: metric
+      name: Qualità dell'aria
+      icon: mdi:air-filter
+      accent: '#34d399'
+      navigation_path: /ar-glass-universal/aria
+      grid_options:
+        columns: 6
+        rows: auto
+    - type: custom:ar-glass-universal-overview
+      mode: metric
+      name: Umidità
+      icon: mdi:water-percent
+      accent: '#7dd3fc'
+      grid_options:
+        columns: 6
+        rows: auto
+    - type: custom:ar-glass-universal-overview
+      mode: metric
+      name: Energia oggi
+      icon: mdi:flash
+      accent: '#34d399'
+      grid_options:
+        columns: 6
+        rows: auto
+    - type: custom:ar-glass-universal-overview
+      mode: metric
+      name: Energia del mese
+      icon: mdi:chart-line
+      accent: '#34d399'
+      navigation_path: /ar-glass-universal/energia
+      grid_options:
+        columns: 6
+        rows: auto
+  - type: grid
+    cards:
+    - type: custom:ar-glass-universal-floorplan
+      image: ''
+      markers: []
+    - type: custom:ar-glass-universal-battery
+      profile: all
+      auto_detect: true
+      display: summary
+      navigation_path: /ar-glass-universal/batterie
+      grid_options:
+        columns: 6
+        rows: auto
+    - type: custom:ar-glass-universal-overview
+      mode: metric
+      name: Centro pulizia
+      icon: mdi:robot-vacuum-variant
+      accent: '#5eead4'
+      navigation_path: /ar-glass-universal/pulizia
+      grid_options:
+        columns: 6
+        rows: auto
+    - type: custom:ar-glass-universal-overview
+      mode: metric
+      name: Sicurezza
+      icon: mdi:shield-home
+      navigation_path: /ar-glass-universal/sicurezza
+      grid_options:
+        columns: full
+        rows: auto
+  - type: grid
+    cards:
+    - type: custom:ar-glass-universal-room
+      profile: living
+      name: Soggiorno
+      controls: []
+      navigation_path: /ar-glass-universal/soggiorno
+      detail: Apri stanza
+    - type: custom:ar-glass-universal-room
+      profile: cucina
+      controls: []
+      navigation_path: /ar-glass-universal/cucina
+      detail: Apri stanza
+    - type: custom:ar-glass-universal-room
+      profile: camera
+      controls: []
+      navigation_path: /ar-glass-universal/camera-da-letto
+      detail: Apri stanza
+    - type: custom:ar-glass-universal-room
+      profile: custom
+      name: Altra stanza
+      controls: []
+      navigation_path: /ar-glass-universal/altra-stanza
+      detail: Apri stanza
+- title: Qualità dell'aria
+  path: aria
+  subview: true
+  type: sections
+  max_columns: 2
+  sections:
+  - type: grid
+    cards:
+    - type: custom:ar-glass-universal-sensor
+      profile: air
+- title: Energia
+  path: energia
+  subview: true
+  type: sections
+  max_columns: 2
+  sections:
+  - type: grid
+    cards:
+    - type: custom:ar-glass-universal-appliance
+      profile: custom
+      name: Consumi
+- title: Centro batterie
+  path: batterie
+  subview: true
+  type: panel
+  cards:
+  - type: custom:ar-glass-universal-battery
+    profile: all
+    display: detail
+    auto_detect: true
+    warning: 50
+    critical: 20
+- title: Centro pulizia
+  path: pulizia
+  subview: true
+  type: sections
+  sections:
+  - type: grid
+    cards:
+    - type: custom:ar-glass-universal-vacuum
+      name: Robot aspirapolvere
+      ecovacs_zones: false
+- title: Centro sicurezza
+  path: sicurezza
+  subview: true
+  type: panel
+  cards:
+  - type: custom:ar-glass-universal-security-wide
+    name: Sicurezza casa
+    blink_snapshot: false
+- title: Soggiorno
+  path: soggiorno
+  icon: mdi:sofa
+  subview: true
+  type: sections
+  max_columns: 2
+  dense_section_placement: false
+  sections:
+  - type: grid
+    column_span: 2
+    cards:
+    - type: custom:ar-glass-universal-overview
+      mode: room_header
+      name: Soggiorno
+      icon: mdi:sofa
+      accent: '#fbbf24'
+      grid_options:
+        columns: full
+        rows: auto
+  - type: grid
+    cards:
+    - type: heading
+      heading: Dispositivi
+- title: Cucina
+  path: cucina
+  icon: mdi:stove
+  subview: true
+  type: sections
+  max_columns: 2
+  dense_section_placement: false
+  sections:
+  - type: grid
+    column_span: 2
+    cards:
+    - type: custom:ar-glass-universal-overview
+      mode: room_header
+      name: Cucina
+      icon: mdi:stove
+      accent: '#fb923c'
+      grid_options:
+        columns: full
+        rows: auto
+  - type: grid
+    cards:
+    - type: heading
+      heading: Dispositivi
+- title: Camera da letto
+  path: camera-da-letto
+  icon: mdi:bed-double
+  subview: true
+  type: sections
+  max_columns: 2
+  dense_section_placement: false
+  sections:
+  - type: grid
+    column_span: 2
+    cards:
+    - type: custom:ar-glass-universal-overview
+      mode: room_header
+      name: Camera da letto
+      icon: mdi:bed-double
+      accent: '#c4b5fd'
+      grid_options:
+        columns: full
+        rows: auto
+  - type: grid
+    cards:
+    - type: heading
+      heading: Dispositivi
+- title: Altra stanza
+  path: altra-stanza
+  icon: mdi:home-outline
+  subview: true
+  type: sections
+  max_columns: 2
+  dense_section_placement: false
+  sections:
+  - type: grid
+    column_span: 2
+    cards:
+    - type: custom:ar-glass-universal-overview
+      mode: room_header
+      name: Altra stanza
+      icon: mdi:home-outline
+      accent: '#7dd3fc'
+      grid_options:
+        columns: full
+        rows: auto
+  - type: grid
+    cards:
+    - type: heading
+      heading: Dispositivi
+- title: Configurazione guidata
+  path: configurazione
+  icon: mdi:cog
+  type: sections
+  max_columns: 1
+  sections:
+  - type: grid
+    cards:
+    - type: custom:ar-glass-universal-setup
+      grid_options:
+        columns: full
+        rows: auto

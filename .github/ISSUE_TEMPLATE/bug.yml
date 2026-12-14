@@ -1,0 +1,21 @@
+name: Beta bug / Bug beta
+description: Report a reproducible issue / Segnala un problema riproducibile
+body:
+  - type: textarea
+    attributes:
+      label: Environment / Ambiente
+      description: Home Assistant version, browser, device, language, AR Glass version.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Steps / Passaggi
+      description: Describe steps, expected and actual result. Redact all private data.
+    validations:
+      required: true
+  - type: checkboxes
+    attributes:
+      label: Privacy
+      options:
+        - label: I removed private URLs, credentials, maps, personal entity names and camera images.
+          required: true

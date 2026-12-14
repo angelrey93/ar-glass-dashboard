@@ -1,0 +1,12 @@
+views:
+  - title: Configurazione
+    path: configurazione
+    type: sections
+    max_columns: 1
+    sections:
+      - type: grid
+        cards:
+          - type: custom:ar-glass-universal-setup
+            grid_options:
+              columns: full
+              rows: auto

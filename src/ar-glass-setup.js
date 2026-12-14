@@ -1,0 +1,663 @@
+(() => {
+  'use strict';
+const tr=globalThis.ARGlassI18n.t;
+
+  const translations={
+  "Leggero": "Light",
+  "Classico": "Classic",
+  "Intenso": "Strong",
+  "Illuminazione": "Lighting",
+  "Dispositivi": "Devices",
+  "Tapparelle": "Covers",
+  "Multimedia": "Media",
+  "Sensori": "Sensors",
+  "Pulizia": "Cleaning",
+  "Comfort": "Comfort",
+  "Altri dispositivi": "Other devices",
+  "Inserisci un URL con almeno un trattino.": "Enter a URL with at least one hyphen.",
+  "Seleziona almeno una stanza.": "Select at least one room.",
+  "Apri stanza": "Open room",
+  "Qualità dell’aria": "Air quality",
+  "Umidità": "Humidity",
+  "Energia oggi": "Energy today",
+  "Energia del mese": "Energy this month",
+  "Consumi": "Consumption",
+  "Energia": "Energy",
+  "Centro batterie": "Battery center",
+  "Centro pulizia": "Cleaning center",
+  "Robot aspirapolvere": "Robot vacuum",
+  "Sicurezza": "Security",
+  "Centro sicurezza": "Security center",
+  "Sicurezza casa": "Home security",
+  "Tapparelle e tende": "Covers and blinds",
+  "Climatizzazione e riscaldamento": "Cooling and heating",
+  "Prese e interruttori": "Plugs and switches",
+  "Interruttori virtuali": "Virtual switches",
+  "Ventilazione": "Ventilation",
+  "Sensori binari": "Binary sensors",
+  "Telecamere": "Cameras",
+  "Allarmi": "Alarms",
+  "Serrature": "Locks",
+  "Pulsanti": "Buttons",
+  "Valori regolabili": "Adjustable values",
+  "Selettori": "Selectors",
+  "Soggiorno": "Living room",
+  "Cucina": "Kitchen",
+  "Camera da letto": "Bedroom",
+  "Cameretta": "Kids’ room",
+  "Studio": "Office",
+  "Corridoio": "Hallway",
+  "Garage": "Garage",
+  "Personalizzato": "Custom",
+  "La mia Smart Home": "My Smart Home",
+  "Nuova stanza": "New room",
+  "Nessuno": "None",
+  "Casa": "Home",
+  "Stanze": "Rooms",
+  "Funzioni": "Features",
+  "Riepilogo": "Review",
+  "Caricamento delle stanze e delle entità…": "Loading rooms and entities…",
+  "Indietro": "Back",
+  "Continua": "Continue",
+  "Inserisci il nome e un URL valido con almeno un trattino.": "Enter a name and a valid URL with at least one hyphen.",
+  "Seleziona almeno una stanza e assegnale un nome.": "Select at least one room and give it a name.",
+  "Configura la tua dashboard personalizzata partendo dalle entità del tuo Home Assistant.": "Build your personalized dashboard from your Home Assistant entities.",
+  "Nome della casa": "Home name",
+  "Verifica della dashboard corrente…": "Checking the current dashboard…",
+  "Destinazione": "Destination",
+  "Utilizza questa dashboard": "Use this dashboard",
+  "Crea una nuova dashboard": "Create a new dashboard",
+  "URL della nuova dashboard": "New dashboard URL",
+  "Dashboard corrente: /": "Current dashboard: /",
+  "Meteo (facoltativo)": "Weather (optional)",
+  "Layout": "Layout",
+  "Bilanciato · tablet e desktop": "Balanced · tablet and desktop",
+  "Ampio · una colonna": "Wide · single column",
+  "Effetto Glass": "Glass effect",
+  "Colore icona della Home": "Home icon color",
+  "Icona Home (MDI)": "Home icon (MDI)",
+  "Aspetto della Smart Home": "Smart Home appearance",
+  "Per sostituire direttamente la procedura guidata, aggiungila come unica card in una dashboard vuota. Da qui puoi creare una nuova dashboard.": "To replace the setup wizard directly, add it as the only card on an empty dashboard. From here you can create a new dashboard.",
+  "Aggiungi le stanze manualmente.": "Add rooms manually.",
+  "Scegli quali stanze includere, poi tocca una stanza per configurare i suoi dispositivi.": "Choose which rooms to include, then tap a room to configure its devices.",
+  "Stanze della casa": "Rooms in your home",
+  "+ Aggiungi": "+ Add",
+  "Includi ": "Include ",
+  "Seleziona almeno una stanza per configurarla.": "Select at least one room to configure it.",
+  "Nome stanza": "Room name",
+  "Profilo grafico": "Visual profile",
+  "Temperatura": "Temperature",
+  "Icona stanza (MDI)": "Room icon (MDI)",
+  "Colore icona": "Icon color",
+  "Colore sfondo": "Background color",
+  "Ripristina colori del profilo": "Reset profile colors",
+  "Aspetto stanza": "Room appearance",
+  "Cerca nome o ID entità": "Search name or entity ID",
+  "Cerca dispositivi": "Search devices",
+  "Categoria dispositivi": "Device category",
+  "Tutte le categorie": "All categories",
+  "Nessun dispositivo selezionato corrisponde ai filtri. Disattiva “Solo selezionati” per cercarne altri.": "No selected devices match the filters. Turn off “Selected only” to find more.",
+  "Nessuna entità trovata.": "No entities found.",
+  "Solo selezionati": "Selected only",
+  "Anche altre aree": "Include other areas",
+  "Scegli i centri da aggiungere alla Home. Puoi configurarli anche in seguito.": "Choose the centers to add to Home. You can configure them later.",
+  "Planimetria": "Floor plan",
+  "Costo oggi": "Cost today",
+  "Costo mese": "Cost this month",
+  "Energia oggi (kWh)": "Energy today (kWh)",
+  "Energia mese (kWh)": "Energy this month (kWh)",
+  "Robot": "Robot",
+  "Allarme": "Alarm",
+  "La procedura guidata verrà sostituita dalle pagine della Smart Home in questa dashboard.": "The setup wizard will be replaced by your Smart Home pages in this dashboard.",
+  "Verrà creata una nuova dashboard.": "A new dashboard will be created.",
+  "Completa configurazione": "Finish setup",
+  "Crea nuova dashboard": "Create dashboard",
+  "Per creare la dashboard è necessario un utente amministratore.": "An administrator account is required to create a dashboard.",
+  "Copia configurazione": "Copy configuration",
+  "Configurazione copiata. Incollala nell’editor grezzo della dashboard di destinazione.": "Configuration copied. Paste it into the raw configuration editor of the destination dashboard.",
+  "Seleziona e copia il testo nel campo sottostante.": "Select and copy the text in the field below.",
+  "Mostra configurazione": "Show configuration",
+  "Completare la configurazione e sostituire la card di configurazione guidata?": "Finish setup and replace the setup wizard card?",
+  "Salvataggio della dashboard…": "Saving dashboard…",
+  "La dashboard contiene altre card o pagine. Scegli “Crea una nuova dashboard” per conservarle.": "The dashboard contains other cards or views. Choose “Create a new dashboard” to keep them.",
+  "Dashboard configurata.": "Dashboard configured.",
+  "Salvataggio non riuscito. La configurazione è disponibile da copiare.": "Save failed. You can copy the configuration.",
+  "Creazione della dashboard…": "Creating dashboard…",
+  "URL già utilizzato. Torna al primo passaggio e scegli un altro URL.": "URL already in use. Return to the first step and choose another URL.",
+  "Dashboard creata, ma il salvataggio non è riuscito. Usa “Copia configurazione” e incolla il contenuto nella nuova dashboard. ": "Dashboard created, but saving failed. Use “Copy configuration” and paste it into the new dashboard. ",
+  "Dashboard creata. Puoi aprirla dalla barra laterale.": "Dashboard created. Open it from the sidebar.",
+  "Apri ": "Open ",
+  "Creazione non riuscita. Puoi usare la configurazione da copiare.": "Creation failed. You can copy the configuration instead.",
+  "Configura AR Glass Dashboard": "Set up AR Glass Dashboard",
+  "{selected} di {total} selezionate": "{selected} of {total} selected",
+  "{n} dispositivi": "{n} devices",
+  "{n} selezionati": "{n} selected",
+  "{n} entità visualizzate": "{n} entities shown",
+  "{n} sottopagine": "{n} subviews"
+};
+  const languageOf=h=>String(h?.locale?.language||h?.language||globalThis.navigator?.language||'en').toLowerCase().startsWith('it')?'it':'en';
+  const translate=(language,key,vars={})=>{const value=language==='it'?key:(translations[key]||key);return value.replace(/\{(\w+)\}/g,(_,k)=>String(vars[k]??''));};
+  const TAG='ar-glass-universal-setup';
+  const prefix='custom:ar-glass-universal-';
+  const profiles={
+    living:['mdi:sofa','#fbbf24'], cucina:['mdi:stove','#fb923c'],
+    camera:['mdi:bed-double','#c4b5fd'], cameretta:['mdi:bed-single','#f9a8d4'],
+    studio:['mdi:desk','#7dd3fc'], corridoio:['mdi:door-open','#6ee7b7'],
+    garage:['mdi:garage','#a5b4fc'], custom:['mdi:home-outline','#7dd3fc']
+  };
+  const profileSurfaces={living:'#3c3020',cucina:'#392a22',camera:'#302743',cameretta:'#39273a',studio:'#20394a',corridoio:'#203b36',garage:'#263047',custom:'#172a3d'};
+  const color=(value,fallback)=>/^#[a-f0-9]{6}$/i.test(value||'')?value:fallback;
+  const glassOptions=[['soft','Leggero'],['classic','Classico'],['strong','Intenso']];
+  const profileOf=name=>{
+    const n=name.toLowerCase();
+    return /soggiorno|living|salone/.test(n)?'living':/cucina|kitchen/.test(n)?'cucina':
+      /cameretta|kids.? room|children.?s room|nursery/.test(n)?'cameretta':/camera|bedroom/.test(n)?'camera':
+      /studio|office/.test(n)?'studio':/ingresso|corridoio|hall/.test(n)?'corridoio':
+      /garage/.test(n)?'garage':'custom';
+  };
+  const domain=id=>String(id||'').split('.')[0];
+  const validId=id=>typeof id==='string'&&/^[a-z0-9_]+\.[a-z0-9_]+$/.test(id);
+  const slug=name=>String(name).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  const grid=(cards,span=1)=>({type:'grid',column_span:span,cards});
+  const view=(title,path,sections,subview=true)=>({title,path,type:'sections',max_columns:2,dense_section_placement:false,...(subview?{subview:true}:{}),sections});
+  const overview=(name,icon,extra={})=>({type:prefix+'overview',name,icon,mode:'metric',grid_options:{columns:6,rows:'auto'},...extra});
+  function deviceCard(id,room,states,t){
+    const d=domain(id),a=states[id]?.attributes||{};
+    const suffix={light:'light',switch:'switch',input_boolean:'switch',cover:'cover',media_player:'media',sensor:'sensor',binary_sensor:'sensor',vacuum:'robot'}[d];
+    let group={light:t('Illuminazione'),switch:t('Dispositivi'),input_boolean:t('Dispositivi'),cover:t('Tapparelle'),media_player:t('Multimedia'),sensor:t('Sensori'),binary_sensor:t('Sensori'),vacuum:t('Pulizia'),climate:'Comfort',fan:'Comfort'}[d]||t('Altri dispositivi');
+    if(d==='climate'){
+      const card={type:prefix+(a.hvac_modes?.some(m=>['cool','dry','fan_only'].includes(m))?'daikin':'thermostat'),entity:id,grid_options:{columns:'full',rows:'auto'}};
+      if(room.temperature)card.room_sensor=room.temperature;
+      return [group,card];
+    }
+    if(!suffix)return [group,{type:'tile',entity:id,grid_options:{columns:6,rows:'auto'},tap_action:{action:'more-info'}}];
+    const size=['light','cover','robot'].includes(suffix)?'full':6;
+    const card={type:prefix+suffix,entity:id,grid_options:{columns:size,rows:'auto'}};
+    if(suffix==='sensor')card.profile='generic';
+    if(suffix==='switch')card.confirm=true;
+    return [group,card];
+  }
+  function buildConfig(model,states={}){
+    const t=key=>translate(model.language==='en'?'en':'it',key);
+    const root=model.path;
+    const wideCards=model.layout==='wide';
+    const glass=glassOptions.some(([key])=>key===model.glass)?model.glass:'classic';
+    const homeAccent=color(model.homeAccent,'#7dd3fc');
+    if(!/^[a-z0-9]+(?:-[a-z0-9]+)+$/.test(root))throw Error(t('Inserisci un URL con almeno un trattino.'));
+    const selected=model.rooms.filter(r=>r.selected&&r.name.trim());
+    if(!selected.length)throw Error(t('Seleziona almeno una stanza.'));
+    const names=new Set(['home','aria','energia','batterie','pulizia','sicurezza','configurazione']);
+    const pages=[],roomCards=[],metrics=[],extras=[];
+    for(const room of selected){
+      const base=slug(room.name)||'stanza';
+      let path=base,n=2;
+      while(names.has(path))path=base+'-'+n++;
+      names.add(path);
+      const p=profiles[room.profile]||profiles.custom;
+      const ids=[...new Set((room.entities||[]).filter(validId))];
+      const firstLight=ids.find(id=>domain(id)==='light');
+      const climate=ids.find(id=>domain(id)==='climate');
+      const icon=room.icon||p[0],accent=color(room.accent,p[1]);
+      const surface=color(room.surface,profileSurfaces[room.profile]||profileSurfaces.custom);
+      const compact={type:prefix+'room',profile:room.profile||'custom',name:room.name.trim(),icon,accent,surface,glass,detail:t('Apri stanza'),
+        navigation_path:'/'+root+'/'+path,controls:ids,grid_options:{columns:wideCards?'full':6,rows:'auto'}};
+      if(room.temperature)compact.temperature_entity=room.temperature;
+      if(room.humidity)compact.humidity_entity=room.humidity;
+      if(firstLight)compact.light_entity=firstLight;
+      if(climate)compact.climate_entity=climate;
+      roomCards.push(compact);
+      const header=overview(room.name.trim(),icon,{mode:'room_header',accent,surface,glass,grid_options:{columns:'full',rows:'auto'}});
+      if(room.temperature)header.entity=room.temperature;
+      const groups=new Map();
+      for(const id of [...new Set([...ids,room.humidity].filter(validId))]){
+        const [group,card]=deviceCard(id,room,states,t);
+        if(!groups.has(group))groups.set(group,[]);
+        groups.get(group).push(card);
+      }
+      pages.push(view(room.name.trim(),path,[grid([header],2),...[...groups].map(([heading,cards])=>grid([{type:'heading',heading},...cards])),...(!groups.size?[grid([{type:'heading',heading:t('Dispositivi')}])]:[])]));
+    }
+    const f=model.features;
+    if(f.air){
+      if(model.air)metrics.push(overview(t("Qualità dell’aria"),'mdi:air-filter',{entity:model.air,accent:'#34d399',navigation_path:'/'+root+'/aria'}));
+      if(model.humidity)metrics.push(overview(t('Umidità'),'mdi:water-percent',{entity:model.humidity}));
+      const card={type:prefix+'sensor',profile:'air',...Object.fromEntries([['air_entity',model.air],['humidity_entity',model.humidity],['pm_entity',model.pm],['tvoc_entity',model.tvoc]].filter(([,id])=>validId(id)))};
+      if(metrics.length===0)metrics.push(overview(t("Qualità dell’aria"),'mdi:air-filter',{navigation_path:'/'+root+'/aria'}));
+      pages.push(view(t("Qualità dell’aria"),'aria',[grid([card])]));
+    }
+    if(f.energy){
+      for(const [name,id,icon] of [[t('Energia oggi'),model.energyDay,'mdi:flash'],[t('Energia del mese'),model.energyMonth,'mdi:chart-line']]){
+        metrics.push(overview(name,icon,{...(validId(id)?{entity:id}:{}),accent:'#34d399',navigation_path:'/'+root+'/energia'}));
+      }
+      const card={type:prefix+'appliance',profile:'custom',name:t('Consumi'),hide_week:true,hide_year:true};
+      for(const [key,id] of [['giorno_eur',model.energyDay],['mese_eur',model.energyMonth],['giorno_kwh',model.energyDayKwh],['mese_kwh',model.energyMonthKwh]])if(validId(id))card[key]=id;
+      pages.push(view(t('Energia'),'energia',[grid([card])]));
+    }
+    if(f.floorplan)extras.push({type:prefix+'floorplan',image:'',markers:[]});
+    if(f.battery){
+      extras.push({type:prefix+'battery',profile:'all',display:'summary',auto_detect:true,navigation_path:'/'+root+'/batterie',grid_options:{columns:6,rows:'auto'}});
+      pages.push({title:t('Centro batterie'),path:'batterie',subview:true,type:'panel',cards:[{type:prefix+'battery',profile:'all',display:'detail',auto_detect:true,warning:50,critical:20}]});
+    }
+    if(f.robot){
+      const fields=validId(model.robot)?{entity:model.robot}:{};
+      extras.push(overview(t('Centro pulizia'),'mdi:robot-vacuum-variant',{...fields,navigation_path:'/'+root+'/pulizia',accent:'#5eead4'}));
+      pages.push(view(t('Centro pulizia'),'pulizia',[grid([{type:prefix+'vacuum',name:t('Robot aspirapolvere'),...fields,ecovacs_zones:false}])]));
+    }
+    if(f.security){
+      extras.push(overview(t('Sicurezza'),'mdi:shield-home',{...(validId(model.alarm)?{entity:model.alarm}:{}),navigation_path:'/'+root+'/sicurezza'}));
+      pages.push({title:t('Centro sicurezza'),path:'sicurezza',subview:true,type:'panel',cards:[{type:prefix+'security-wide',name:t('Sicurezza casa'),...(validId(model.alarm)?{ring:model.alarm}:{}),blink_snapshot:false}]});
+    }
+    const header=overview(model.name.trim()||'Smart Home',model.homeIcon||'mdi:home-automation',{mode:'header',accent:homeAccent,glass,...(validId(model.weather)?{entity:model.weather}:{}),grid_options:{columns:'full',rows:'auto'}});
+    const sections=[grid([header],2),...(metrics.length?[grid(metrics,2)]:[]),...(extras.length?[grid(extras)]:[]),grid(roomCards,extras.length?1:2)];
+    const result={views:[view('Home','home',sections,false),...pages]};
+    for(const page of result.views){
+      if(page.type!=='sections')continue;
+      if(wideCards)page.max_columns=1;
+      for(const section of page.sections||[]){
+        if(wideCards)section.column_span=1;
+        for(const card of section.cards||[]){
+          if(card.type===prefix+'overview'||card.type===prefix+'room')card.glass=glass;
+          if(wideCards&&card.grid_options)card.grid_options.columns='full';
+        }
+      }
+    }
+    return result;
+  }
+
+  const create=(tag,text)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e;};
+  function wizardOnly(config){
+    const views=config?.views;
+    if(!Array.isArray(views)||views.length!==1)return false;
+    const v=views[0];
+    if(v.badges?.length||v.header?.card||v.footer?.card)return false;
+    const cards=[...(v.cards||[]),...(v.sections||[]).flatMap(section=>section.cards||[])];
+    // A Sections dashboard can contain an automatically generated section heading.
+    const content=cards.filter(card=>card.type!=='heading');
+    return content.length===1&&content[0].type===prefix+'setup';
+  }
+  const controls=new Set(['light','cover','climate','switch','fan','media_player','vacuum','input_boolean']);
+  const categories={
+    light:'Illuminazione',cover:'Tapparelle e tende',climate:'Climatizzazione e riscaldamento',
+    switch:'Prese e interruttori',input_boolean:'Interruttori virtuali',fan:'Ventilazione',
+    media_player:'Multimedia',vacuum:'Pulizia',sensor:'Sensori',binary_sensor:'Sensori binari',
+    camera:'Telecamere',alarm_control_panel:'Allarmi',lock:'Serrature',button:'Pulsanti',
+    number:'Valori regolabili',select:'Selettori'
+  };
+  const profileNames={living:'Soggiorno',cucina:'Cucina',camera:'Camera da letto',cameretta:'Cameretta',
+    studio:'Studio',corridoio:'Corridoio',garage:'Garage',custom:'Personalizzato'};
+  class Setup extends HTMLElement {
+    static getStubConfig(){return {};}
+    static getConfigForm(){return {schema:[]};}
+    static buildConfig(model,states){return buildConfig(model,states);}
+    static wizardOnly(config){return wizardOnly(config);}
+    static getGridOptions(){return {columns:12,rows:'auto',min_columns:6};}
+    constructor(){
+      super();this.attachShadow({mode:'open'});
+      this.step=0;
+      this.model={name:'La mia Smart Home',path:'ar-glass-casa',destination:'new',layout:'balanced',glass:'classic',homeAccent:'#7dd3fc',rooms:[],features:{air:false,energy:false,floorplan:false,battery:true,robot:false,security:false}};
+      this.catalog=new Map();this.areaIndex=new Map();this.roomFilters=new Map();
+      this.shadowRoot.innerHTML=`<style>
+      :host{display:block;min-width:0;color:#f1f5f9}*{box-sizing:border-box}ha-card{background:linear-gradient(145deg,#293e55,#17283c 85%);color:#f1f5f9;border:1px solid #dbeafe35;border-radius:22px;padding:18px;backdrop-filter:blur(8px);box-shadow:0 6px 20px #0003}
+      h2,h3,p{margin:0 0 10px}h2{font-size:22px}h3{font-size:16px}p,.muted{font-size:13px;color:#b4c3d6;line-height:1.5}.steps{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.step{flex:1;min-width:90px;padding:9px 6px;border-radius:12px;background:#ffffff0c;color:#b4c3d6;text-align:center;font-size:12px}.step.current{background:#7dd3fc27;color:#e7f7ff;border:1px solid #7dd3fc66}
+      .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}label.field{display:grid;gap:6px;font-size:13px;font-weight:600;min-width:0}input:not([type=checkbox]),select,textarea{font:inherit;width:100%;min-width:0;color:#f1f5f9;background:#111d2b;border:1px solid #ffffff30;border-radius:10px;padding:12px}select option{background:#17283c;color:white}input[type=color]{min-height:44px;padding:5px;cursor:pointer}input[type=checkbox]{width:20px;height:20px;accent-color:#60c6fa;flex-shrink:0}
+      button{font:inherit;border:1px solid #ffffff30;background:#ffffff0e;color:#f1f5f9;border-radius:12px;min-height:44px;padding:10px 15px;cursor:pointer}button.primary{background:#7dd3fc;color:#0c2538;border-color:#7dd3fc;font-weight:700}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #7dd3fc;outline-offset:2px}
+      .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;justify-content:space-between}.check{display:flex;gap:9px;align-items:center;padding:8px;min-height:40px;overflow-wrap:anywhere;font-size:13px}.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:6px}.status{margin-top:12px;white-space:pre-wrap;font-size:13px;color:#facc75}.summary{line-height:1.8;font-size:14px}.summary strong{color:#7dd3fc}textarea{height:180px;white-space:pre;font-family:monospace;font-size:11px}.spaced{margin-top:12px}a{color:#7dd3fc}.small{padding:6px 10px;font-size:13px} 
+      .room-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:16px 0 10px}.room-toolbar h3{margin:0}.room-toolbar .muted{margin-left:auto}
+      .room-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px}
+      .room-tile{display:flex;align-items:center;gap:2px;min-width:0;border:1px solid #ffffff20;border-radius:14px;background:#ffffff08;padding:6px;--room-accent:#7dd3fc}
+      .room-tile.active{border-color:var(--room-accent);background:#ffffff10;box-shadow:inset 0 0 0 1px var(--room-accent)}
+      .room-tile.excluded{opacity:.72}.room-open{flex:1;min-width:0;display:flex;align-items:center;text-align:left;gap:8px;border:none;background:transparent;padding:6px}.room-open ha-icon,.panel-head ha-icon{color:var(--room-accent,#7dd3fc);flex-shrink:0;--mdc-icon-size:23px}
+      .room-info{display:grid;gap:3px;min-width:0;overflow-wrap:anywhere}.room-info strong{font-size:14px}.room-info small{font-size:11px;color:#b4c3d6}.room-include{display:grid;place-items:center;padding:6px;cursor:pointer}.room-include input{margin:0}
+      .room-panel{margin-top:14px;padding:14px;border:1px solid #ffffff25;border-radius:16px;background:#0f1c2c50;min-width:0}.panel-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}.panel-head h3{margin:0;font-size:18px;flex:1;min-width:0;overflow-wrap:anywhere}.selection-count{font-size:12px;color:#7dd3fc;font-weight:650;border-radius:99px;background:#7dd3fc15;padding:6px 9px;white-space:nowrap}
+      .room-panel .fields{margin-bottom:18px}.room-panel>.small{margin:0 0 18px}.device-filters{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:8px}.device-toggles{display:flex;flex-wrap:wrap;gap:4px 14px}.device-toggles .check{padding-left:0}
+      .device-groups{display:grid;gap:12px;max-height:420px;overflow:auto;padding-right:4px;overscroll-behavior:contain;scrollbar-width:thin}.device-group-title{display:flex;justify-content:space-between;align-items:center;color:#b4c3d6;font-size:12px;margin:2px 0 6px;padding:0 2px}.device-group-title strong{font-weight:650}
+      .device-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:6px}.device-option{display:flex;gap:9px;align-items:center;padding:9px;min-height:56px;min-width:0;background:#ffffff09;border:1px solid #ffffff15;border-radius:11px;cursor:pointer}.device-option.picked{border-color:#7dd3fc55;background:#7dd3fc12}.device-option input{margin:0}.device-label{display:grid;gap:3px;min-width:0;overflow-wrap:anywhere}.device-label strong{font-size:13px;font-weight:600}.device-label small{font-size:10px;color:#b4c3d6}.empty-devices{padding:12px;font-size:13px;color:#b4c3d6}
+      ha-card{container-type:inline-size}@container(max-width:360px){.device-filters{grid-template-columns:1fr}.fields{grid-template-columns:minmax(0,1fr)}.room-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr))}.room-panel{padding:10px}.room-toolbar .muted{margin-left:0}.device-groups{max-height:340px}}
+      </style><ha-card><h2>Configura AR Glass Dashboard</h2><div id="steps" class="steps"></div><main></main><div class="status" role="status"></div></ha-card>`;
+    }
+    setConfig(){this.render();}
+    set hass(h){
+      const language=languageOf(h);
+      const changed=this.model.language!==language;
+      this.h=h;
+      if(changed){
+        const previous=this.model.language||'it';
+        if(this.model.name===translate(previous,'La mia Smart Home')&&!this.nameTouched)this.model.name=translate(language,'La mia Smart Home');
+        this.model.language=language;
+        if(this.initialized&&!this.busy)this.render();
+      }
+      if(!this.initialized){this.initialized=true;this.render();this.discover();this.discoverDestination();}
+    }
+    t(key,vars){return translate(this.model.language||'it',key,vars);}
+    getGridOptions(){return Setup.getGridOptions();}
+    connectedCallback(){this.render();}
+    element(q){return this.shadowRoot.querySelector(q);}
+    status(text){this.element('.status').textContent=text;}
+    targetModel(){
+      return {...this.model,path:this.model.destination==='current'?this.currentPath:this.model.path};
+    }
+    async currentConfig(path){
+      const result=await this.h.callWS({type:'lovelace/config',url_path:path});
+      return result?.config||result;
+    }
+    async discoverDestination(){
+      this.destinationLoading=true;
+      try{
+        const path=location.pathname.split('/').filter(Boolean)[0];
+        if(!/^[a-z0-9]+(?:-[a-z0-9]+)+$/.test(path||'')||this.h?.user?.is_admin===false)return;
+        const dashboards=await this.h.callWS({type:'lovelace/dashboards/list'});
+        const dashboard=dashboards.find(d=>d.url_path===path&&(!d.mode||d.mode==='storage'));
+        if(!dashboard)return;
+        const config=await this.currentConfig(path);
+        if(!wizardOnly(config))return;
+        this.currentPath=path;
+        if(this.step===0&&!this.destinationTouched)this.model.destination='current';
+      }catch{/* Manual import or new dashboard remains available. */}
+      finally{this.destinationLoading=false;if(this.ready&&this.step===0)this.render();}
+    }
+    async discover(){
+      const h=this.h;
+      try{
+        const [areas,entities,devices]=await Promise.all([
+          h.callWS({type:'config/area_registry/list'}),
+          h.callWS({type:'config/entity_registry/list'}),
+          h.callWS({type:'config/device_registry/list'})
+        ]);
+        const dev=new Map(devices.map(d=>[d.id,d.area_id]));
+        this.catalog=new Map(entities.map(e=>[e.entity_id,e]));
+        this.areaIndex=new Map(entities.map(e=>[e.entity_id,e.area_id||dev.get(e.device_id)||'']));
+        for(const area of areas){
+          const eligible=this.ids().filter(id=>this.areaIndex.get(id)===area.area_id);
+          const suggested=eligible.filter(id=>controls.has(domain(id)));
+          this.model.rooms.push({id:area.area_id,name:area.name,profile:profileOf(area.name),icon:area.icon||'',selected:suggested.length>0,entities:suggested,
+            temperature:this.suggestTemperature(eligible),
+            humidity:eligible.find(id=>this.h.states[id]?.attributes?.device_class==='humidity')||''});
+        }
+      }catch{this.discoveryFailed=true;}
+      this.ready=true;
+      if(!this.model.rooms.length)this.addRoom(this.t('Soggiorno'));
+      this.render();
+    }
+    suggestTemperature(ids){
+      const ambient=ids.filter(id=>this.h.states[id]?.attributes?.device_class==='temperature'&&
+        !/fridge|freezer|refrigerator|frigorifer|congelat|freez|forno|oven|compressor|cpu|ssd|battery|batteria/i.test(this.display(id)+' '+id));
+      return ambient.length===1?ambient[0]:'';
+    }
+    ids(){
+      return Object.keys(this.h?.states||{}).filter(id=>validId(id)&&!this.catalog.get(id)?.hidden_by&&!this.catalog.get(id)?.disabled_by).sort((a,b)=>this.display(a).localeCompare(this.display(b),this.model.language||'it'));
+    }
+    display(id){return this.h?.states?.[id]?.attributes?.friendly_name||id;}
+    addRoom(name=this.t('Nuova stanza')){
+      this.manualCount=(this.manualCount||0)+1;
+      this.model.rooms.push({id:'manual-'+this.manualCount,name,profile:profileOf(name),selected:true,entities:[],temperature:'',humidity:''});
+    }
+    field(label,value,change,options){
+      const wrap=create('label');wrap.className='field';wrap.append(create('span',label));
+      const input=create(options?'select':'input');
+      if(options)for(const [v,t] of options){const opt=create('option',t);opt.value=v;input.append(opt);}
+      input.value=value||'';
+      input.addEventListener(options?'change':'input',()=>change(input.value));
+      wrap.append(input);return wrap;
+    }
+    colorField(label,value,change){
+      const field=this.field(label,value,change);
+      field.querySelector('input').type='color';
+      return field;
+    }
+    entityField(label,value,change,predicate){
+      return this.field(label,value,change,[['',this.t('Nessuno')],...this.ids().filter(predicate).map(id=>[id,this.display(id)+' ('+id+')'])]);
+    }
+    check(label,checked,change){
+      const wrap=create('label');wrap.className='check';
+      const input=create('input');input.type='checkbox';input.checked=!!checked;input.onchange=()=>change(input.checked);
+      wrap.append(input,create('span',label));return wrap;
+    }
+    button(text,fn,primary=false){const b=create('button',text);b.type='button';b.className=primary?'primary':'';b.onclick=fn;return b;}
+    render(){
+      if(!this.shadowRoot)return;
+      this.element('h2').textContent=this.t('Configura AR Glass Dashboard');
+      const main=this.element('main'),steps=this.element('#steps');main.replaceChildren();steps.replaceChildren();
+      [this.t('Casa'),this.t('Stanze'),this.t('Funzioni'),this.t('Riepilogo')].forEach((s,i)=>{const n=create('div',s);n.className='step'+(i===this.step?' current':'');steps.append(n);});
+      if(!this.ready){main.append(create('p',this.t('Caricamento delle stanze e delle entità…')));return;}
+      if(this.step===0)this.renderHome(main);
+      if(this.step===1)this.renderRooms(main);
+      if(this.step===2)this.renderFeatures(main);
+      if(this.step===3)this.renderReview(main);
+      const actions=create('div');actions.className='actions';
+      if(this.step>0)actions.append(this.button(this.t('Indietro'),()=>{if(this.busy)return;this.step--;this.status('');this.render();}));
+      if(this.step<3)actions.append(this.button(this.t('Continua'),()=>{
+        if(this.step===0&&(!this.model.name.trim()||!/^([a-z0-9]+-)+[a-z0-9]+$/.test(this.targetModel().path))){this.status(this.t('Inserisci il nome e un URL valido con almeno un trattino.'));return;}
+        if(this.step===1&&!this.model.rooms.some(r=>r.selected&&r.name.trim())){this.status(this.t('Seleziona almeno una stanza e assegnale un nome.'));return;}
+        this.step++;this.status('');this.render();
+      },true));
+      main.append(actions);
+    }
+    renderHome(main){
+      main.append(create('p',this.t('Configura la tua dashboard personalizzata partendo dalle entità del tuo Home Assistant.')));
+      const fields=create('div');fields.className='fields';
+      fields.append(this.field(this.t('Nome della casa'),this.model.name,v=>{this.nameTouched=true;this.model.name=v;}));
+      if(this.destinationLoading)main.append(create('p',this.t('Verifica della dashboard corrente…')));
+      if(this.currentPath){
+        fields.append(this.field(this.t('Destinazione'),this.model.destination,value=>{
+          this.destinationTouched=true;this.model.destination=value;this.render();
+        },[['current',this.t('Utilizza questa dashboard')],['new',this.t('Crea una nuova dashboard')]]));
+      }
+      if(this.model.destination==='new'){
+        fields.append(this.field(this.t('URL della nuova dashboard'),this.model.path,v=>this.model.path=v));
+      }else{
+        fields.append(create('p',this.t('Dashboard corrente: /')+this.currentPath));
+      }
+      fields.append(this.entityField(this.t('Meteo (facoltativo)'),this.model.weather,v=>this.model.weather=v,id=>domain(id)==='weather'));
+      main.append(fields);
+      const design=create('div');design.className='fields spaced';
+      design.append(this.field(this.t('Layout'),this.model.layout,v=>this.model.layout=v,[['balanced',this.t('Bilanciato · tablet e desktop')],['wide',this.t('Ampio · una colonna')]]),
+        this.field(this.t('Effetto Glass'),this.model.glass,v=>this.model.glass=v,glassOptions.map(([key,label])=>[key,this.t(label)])),
+        this.colorField(this.t('Colore icona della Home'),this.model.homeAccent,v=>this.model.homeAccent=v),
+        this.field(this.t('Icona Home (MDI)'),this.model.homeIcon||'mdi:home-automation',v=>this.model.homeIcon=v));
+      main.append(create('h3',this.t('Aspetto della Smart Home')),design);
+      if(!this.currentPath&&!this.destinationLoading)main.append(create('p',this.t('Per sostituire direttamente la procedura guidata, aggiungila come unica card in una dashboard vuota. Da qui puoi creare una nuova dashboard.')));
+
+    }
+    renderRooms(main){
+      main.append(create('p',this.discoveryFailed?this.t('Aggiungi le stanze manualmente.'):this.t('Scegli quali stanze includere, poi tocca una stanza per configurare i suoi dispositivi.')));
+      const rooms=this.model.rooms;
+      const selected=rooms.filter(room=>room.selected);
+      const active=selected.find(room=>room.id===this.activeRoomId)||selected[0];
+      this.activeRoomId=active?.id;
+      const toolbar=create('div');toolbar.className='room-toolbar';
+      const heading=create('h3',this.t('Stanze della casa'));
+      const total=create('span',this.t('{selected} di {total} selezionate',{selected:selected.length,total:rooms.length}));total.className='muted';
+      toolbar.append(heading,total);
+      const add=this.button(this.t('+ Aggiungi'),()=>{
+        this.addRoom();this.activeRoomId=rooms[rooms.length-1].id;this.render();
+      });
+      add.className='small';toolbar.append(add);
+      main.append(toolbar);
+      const roomGrid=create('div');roomGrid.className='room-grid';
+      let activeTitle,activeCount,activeIcon;
+      for(const room of rooms){
+        const tile=create('div');tile.className='room-tile';
+        tile.classList.toggle('active',room===active);
+        tile.classList.toggle('excluded',!room.selected);
+        const profile=profiles[room.profile]||profiles.custom;
+        tile.style.setProperty('--room-accent',color(room.accent,profile[1]));
+        const open=this.button('',()=>{this.activeRoomId=room.id;this.render();});
+        open.className='room-open';open.disabled=!room.selected;
+        open.setAttribute('aria-pressed',String(room===active));
+        const icon=create('ha-icon');icon.setAttribute('icon',room.icon||profile[0]);
+        const info=create('span');info.className='room-info';
+        const title=create('strong',room.name||this.t('Nuova stanza'));
+        const count=create('small',this.t('{n} dispositivi',{n:room.entities.length}));
+        info.append(title,count);open.append(icon,info);
+        const include=this.check('',room.selected,v=>{
+          room.selected=v;
+          if(v)this.activeRoomId=room.id;
+          this.render();
+        });
+        include.className='room-include';
+        include.querySelector('input').setAttribute('aria-label',this.t('Includi ')+room.name);
+        tile.append(open,include);roomGrid.append(tile);
+        if(room===active){activeTitle=title;activeCount=count;activeIcon=icon;}
+      }
+      main.append(roomGrid);
+      if(!active){main.append(create('p',this.t('Seleziona almeno una stanza per configurarla.')));return;}
+
+      const panel=create('section');panel.className='room-panel';
+      const panelHead=create('div');panelHead.className='panel-head';
+      const panelIcon=create('ha-icon');panelIcon.setAttribute('icon',active.icon||(profiles[active.profile]||profiles.custom)[0]);
+      const panelTitle=create('h3',active.name||this.t('Nuova stanza'));
+      const count=create('span',this.t('{n} selezionati',{n:active.entities.length}));count.className='selection-count';
+      panelHead.style.setProperty('--room-accent',color(active.accent,(profiles[active.profile]||profiles.custom)[1]));panelHead.append(panelIcon,panelTitle,count);panel.append(panelHead);
+      const fields=create('div');fields.className='fields';
+      fields.append(this.field(this.t('Nome stanza'),active.name,v=>{
+        active.name=v;activeTitle.textContent=v||this.t('Nuova stanza');panelTitle.textContent=v||this.t('Nuova stanza');
+      }),this.field(this.t('Profilo grafico'),active.profile,v=>{
+        active.profile=v;
+        const nextIcon=active.icon||profiles[v][0];
+        activeIcon.setAttribute('icon',nextIcon);panelIcon.setAttribute('icon',nextIcon);
+        activeIcon.closest('.room-tile').style.setProperty('--room-accent',color(active.accent,profiles[v][1]));
+        panelHead.style.setProperty('--room-accent',color(active.accent,profiles[v][1]));
+      },Object.keys(profiles).map(k=>[k,this.t(profileNames[k])])),
+      this.entityField(this.t('Temperatura'),active.temperature,v=>active.temperature=v,id=>this.h.states[id]?.attributes?.device_class==='temperature'),
+      this.entityField(this.t('Umidità'),active.humidity,v=>active.humidity=v,id=>this.h.states[id]?.attributes?.device_class==='humidity'));
+      const appearance=create('div');appearance.className='fields';
+      const updateIcon=v=>{
+        active.icon=v;const icon=v||profiles[active.profile][0];
+        activeIcon.setAttribute('icon',icon);panelIcon.setAttribute('icon',icon);
+      };
+      const updateAccent=v=>{
+        active.accent=v;activeIcon.closest('.room-tile').style.setProperty('--room-accent',v);
+        panelHead.style.setProperty('--room-accent',v);
+      };
+      appearance.append(this.field(this.t('Icona stanza (MDI)'),active.icon||profiles[active.profile][0],updateIcon),
+        this.colorField(this.t('Colore icona'),color(active.accent,profiles[active.profile][1]),updateAccent),
+        this.colorField(this.t('Colore sfondo'),color(active.surface,profileSurfaces[active.profile]),v=>active.surface=v));
+      const reset=this.button(this.t('Ripristina colori del profilo'),()=>{
+        delete active.accent;delete active.surface;active.icon='';this.render();
+      });reset.className='small';
+      panel.append(fields,create('h3',this.t('Aspetto stanza')),appearance,reset,create('h3',this.t('Dispositivi')));
+
+      if(!this.roomFilters.has(active.id))this.roomFilters.set(active.id,{
+        all:!this.areaIndex.size||active.id.startsWith('manual-'),
+        selectedOnly:active.entities.length>0,query:'',category:''
+      });
+      const state=this.roomFilters.get(active.id);
+      const filter=create('input');filter.type='search';filter.placeholder=this.t('Cerca nome o ID entità');filter.setAttribute('aria-label',this.t('Cerca dispositivi'));filter.value=state.query;
+      const category=create('select');category.setAttribute('aria-label',this.t('Categoria dispositivi'));
+      const options=[['',this.t('Tutte le categorie')],...Object.entries(categories).map(([key,label])=>[key,this.t(label)]),['other',this.t('Altri dispositivi')]];
+      for(const [value,label] of options){const opt=create('option',label);opt.value=value;category.append(opt);}
+      category.value=state.category;
+      const filters=create('div');filters.className='device-filters';filters.append(filter,category);
+      const toggles=create('div');toggles.className='device-toggles';
+      const list=create('div');list.className='device-groups';
+      const results=create('p','');results.className='muted';
+      const draw=()=>{
+        list.replaceChildren();
+        const q=state.query.toLowerCase().trim();
+        const choices=this.ids().filter(id=>
+          (state.all||this.areaIndex.get(id)===active.id||active.entities.includes(id))&&
+          (!state.selectedOnly||active.entities.includes(id))&&
+          (!state.category||(state.category==='other'?!categories[domain(id)]:domain(id)===state.category))&&
+          (!q||(this.display(id)+' '+id).toLowerCase().includes(q)));
+        results.textContent=this.t('{n} entità visualizzate',{n:choices.length});
+        const grouped=new Map();
+        for(const id of choices){
+          const group=this.t(categories[domain(id)]||'Altri dispositivi');
+          if(!grouped.has(group))grouped.set(group,[]);
+          grouped.get(group).push(id);
+        }
+        for(const [group,ids] of grouped){
+          const section=create('section');section.className='device-group';
+          const header=create('div');header.className='device-group-title';header.append(create('strong',group),create('span',String(ids.length)));
+          const items=create('div');items.className='device-grid';
+          for(const id of ids){
+            const row=this.check('',active.entities.includes(id),checked=>{
+              active.entities=checked?[...new Set([...active.entities,id])]:active.entities.filter(e=>e!==id);
+              count.textContent=this.t('{n} selezionati',{n:active.entities.length});
+              activeCount.textContent=this.t('{n} dispositivi',{n:active.entities.length});
+              row.classList.toggle('picked',checked);
+              if(state.selectedOnly&&!checked)draw();
+            });
+            row.className='device-option';row.classList.toggle('picked',active.entities.includes(id));
+            const name=row.querySelector('span');name.className='device-label';
+            name.append(create('strong',this.display(id)),create('small',id));
+            items.append(row);
+          }
+          section.append(header,items);list.append(section);
+        }
+        if(!choices.length){
+          const empty=create('div',state.selectedOnly?this.t('Nessun dispositivo selezionato corrisponde ai filtri. Disattiva “Solo selezionati” per cercarne altri.'):this.t('Nessuna entità trovata.'));empty.className='empty-devices';list.append(empty);
+        }
+      };
+      filter.oninput=()=>{state.query=filter.value;draw();};
+      category.onchange=()=>{state.category=category.value;draw();};
+      toggles.append(this.check(this.t('Solo selezionati'),state.selectedOnly,v=>{state.selectedOnly=v;draw();}),
+        this.check(this.t('Anche altre aree'),state.all,v=>{state.all=v;draw();}));
+      panel.append(filters,toggles,results,list);main.append(panel);draw();
+    }
+    renderFeatures(main){
+      const f=this.model.features;
+      main.append(create('p',this.t('Scegli i centri da aggiungere alla Home. Puoi configurarli anche in seguito.')));
+      const checks=create('div');checks.className='features';
+      for(const [key,label] of [['air',this.t('Qualità dell’aria')],['energy',this.t('Energia')],['floorplan',this.t('Planimetria')],['battery',this.t('Centro batterie')],['robot',this.t('Robot aspirapolvere')],['security',this.t('Sicurezza')]]){
+        checks.append(this.check(label,f[key],v=>{f[key]=v;this.render();}));
+      }
+      main.append(checks);
+      const fields=create('div');fields.className='fields spaced';
+      const sensor=id=>domain(id)==='sensor';
+      if(f.air)for(const [k,label] of [['air',this.t('Qualità dell’aria')],['humidity',this.t('Umidità')],['pm','PM2.5'],['tvoc','TVOC']])fields.append(this.entityField(label,this.model[k],v=>this.model[k]=v,sensor));
+      if(f.energy)for(const [k,label] of [['energyDay',this.t('Costo oggi')],['energyMonth',this.t('Costo mese')],['energyDayKwh',this.t('Energia oggi (kWh)')],['energyMonthKwh',this.t('Energia mese (kWh)')]])fields.append(this.entityField(label,this.model[k],v=>this.model[k]=v,sensor));
+      if(f.robot)fields.append(this.entityField(this.t('Robot'),this.model.robot,v=>this.model.robot=v,id=>domain(id)==='vacuum'));
+      if(f.security)fields.append(this.entityField(this.t('Allarme'),this.model.alarm,v=>this.model.alarm=v,id=>domain(id)==='alarm_control_panel'));
+      main.append(fields);
+    }
+    renderReview(main){
+      let cfg;
+      try{cfg=buildConfig(this.targetModel(),this.h?.states||{});}catch(e){main.append(create('p',e.message));return;}
+      const summary=create('div');summary.className='summary';
+      summary.append(create('h3',this.model.name),create('p','URL: /'+this.targetModel().path),create('p',this.t('{n} sottopagine',{n:cfg.views.length-1})));
+      for(const room of this.model.rooms.filter(r=>r.selected&&r.name.trim()))summary.append(create('div',room.name+' · '+this.t('{n} dispositivi',{n:room.entities.length})));
+      const useCurrent=this.model.destination==='current';
+      main.append(summary,create('p',useCurrent?this.t('La procedura guidata verrà sostituita dalle pagine della Smart Home in questa dashboard.'):this.t('Verrà creata una nuova dashboard.')));
+      const b=this.button(useCurrent?this.t('Completa configurazione'):this.t('Crea nuova dashboard'),()=>useCurrent?this.replaceWizard(cfg,b):this.createDashboard(cfg,b),true);b.disabled=!!this.busy||this.h?.user?.is_admin===false;
+      if(this.h?.user?.is_admin===false)main.append(create('p',this.t('Per creare la dashboard è necessario un utente amministratore.')));
+      const tools=create('div');tools.className='actions';
+      const json=JSON.stringify(cfg,null,2);
+      const copy=this.button(this.t('Copia configurazione'),async()=>{try{await navigator.clipboard.writeText(json);this.status(this.t('Configurazione copiata. Incollala nell’editor grezzo della dashboard di destinazione.'));}catch{this.status(this.t('Seleziona e copia il testo nel campo sottostante.'));area.hidden=false;area.select();}});
+      const show=this.button(this.t('Mostra configurazione'),()=>{area.hidden=!area.hidden;});
+      const area=create('textarea');area.value=json;area.readOnly=true;area.hidden=true;
+      tools.append(b,copy,show);main.append(tools,area);
+    }
+    async replaceWizard(config,button){
+      if(this.busy||!this.currentPath)return;
+      const path=this.currentPath;
+      if(!window.confirm(this.t('Completare la configurazione e sostituire la card di configurazione guidata?')))return;
+      this.busy=true;button.disabled=true;
+      this.status(this.t('Salvataggio della dashboard…'));
+      try{
+        const before=await this.currentConfig(path);
+        if(!wizardOnly(before))throw Error(this.t('La dashboard contiene altre card o pagine. Scegli “Crea una nuova dashboard” per conservarle.'));
+        await this.h.callWS({type:'lovelace/config/save',url_path:path,config});
+        this.status(this.t('Dashboard configurata.'));
+        location.assign('/'+path+'/home');
+      }catch(e){this.status(e.message||this.t('Salvataggio non riuscito. La configurazione è disponibile da copiare.'));}
+      finally{this.busy=false;button.disabled=false;}
+    }
+    async createDashboard(config,button){
+      if(this.busy)return;
+      this.busy=true;button.disabled=true;const path=this.model.path,title=this.model.name.trim();
+      this.status(this.t('Creazione della dashboard…'));
+      try{
+        const list=await this.h.callWS({type:'lovelace/dashboards/list'});
+        if(list.some(d=>d.url_path===path))throw Error(this.t('URL già utilizzato. Torna al primo passaggio e scegli un altro URL.'));
+        await this.h.callWS({type:'lovelace/dashboards/create',url_path:path,title,icon:'mdi:home-automation',show_in_sidebar:true,require_admin:false,mode:'storage'});
+        try{await this.h.callWS({type:'lovelace/config/save',url_path:path,config});}
+        catch(e){throw Error(this.t('Dashboard creata, ma il salvataggio non è riuscito. Usa “Copia configurazione” e incolla il contenuto nella nuova dashboard. ')+(e.message||''));}
+        this.status(this.t('Dashboard creata. Puoi aprirla dalla barra laterale.'));
+        const link=create('a',this.t('Apri ')+title);link.href='/'+path+'/home';link.className='spaced';this.element('main').append(link);
+      }catch(e){this.status(e.message||this.t('Creazione non riuscita. Puoi usare la configurazione da copiare.'));}
+      finally{this.busy=false;button.disabled=false;}
+    }
+  }
+  if(!customElements.get(TAG))customElements.define(TAG,Setup);
+  (window.customCards||=[]).push({type:TAG,get name(){return "AR Glass Dashboard · "+tr(null,"Configurazione guidata");},get description(){return tr(null,"Crea la tua dashboard con stanze e dispositivi.");}});
+})();

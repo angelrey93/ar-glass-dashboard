@@ -1,0 +1,70 @@
+// Dependency-free localization and generation tests with a minimal DOM mock.
+const fs=require('node:fs'), vm=require('node:vm'), assert=require('node:assert/strict'), path=require('node:path');
+class Element {
+ constructor(tag=''){this.tag=tag;this.children=[];this.textContent='';this.style={setProperty(){}};this.classList={toggle(){}};this.nodes=new Map();this.dataset={};}
+ attachShadow(){this.shadowRoot=new Element('shadow');return this.shadowRoot;}
+ querySelector(k){return this.children.find(c=>c.tag===k)||this.getElementById(k);}
+ getElementById(k){if(!this.nodes.has(k))this.nodes.set(k,new Element(k));return this.nodes.get(k);}
+ append(...xs){this.children.push(...xs);}
+ replaceChildren(...xs){this.children=xs;}
+ querySelectorAll(){return [];}
+ setAttribute(){}
+ addEventListener(){}
+ closest(){return this;}
+}
+const tags=new Map();
+const ctx={HTMLElement:Element,document:{createElement:t=>new Element(t),querySelector:()=>({hass:{locale:{language:ctx.navigator.language}}})},customElements:{get:n=>tags.get(n),define:(n,c)=>{assert(!tags.has(n));tags.set(n,c)}},window:{},navigator:{language:'en-US'},location:{pathname:'/ar-glass-setup/home'},console};
+vm.createContext(ctx);
+vm.runInContext(fs.readFileSync(path.join(__dirname,'../ar-glass-dashboard.js'),'utf8'),ctx);
+const Setup=tags.get('ar-glass-universal-setup');
+const gather=e=>[e.textContent,...e.children.flatMap(gather)].join(' ');
+(async()=>{
+ for(const [locale,title,heading,battery,weather,room] of [['it-IT','Configura AR Glass Dashboard','Illuminazione','Centro batterie','Parzialmente nuvoloso','Cucina'],['en-US','Set up AR Glass Dashboard','Lighting','Battery center','Partly cloudy','Kitchen'],['de-DE','Set up AR Glass Dashboard','Lighting','Battery center','Partly cloudy','Kitchen']]){
+  ctx.navigator.language=locale;
+  const names=ctx.window.customCards.map(c=>c.name);
+  assert.equal(names.length,17);
+  assert(names.every(n=>n.startsWith('AR Glass Dashboard · ')));
+  assert(names.includes(locale.startsWith('it')?'AR Glass Dashboard · Illuminazione':'AR Glass Dashboard · Lighting'));
+  const forms=[...tags.entries()].filter(([_,C])=>C.getConfigForm||C.getEditorForm);
+  for(const [tag,C] of forms){
+   const form=(C.getConfigForm||C.getEditorForm).call(C);
+   assert(Array.isArray(form.schema),tag);
+   for(const field of form.schema){
+    assert(typeof field.name==='string',tag);
+    if(form.computeLabel){const value=form.computeLabel(field);assert(value===undefined||typeof value==='string',tag);}
+   }
+  }
+  const entity='switch.demo', sw=new (tags.get('ar-glass-universal-switch'))();
+  sw.setConfig({entity,name:'Mio dispositivo'});
+  sw.hass={locale:{language:locale},states:{[entity]:{state:'on',attributes:{friendly_name:'Luce utente'}}}};
+  assert.equal(sw.shadowRoot.querySelector('.status').textContent,locale.startsWith('it')?'Acceso':'On');
+  assert.equal(sw.shadowRoot.querySelector('.name').textContent,'Mio dispositivo');
+  const ui=new Setup();
+  ui.hass={locale:{language:locale},user:{is_admin:true},states:{'light.demo':{state:'off',attributes:{friendly_name:'Luce utente'}}},callWS:async ({type})=>({
+    'config/area_registry/list':[{area_id:'test',name:'Cucina personale'}],
+    'config/entity_registry/list':[{entity_id:'light.demo',area_id:'test'}],
+    'config/device_registry/list':[],
+    'lovelace/dashboards/list':[]
+   })[type]||[]};
+  await new Promise(r=>setImmediate(r));
+  assert.equal(ui.element('h2').textContent,title);
+  assert.equal(ui.model.name,locale.startsWith('it')?'La mia Smart Home':'My Smart Home');
+  for(let step=0;step<4;step++){
+   ui.step=step;ui.render();const main=gather(ui.element('main'));assert(main.length>10);
+   if(step===1){assert(main.includes('Cucina personale'));assert(main.includes(locale.startsWith('it')?'1 selezionati':'1 selected'));}
+  }
+  const cfg=Setup.buildConfig(ui.targetModel(),ui.h.states);
+  assert.equal(cfg.views[1].title,'Cucina personale');
+  assert.equal(cfg.views[1].path,'cucina-personale');
+  assert.equal(cfg.views[1].sections[1].cards[0].heading,heading);
+  assert.equal(cfg.views[1].sections[1].cards[1].entity,'light.demo');
+  assert.equal(cfg.views[2].title,battery);assert.equal(cfg.views[2].path,'batterie');
+  const overview=new (tags.get('ar-glass-universal-overview'))();
+  overview.setConfig({mode:'header',entity:'weather.demo'});overview.hass={locale:{language:locale},states:{'weather.demo':{state:'partlycloudy',attributes:{temperature:5}}}};
+  assert(overview.$('#weather-text').textContent.startsWith(weather));
+  const roomCard=new (tags.get('ar-glass-universal-room'))();roomCard.setConfig({profile:'cucina'});roomCard.hass={locale:{language:locale},states:{}};
+  assert.equal(roomCard.$('name').textContent,room);
+  ui.nameTouched=true;ui.model.name='My custom home';ui.hass={...ui.h,locale:{language:'it'}};assert.equal(ui.model.name,'My custom home');
+  console.log('PASS',locale,'17 card metadata;',forms.length,'forms; switch, wizard, room and weather');
+ }
+})().catch(e=>{console.error(e);process.exitCode=1});

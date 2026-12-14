@@ -1,0 +1,4321 @@
+(() => {
+const en={
+  "Centro sicurezza": "Security center",
+  "Centro pulizia": "Cleaning center",
+  "Sottotitolo": "Subtitle",
+  "Percorso pagina": "Page path",
+  "Zone Ecovacs (avanzato)": "Ecovacs zones (advanced)",
+  "stanze selezionate": "rooms selected",
+  "Security Center": "Security Center",
+  "Cleaning Center": "Cleaning Center",
+  "regolari": "normal",
+  "anomalie": "alerts",
+  "inattivi": "inactive",
+  "attivi": "active",
+  "chiuse": "closed",
+  "aperte": "open",
+  "Frigorifero": "Refrigerator",
+  "Forno": "Oven",
+  "Asciugatrice": "Dryer",
+  "TV camera": "Bedroom TV",
+  "TV cameretta": "Kids’ room TV",
+  "Luce cameretta": "Kids’ room light",
+  "Scrivania": "Desk",
+  "Compressore": "Compressor",
+  "Albero": "Tree",
+  "Dispositivo personalizzato": "Custom device",
+  "Oggi": "Today",
+  "Settimana": "Week",
+  "Mese": "Month",
+  "Anno": "Year",
+  "Alimentazione": "Power",
+  "Potenza istantanea": "Instantaneous power",
+  "Elettrodomestico": "Appliance",
+  "Nome visualizzato (opzionale)": "Display name (optional)",
+  "Icona (opzionale)": "Icon (optional)",
+  "Energia oggi (kWh)": "Energy today (kWh)",
+  "Costo oggi": "Cost today",
+  "Energia settimana (kWh)": "Energy this week (kWh)",
+  "Costo settimana": "Cost this week",
+  "Energia mese (kWh)": "Energy this month (kWh)",
+  "Costo mese": "Cost this month",
+  "Energia anno (kWh)": "Energy this year (kWh)",
+  "Costo anno": "Cost this year",
+  "Sensore potenza (sostituisce quello automatico)": "Power sensor (overrides automatic detection)",
+  "Mostra interruttore alimentazione": "Show power switch",
+  "Entità interruttore (sostituisce quella automatica)": "Switch entity (overrides automatic detection)",
+  "Richiedi conferma per il comando": "Require command confirmation",
+  "Nascondi potenza istantanea": "Hide instantaneous power",
+  "Nascondi settimana": "Hide week",
+  "Nascondi anno": "Hide year",
+  "Nascondi costi in euro": "Hide costs in euros",
+  "Configurazione mancante": "Missing configuration",
+  "Profilo non valido": "Invalid profile",
+  "Sensore potenza non valido": "Invalid power sensor",
+  "Interruttore non valido": "Invalid switch",
+  "ATTENZIONE: interrompere alimentazione o rete del server può arrestare Home Assistant e Pi-hole. Arresta Debian correttamente prima di spegnere. Continuare?": "WARNING: cutting server power or network access may stop Home Assistant and Pi-hole. Shut down Debian properly before turning off power. Continue?",
+  "Spegnere": "Turn off",
+  "Accendere": "Turn on",
+  "Stato non confermato dal dispositivo": "State not confirmed by device",
+  "Comando non riuscito": "Command failed",
+  "Comando non riuscito.": "Command failed.",
+  "Comando non riuscito. Riprova.": "Command failed. Try again.",
+  "Alimentazione attiva": "Power on",
+  "Alimentazione spenta": "Power off",
+  "Interruttore non disponibile": "Switch unavailable",
+  "Monitoraggio energetico": "Energy monitoring",
+  "Spegni alimentazione": "Turn off power",
+  "Accendi alimentazione": "Turn on power",
+  "Potenza stimata compressore": "Estimated compressor power",
+  "Seleziona un interruttore nell’editor.": "Select a switch in the editor.",
+  "Seleziona il sensore di potenza corretto nell’editor.": "Select the correct power sensor in the editor.",
+  "Spegnimento protetto: arrestare Debian prima di togliere corrente.": "Protected shutdown: shut down Debian before cutting power.",
+  "unità assente": "missing unit",
+  "sensore assente": "missing sensor",
+  "Profilo: ": "Profile: ",
+  "In attesa di conferma…": "Awaiting confirmation…",
+  "Elettrodomestici": "Appliances",
+  "Potenza, consumi e costi per periodo, con interruttore opzionale.": "Power, consumption and costs by period, with optional switch.",
+  "Termovalvole": "Radiator thermostats",
+  "Sensori temperatura": "Temperature sensors",
+  "Sicurezza": "Security",
+  "Diagnostica": "Diagnostics",
+  "Altri dispositivi": "Other devices",
+  "Batteria scarica": "Low battery",
+  "Batteria non segnalata scarica": "Battery not reported low",
+  "Attivo": "Active",
+  "Disattivo": "Inactive",
+  "Stato binario · percentuale non disponibile": "Binary state · percentage unavailable",
+  "Dato non disponibile": "Data unavailable",
+  "Riepilogo compatto": "Compact summary",
+  "Centro batterie completo": "Full battery center",
+  "Tutta la domotica": "All smart home devices",
+  "Solo entità selezionate": "Selected entities only",
+  "Nome": "Name",
+  "Icona": "Icon",
+  "Modalità di visualizzazione": "Display mode",
+  "Percorso pagina batterie (per il riepilogo)": "Battery page path (for summary)",
+  "Gruppo di dispositivi": "Device group",
+  "Soglia di attenzione (≤)": "Warning threshold (≤)",
+  "Soglia critica (≤)": "Critical threshold (≤)",
+  "Mostra solo problemi e dati mancanti": "Show issues and missing data only",
+  "Rileva automaticamente le batterie": "Automatically detect batteries",
+  "Aggiungi entità batteria": "Add battery entities",
+  "Escludi entità": "Exclude entities",
+  "Modalità non valida": "Invalid mode",
+  "Inserire un percorso locale valido, es. /ar-glass-universal-lab/batterie": "Enter a valid local path, e.g. /ar-glass-universal-lab/batterie",
+  "La soglia critica non può superare quella di attenzione": "Critical threshold cannot exceed warning threshold",
+  " critiche": " critical",
+  " attenzione": " warning",
+  "Da verificare": "Check required",
+  "Dati mancanti": "Missing data",
+  "Tutte OK": "All OK",
+  "Nessun dato": "No data",
+  "Apri ": "Open ",
+  "Centro batterie": "Battery center",
+  "basse": "low",
+  "crit.": "crit.",
+  " diagnostica · ": " diagnostic · ",
+  " mancanti": " missing",
+  " dispositivi monitorati": " monitored devices",
+  "Buone": "Good",
+  "Attenzione": "Warning",
+  "Critiche": "Critical",
+  "Nessun problema rilevato nei dispositivi selezionati.": "No issues detected in selected devices.",
+  "Nessun dispositivo selezionato.": "No devices selected.",
+  "Soglie: critica ≤ ": "Thresholds: critical ≤ ",
+  "% · attenzione ≤ ": "% · warning ≤ ",
+  "%. Diagnostica: ": "%. Diagnostics: ",
+  " · dati mancanti: ": " · missing data: ",
+  ". Le voci diagnostiche non sono conteggiate nei tre indicatori.": ". Diagnostic items are not included in the three indicators.",
+  "Batterie da controllare": "Batteries to check",
+  "Riepilogo Classic Glass o centro completo; rilevamento automatico e selezione manuale.": "Classic Glass summary or full center; automatic detection and manual selection.",
+  "Aspetto": "Appearance",
+  "Colore icona": "Icon color",
+  "Colore sfondo": "Background color",
+  "Ripristina predefinito": "Reset to default",
+  "Personalizzato": "Custom",
+  "Predefinito": "Default",
+  "Apri": "Open",
+  "Chiudi": "Close",
+  "Posizione di apertura": "Opening position",
+  "Apertura ": "Opening ",
+  "Tapparella": "Cover",
+  "Aperta": "Open",
+  "Chiusa": "Closed",
+  "In apertura": "Opening",
+  "In chiusura": "Closing",
+  "Non disponibile": "Unavailable",
+  "Posizione non disponibile": "Position unavailable",
+  "Tapparelle": "Covers",
+  "Apertura, stop, chiusura e posizione supportata.": "Open, stop, close and supported position.",
+  "Raffrescamento": "Cooling",
+  "Deumidifica": "Dehumidify",
+  "Riscaldamento": "Heating",
+  "Ventilazione": "Fan",
+  "Automatico": "Auto",
+  "Spento": "Off",
+  "Automatica": "Auto",
+  "Silenziosa": "Quiet",
+  "Ferme": "Off",
+  "Verticale": "Vertical",
+  "Orizzontale": "Horizontal",
+  "3D · entrambe": "3D · both",
+  "Normale": "Normal",
+  "Assenza": "Away",
+  "Temperatura desiderata": "Target temperature",
+  "Diminuisci temperatura": "Decrease temperature",
+  "Aumenta temperatura": "Increase temperature",
+  "Annulla": "Cancel",
+  "Conferma": "Confirm",
+  "Modalità di funzionamento": "Operating mode",
+  "Ventola e impostazioni": "Fan and settings",
+  "Velocità ventola": "Fan speed",
+  "Oscillazione alette": "Swing",
+  "Programma": "Preset",
+  "Seleziona un climatizzatore climate.": "Select a climate entity.",
+  "Seleziona un sensore di temperatura.": "Select a temperature sensor.",
+  "Climatizzatore": "Air conditioner",
+  "Sensore temperatura ambiente": "Room temperature sensor",
+  "Nome visualizzato": "Display name",
+  "Opzionale: usa un sensore ambiente separato; altrimenti la temperatura del climatizzatore.": "Optional: use a separate room sensor; otherwise use the air conditioner temperature.",
+  "Valore non valido: nessun comando inviato.": "Invalid value: no command sent.",
+  "Incremento non valido: nessun comando inviato.": "Invalid step: no command sent.",
+  "Valore non confermato da Home Assistant. Riprova o verifica il Daikin.": "Value not confirmed by Home Assistant. Retry or check the Daikin.",
+  "Impostazione non confermata da Home Assistant.": "Setting not confirmed by Home Assistant.",
+  "Ambiente · ": "Room · ",
+  "Climatizzatore spento": "Air conditioner off",
+  "Temperatura non regolabile": "Temperature not adjustable",
+  "NON DISPONIBILE": "UNAVAILABLE",
+  "SPENTO": "OFF",
+  "RISCALDAMENTO": "HEATING",
+  "IN ATTESA": "IDLE",
+  "TERMOVALVOLA": "RADIATOR THERMOSTAT",
+  " gradi Celsius": " degrees Celsius",
+  "Anteprima · comandi disabilitati": "Preview · controls disabled",
+  "Impostazione in corso · ": "Setting · ",
+  "Rilascia per impostare · ": "Release to set · ",
+  " °C attuali": " °C current",
+  "Variazione ampia o temperatura massima: conferma ": "Large change or maximum temperature: confirm ",
+  " °C. Nessun nuovo comando inviato.": " °C. No new command sent.",
+  "In attesa di conferma HA · ": "Awaiting HA confirmation · ",
+  "In attesa di conferma della nuova impostazione": "Awaiting confirmation of new setting",
+  "Climatizzatore non disponibile": "Air conditioner unavailable",
+  "Seleziona una modalità con temperatura regolabile": "Select a mode with adjustable temperature",
+  "Confermato da HA · passo ": "Confirmed by HA · step ",
+  "Conferma ": "Confirm ",
+  "Climatizzazione": "Climate control",
+  "Climatizzatore con selettore circolare, modalità, ventola, alette e programmi.": "Air conditioner with circular control, modes, fan, swing and presets.",
+  "Immagine diurna (/local/...)": "Day image (/local/...)",
+  "Immagine notturna (facoltativa)": "Night image (optional)",
+  "Aggiungi indicatore": "Add marker",
+  "Indicatore ": "Marker ",
+  "Entità": "Entity",
+  "Posizione orizzontale %": "Horizontal position %",
+  "Posizione verticale %": "Vertical position %",
+  "Mostra valore del sensore": "Show sensor value",
+  "Rimuovi indicatore": "Remove marker",
+  "Planimetria della casa": "Home floor plan",
+  "Configura la tua immagine e gli indicatori.": "Configure your image and markers.",
+  "Planimetria": "Floor plan",
+  "Immagini personali giorno e notte e indicatori posizionabili.": "Custom day and night images with positionable markers.",
+  "Citofono": "Intercom",
+  "In attesa": "Idle",
+  "Rispondi": "Answer",
+  "Termina": "End",
+  "Riattiva audio": "Enable audio",
+  "Audio bloccato dal browser.": "Audio blocked by the browser.",
+  "Conversazione · ": "Call · ",
+  "Connessione · ": "Connecting · ",
+  "Chiamata in arrivo": "Incoming call",
+  "Evento non disponibile": "Event unavailable",
+  "Apri Home Assistant in HTTPS per il microfono.": "Open Home Assistant over HTTPS to use the microphone.",
+  "WebRTC Camera non caricato: controlla la risorsa.": "WebRTC Camera not loaded: check the resource.",
+  "Microfono non autorizzato: ascolto soltanto.": "Microphone not authorized: listen only.",
+  "Connessione audio non riuscita.": "Audio connection failed.",
+  "Impossibile avviare WebRTC.": "Unable to start WebRTC.",
+  "Tempo massimo raggiunto.": "Time limit reached.",
+  "Vuoi aprire il porta?": "Do you want to open the door?",
+  "Comando di apertura inviato.": "Open command sent.",
+  "Apertura non riuscita.": "Opening failed.",
+  "Nome stream go2rtc": "go2rtc stream name",
+  "Sensore chiamata": "Call sensor",
+  "Pulsante apertura": "Open button",
+  "Durata massima (15–120 s)": "Maximum duration (15–120 s)",
+  "Ring Intercom Audio con comandi compatti": "Ring Intercom audio with compact controls",
+  "Rosa": "Pink",
+  "Viola": "Purple",
+  "Blu": "Blue",
+  "Azzurro": "Light blue",
+  "Verde": "Green",
+  "Ambra": "Amber",
+  "Dettagli luce": "Light details",
+  "Luminosità": "Brightness",
+  "Luminosità percentuale": "Brightness percentage",
+  "Temperatura colore": "Color temperature",
+  "Temperatura colore in kelvin": "Color temperature in kelvin",
+  "Colore luce": "Light color",
+  "Scegli un colore": "Choose a color",
+  "Seleziona una luce.": "Select a light.",
+  "Mostra luminosità": "Show brightness",
+  "Mostra temperatura colore": "Show color temperature",
+  "Mostra colori": "Show colors",
+  "Seleziona luce": "Select light",
+  "Comando in corso…": "Command in progress…",
+  "Configura la scheda": "Configure the card",
+  "Accesa": "On",
+  "Spenta": "Off",
+  "Acceso": "On",
+  "Spegni ": "Turn off ",
+  "Accendi ": "Turn on ",
+  "Regolando luminosità o colore, la luce si accende.": "Adjusting brightness or color turns the light on.",
+  "Illuminazione": "Lighting",
+  "Luce Glass con luminosità, colori, temperatura colore ed editor visuale.": "Glass light with brightness, color, color temperature and visual editor.",
+  "Dettagli dispositivo": "Device details",
+  "Volume": "Volume",
+  "Muto": "Mute",
+  "Abbassa volume": "Volume down",
+  "Alza volume": "Volume up",
+  "Sorgente": "Source",
+  "Precedente": "Previous",
+  "Riproduci": "Play",
+  "Pausa": "Pause",
+  "Successivo": "Next",
+  "Ferma": "Stop",
+  "Dispositivo multimediale": "Media device",
+  "Mostra comandi riproduzione": "Show playback controls",
+  "Seleziona un dispositivo multimediale": "Select a media device",
+  "Volume non ancora confermato": "Volume not yet confirmed",
+  "In riproduzione": "Playing",
+  "In pausa": "Paused",
+  "Inattiva": "Idle",
+  "Accensione non supportata": "Power on not supported",
+  "Spegni": "Turn off",
+  "Accendi": "Turn on",
+  "Seleziona sorgente": "Select source",
+  "In attesa di conferma volume": "Awaiting volume confirmation",
+  "Multimedia": "Media",
+  "TV e dispositivi multimediali, volume e sorgenti.": "TV and media devices, volume and sources.",
+  "Sensore": "Sensor",
+  "Intestazione e meteo": "Header and weather",
+  "Intestazione stanza": "Room header",
+  "Indicatore": "Metric",
+  "Leggero": "Light",
+  "Classico": "Classic",
+  "Intenso": "Strong",
+  "Intestazione e indicatori": "Header and metrics",
+  "Alla base": "Docked",
+  "Pulizia in corso": "Cleaning",
+  "Ritorno alla base": "Returning to dock",
+  "Errore": "Error",
+  "Sconosciuto": "Unknown",
+  "Robot aspirapolvere": "Robot vacuum",
+  "Sensore batteria": "Battery sensor",
+  "Area pulita": "Cleaned area",
+  "Durata pulizia": "Cleaning duration",
+  "Mappa": "Map",
+  "Seleziona un robot": "Select a robot",
+  "Comando inviato": "Command sent",
+  "N/D": "N/A",
+  "Avvia": "Start",
+  "Visualizza mappa": "View map",
+  "Robot, batteria, mappa e comandi rapidi": "Robot, battery, map and quick controls",
+  "Apri stanza": "Open room",
+  "Cucina": "Kitchen",
+  "Luce": "Light",
+  "Camera da letto": "Bedroom",
+  "Cameretta": "Kids’ room",
+  "Studio": "Office",
+  "Corridoio": "Hallway",
+  "Stanza": "Room",
+  "Nome (opzionale)": "Name (optional)",
+  "Percorso pagina stanza (opzionale)": "Room page path (optional)",
+  "Umidità (facoltativa)": "Humidity (optional)",
+  "Dispositivi della stanza": "Room devices",
+  "Sensore temperatura": "Temperature sensor",
+  "Termostato": "Thermostat",
+  "Luce principale": "Main light",
+  "Etichetta inferiore (opzionale)": "Bottom label (optional)",
+  "Colore icona HEX (opzionale)": "Icon HEX color (optional)",
+  "Colore sfondo HEX (opzionale)": "Background HEX color (optional)",
+  "Effetto Glass": "Glass effect",
+  "Controllo luce tramite etichetta inferiore": "Control light using bottom label",
+  "Nascondi stato luce": "Hide light state",
+  "Profilo stanza non valido": "Invalid room profile",
+  "Entità non valida: ": "Invalid entity: ",
+  "Inserire un percorso locale, es. /ar-glass-universal/living": "Enter a local path, e.g. /ar-glass-universal/living",
+  "Colore HEX non valido: ": "Invalid HEX color: ",
+  "Stanze": "Rooms",
+  "Classic Glass: stanza con dispositivi selezionabili.": "Classic Glass: room with selectable devices.",
+  "Sicurezza casa": "Home security",
+  "Disattivato": "Disarmed",
+  "In casa": "Armed home",
+  "Fuori casa": "Armed away",
+  "Notte": "Night",
+  "Vacanza": "Vacation",
+  "Attivazione in corso": "Arming",
+  "Disattivazione in corso": "Disarming",
+  "ALLARME ATTIVO": "ALARM TRIGGERED",
+  "Stato sconosciuto": "Unknown state",
+  "Richiesta foto inviata; la nuova immagine può richiedere tempo.": "Snapshot requested; the new image may take time.",
+  "Comando inviato; attendere lo stato confermato.": "Command sent; wait for confirmed state.",
+  "Comando non riuscito: ": "Command failed: ",
+  "Entità assente": "Entity missing",
+  "Disattiva": "Disarm",
+  "Pannello allarme": "Alarm panel",
+  "Disattivazione tramite pannello nativo: il PIN resta gestito da Home Assistant.": "Disarm via the native panel: the PIN remains managed by Home Assistant.",
+  "Movimento": "Motion",
+  "Nessun movimento": "No motion",
+  "Manomissione": "Tamper",
+  "Regolare": "Normal",
+  "Nessun sensore selezionato": "No sensors selected",
+  "Ultima fotografia": "Latest snapshot",
+  "Diretta tramite pannello nativo": "Live via native panel",
+  "Ultima fotografia disponibile": "Latest available snapshot",
+  "Apri fotografia": "Open snapshot",
+  "Apri telecamera": "Open camera",
+  "Scatta nuova foto": "Take new snapshot",
+  "Allarme principale": "Main alarm",
+  "Allarme secondario": "Secondary alarm",
+  "Porte e finestre": "Doors and windows",
+  "Antimanomissione": "Tamper detection",
+  "Telecamera principale": "Main camera",
+  "Telecamera secondaria": "Secondary camera",
+  "Telecamere": "Cameras",
+  "Allarme Ring": "Ring alarm",
+  "Allarme Blink": "Blink alarm",
+  "Telecamera Ring": "Ring camera",
+  "Telecamera Blink": "Blink camera",
+  "Nessuno": "None",
+  "Mostra antimanomissione": "Show tamper detection",
+  "Mostra pulsante acquisizione Blink": "Show Blink snapshot button",
+  " · seleziona entità": " · select entities",
+  "Nessun PIN viene salvato. I comandi di disattivazione aprono il pannello nativo.": "No PIN is stored. Disarm commands open the native panel.",
+  "Ring, Blink, sensori e telecamere": "Ring, Blink, sensors and cameras",
+  "Non configurati": "Not configured",
+  " N/D": " N/A",
+  "Apri centro sicurezza →": "Open security center →",
+  "Antimanomissione · ": "Tamper detection · ",
+  "Qualità dell’aria": "Air quality",
+  "Umidità": "Humidity",
+  "Buona": "Good",
+  "Media": "Medium",
+  "Moderata": "Moderate",
+  "Scarsa": "Poor",
+  "Insalubre": "Unhealthy",
+  "Molto scarsa": "Very poor",
+  "Ottima": "Excellent",
+  "Basso": "Low",
+  "Alto": "High",
+  "Valore attuale": "Current value",
+  "Sensore singolo": "Single sensor",
+  "Tipo di scheda": "Card type",
+  "Entità (solo sensore singolo)": "Entity (single sensor only)",
+  "Qualità dell’aria (sostituzione opzionale)": "Air quality (optional override)",
+  "Umidità (sostituzione opzionale)": "Humidity (optional override)",
+  "PM2.5 (sostituzione opzionale)": "PM2.5 (optional override)",
+  "TVOC (sostituzione opzionale)": "TVOC (optional override)",
+  "Entità sensore non valida": "Invalid sensor entity",
+  "Monitoraggio ambientale": "Environmental monitoring",
+  "Misurazione in tempo reale": "Real-time reading",
+  "Seleziona un’entità nell’editor": "Select an entity in the editor",
+  "Dati non disponibili: ": "Data unavailable: ",
+  "Sensori e qualità dell’aria": "Sensors and air quality",
+  "Qualità dell’aria, umidità, PM2.5, TVOC o sensore singolo.": "Air quality, humidity, PM2.5, TVOC or single sensor.",
+  "Seleziona un interruttore o un input booleano.": "Select a switch or input boolean.",
+  "Richiedi conferma prima del comando": "Require confirmation before command",
+  "Richiede una conferma prima di azionare il dispositivo.": "Requires confirmation before operating the device.",
+  "Seleziona entità": "Select entity",
+  "Attenzione: potresti interrompere Home Assistant o la connessione del server. Arresta Debian correttamente prima di togliere corrente. Continuare?": "Warning: you may interrupt Home Assistant or the server connection. Shut down Debian properly before cutting power. Continue?",
+  "Confermi il comando?": "Confirm command?",
+  "Presa e interruttore": "Plug and switch",
+  "Interruttore Glass con editor visuale e conferma opzionale.": "Glass switch with visual editor and optional confirmation.",
+  "Seleziona una termovalvola climate.": "Select a radiator thermostat climate entity.",
+  "Termovalvola": "Radiator thermostat",
+  "Scegli un sensore ambiente indipendente dalla valvola.": "Choose a room sensor independent of the valve.",
+  "Valore non confermato da Home Assistant. Riprova o verifica Yubii.": "Value not confirmed by Home Assistant. Retry or check Yubii.",
+  "Termovalvola o limiti non disponibili": "Radiator thermostat or limits unavailable",
+  "Termostato circolare": "Circular thermostat",
+  "Termovalvola con slider, pulsanti + e −, colori dinamici e sensore ambiente separato.": "Radiator thermostat with slider, + and − buttons, dynamic colors and separate room sensor.",
+  "Solo aspirazione": "Vacuum only",
+  "Solo lavaggio": "Mop only",
+  "Aspirazione e lavaggio": "Vacuum and mop",
+  "Lavaggio dopo aspirazione": "Mop after vacuum",
+  "In base": "Docked",
+  "Rientro alla base": "Returning to dock",
+  "Bassa": "Low",
+  "Alta": "High",
+  "Batteria": "Battery",
+  "Quantita acqua": "Water level",
+  "Modalita di pulizia (opzionale)": "Cleaning mode (optional)",
+  "Filtro": "Filter",
+  "Spazzola laterale": "Side brush",
+  "Spazzola principale": "Main brush",
+  "Pulizie totali": "Total cleanings",
+  "Superficie totale": "Total area",
+  "Ultima superficie": "Last cleaned area",
+  "Ultima durata": "Last duration",
+  "Errore: ": "Error: ",
+  "Mappa non disponibile": "Map unavailable",
+  "Mappa HTTP ": "Map HTTP ",
+  "Formato mappa non valido": "Invalid map format",
+  "Calibrazione non disponibile": "Calibration unavailable",
+  "Caricamento mappa...": "Loading map...",
+  "Carica mappa": "Load map",
+  "Trascina sulla mappa per disegnare la zona.": "Drag on the map to draw a zone.",
+  "Cancella zona": "Clear zone",
+  "Aggiorna mappa": "Refresh map",
+  "Mappa cambiata. Aggiornala e seleziona nuovamente la zona.": "Map changed. Refresh it and select the zone again.",
+  "Robot non disponibile": "Robot unavailable",
+  "Avviare il robot nella zona selezionata?": "Start the robot in the selected zone?",
+  "Robot non configurato": "Robot not configured",
+  "Modalità di pulizia": "Cleaning mode",
+  "Numero di passaggi": "Number of passes",
+  "Intervallo lavaggio mop (min)": "Mop washing interval (min)",
+  "Modalità avanzata": "Advanced mode",
+  "Preferenze pulizia": "Cleaning preferences",
+  "Potenza aspirazione": "Suction power",
+  "Rientra": "Return to dock",
+  "Mappa abitazione": "Home map",
+  "Ultima pulizia": "Last cleaning",
+  "Area di pulizia": "Cleaning area",
+  "Zone": "Zones",
+  "Impostazioni avanzate": "Advanced settings",
+  "Mappa e manutenzione": "Map and maintenance",
+  "Consumabili": "Consumables",
+  "Statistiche": "Statistics",
+  "Aspirapolvere": "Vacuum",
+  "Robot, stanze, mappa e manutenzione": "Robot, rooms, map and maintenance",
+  "Configurazione guidata": "Guided setup",
+  "Crea la tua dashboard con stanze e dispositivi.": "Create your dashboard with rooms and devices."
+};
+const hassOf=scope=>(scope?.locale||scope?.states)?scope:scope?._hass||scope?._h||scope?.h||globalThis.document?.querySelector?.('home-assistant')?.hass;
+const locale=scope=>String(hassOf(scope)?.locale?.language||hassOf(scope)?.language||globalThis.navigator?.language||'en');
+const language=scope=>locale(scope).toLowerCase().startsWith('it')?'it':'en';
+const t=(scope,key)=>language(scope)==='it'||!Object.hasOwn(en,key)?key:en[key];
+const sync=host=>{if(!host?.shadowRoot)return;const lang=language(host);if(host._arLocale===lang)return;host._arLocale=lang;for(const el of host.shadowRoot.querySelectorAll?.('[data-ar-text]')||[])el.textContent=t(host,el.getAttribute('data-ar-text'));for(const attr of ['aria-label','title','placeholder','alt'])for(const el of host.shadowRoot.querySelectorAll?.('[data-ar-'+attr+']')||[])el.setAttribute(attr,t(host,el.getAttribute('data-ar-'+attr)));};
+globalThis.ARGlassI18n=Object.freeze({t,locale,language,sync});
+})();
+
+(() => {
+'use strict';
+const tr=globalThis.ARGlassI18n.t;
+
+const TAG='ar-glass-universal-appliance';
+const profiles={
+ daikin:['Daikin','mdi:air-conditioner','',''],
+ frigorifero:['Frigorifero','mdi:fridge-outline','',''],
+ forno:['Forno','mdi:stove','',''],
+ asciugatrice:['Asciugatrice','mdi:tumble-dryer','',''],
+ tv_camera:['TV camera','mdi:television','',''],
+ tv_cameretta:['TV cameretta','mdi:television','',''],
+ luce_cameretta:['Luce cameretta','mdi:lightbulb-outline','',''],
+ scrivania:['Scrivania','mdi:desk-lamp','',''],
+ compressore:['Compressore','mdi:air-compressor','',''],
+ albero:['Albero','mdi:pine-tree','',''],
+ server:['Server','mdi:server','',''],
+ custom:['Dispositivo personalizzato','mdi:power-plug','','']
+};
+const periods=[['giorno','Oggi'],['settimana','Settimana'],['mese','Mese'],['anno','Anno']];
+const controlOK=id=>typeof id==='string'&&/^(switch|light)\.[a-z0-9_]+$/.test(id);
+const sensorOK=id=>typeof id==='string'&&/^sensor\.[a-z0-9_]+$/.test(id);
+const number=v=>v!==null&&v!==undefined&&String(v).trim()!==''&&Number.isFinite(Number(v));
+const fmt=(v,min=2,max=min,scope)=>number(v)?Number(v).toLocaleString(globalThis.ARGlassI18n.locale(scope),{minimumFractionDigits:min,maximumFractionDigits:max}):'—';
+const profileFor=c=>profiles[c?.profile]||profiles.asciugatrice;
+const keyFor=c=>c?.profile||'custom';
+const energyId=(c,p,u)=>c?.[p+'_'+u]||'';
+const powerId=c=>c?.power_entity||profileFor(c)[2];
+const controlId=c=>c?.control_entity||profileFor(c)[3];
+function powerReading(e){if(!number(e?.state))return null;const u=e.attributes?.unit_of_measurement;if(u==='W')return Number(e.state);if(u==='kW')return Number(e.state)*1000;return null;}
+function energyReading(e,u){
+    if(!e || !number(e.state)) return null;
+    const unit = String(
+        e.attributes?.unit_of_measurement || ''
+    ).trim().toLowerCase();
+
+    const expected = u.toLowerCase();
+
+    if(unit === expected ||
+       (expected === 'eur' && unit === '€')){
+        return Number(e.state);
+    }
+
+    return null;
+}
+const protectedControl=(c,id)=>c?.profile==='server'||/server/i.test(id||'');
+class ARGlassAppliance extends HTMLElement {
+ constructor(){super();this.attachShadow({mode:'open'});this._busy=false;this._pending=null;this._msg='';this._serial=0;
+ this.shadowRoot.innerHTML=`<style>
+ :host{display:block;min-width:0;color:#eef4fc;--accent:#7dd3fc}*{box-sizing:border-box}[hidden]{display:none!important}
+ ha-card{width:100%;min-width:0;height:auto;padding:14px;border:1px solid #dbeafe30;border-radius:22px;background:linear-gradient(145deg,#293d51e8,#182638ee);color:#eef4fc;box-shadow:0 6px 18px #0003,inset 0 1px 0 #ffffff12;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}ha-card.active{background:linear-gradient(145deg,#244b43e8,#182b3cee);--accent:#6ee7b7}
+ .head{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:10px;align-items:center}.iconbox{width:42px;height:42px;display:grid;place-items:center;background:#ffffff0d;border-radius:12px;color:var(--accent)}ha-icon{--mdc-icon-size:24px}.name{font-size:15px;font-weight:650;line-height:1.35;overflow-wrap:anywhere}.sub,.label{font-size:12px;color:#c5d3e2;line-height:1.4;overflow-wrap:anywhere}.headtext{min-width:0}.toggle{width:48px;height:28px;border:1px solid #ffffff24;border-radius:20px;padding:3px;background:#526479;display:flex;align-items:center;justify-content:flex-start;cursor:pointer}.toggle.on{justify-content:flex-end;background:#16a34a}.toggle:disabled{opacity:.5;cursor:default}.knob{height:20px;width:20px;border-radius:50%;background:#fff;box-shadow:0 2px 6px #0004;flex:none}.content{display:grid;gap:10px;margin-top:12px}.panel{min-width:0;background:#ffffff08;border:1px solid #ffffff12;border-radius:15px;padding:12px}.power-label{display:flex;align-items:center;gap:7px}.power-label ha-icon{--mdc-icon-size:17px;color:#fbbf24}.big{font-size:clamp(23px,5vw,32px);font-weight:650;line-height:1.2;font-variant-numeric:tabular-nums;margin-top:7px;overflow-wrap:anywhere}.unit{font-size:12px;color:#c5d3e2;font-weight:500}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat{display:grid;gap:5px;text-align:left;color:inherit;width:100%;font:inherit;cursor:pointer}.stat:disabled{cursor:default}.stat .value{font-size:clamp(16px,3vw,23px);line-height:1.25;font-weight:650;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.cost{font-size:14px;color:#6ee7b7;font-weight:600;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.status{font-size:11px;color:#facc75;line-height:1.4;overflow-wrap:anywhere}.hint{font-size:11px;color:#b9c9dc;line-height:1.4}.details{font:inherit;text-align:left;background:none;border:0;padding:0;color:inherit;cursor:pointer;width:100%}.details:disabled{cursor:default}.power-button{display:block;width:100%;text-align:left;color:inherit;font:inherit;cursor:pointer}.power-button:disabled{cursor:default}@media(max-width:250px){.stats{grid-template-columns:minmax(0,1fr)}.head{grid-template-columns:34px minmax(0,1fr) auto;gap:6px}.iconbox{width:34px;height:34px}ha-card{padding:10px}}
+ </style><ha-card><div class="head"><div class="iconbox"><ha-icon id="icon" icon="mdi:power-plug"></ha-icon></div><div class="headtext"><button class="details" id="details"><div class="name" id="name"></div><div class="sub" id="state"></div></button></div><button id="toggle" class="toggle" role="switch" aria-label="Alimentazione" data-ar-aria-label="Alimentazione" hidden><span class="knob"></span></button></div><div class="content"><button class="panel power-button" id="power"><div class="power-label"><ha-icon icon="mdi:flash"></ha-icon><span class="label" id="powerlabel" data-ar-text="Potenza istantanea">Potenza istantanea</span></div><div class="big"><span id="watts">—</span> <span class="unit">W</span></div></button><div class="stats" id="stats">${periods.map(([p,label])=>`<button id="${p}" class="panel stat"><span class="label">${label}</span><span class="value"><span id="${p}k">—</span> <span class="unit">kWh</span></span><span class="cost" id="${p}e">— €</span></button>`).join('')}</div><div class="hint" id="hint" hidden></div><div id="status" class="status" role="status" hidden></div></div></ha-card>`;
+ this.$=id=>this.shadowRoot.getElementById(id);
+ this.$('toggle').onclick=()=>this._toggle();
+ this.$('details').onclick=()=>this._more(this._detailId());
+ this.$('power').onclick=()=>this._more(powerId(this._config));
+ for(const [p] of periods)this.$(p).onclick=()=>this._more(energyId(this._config,p,'kwh'));
+ }
+ static getStubConfig(){return {profile:'asciugatrice',show_switch:false};}
+ static getConfigForm(){return {schema:[{name:'profile',required:true,selector:{select:{mode:'dropdown',options:Object.entries(profiles).map(([value,a])=>({value,label:tr(this,a[0])}))}}},{name:'name',selector:{text:{}}},{name:'icon',selector:{icon:{}}},...periods.flatMap(([p])=>['kwh','eur'].map(u=>({name:p+'_'+u,selector:{entity:{domain:'sensor'}}}))),{name:'power_entity',selector:{entity:{domain:'sensor'}}},{name:'show_switch',selector:{boolean:{}}},{name:'control_entity',selector:{entity:{domain:['switch','light']}}},{name:'confirm',selector:{boolean:{}}},{name:'hide_power',selector:{boolean:{}}},{name:'hide_week',selector:{boolean:{}}},{name:'hide_year',selector:{boolean:{}}},{name:'hide_costs',selector:{boolean:{}}}],computeLabel:s=>({profile:tr(this,"Elettrodomestico"),name:tr(this,"Nome visualizzato (opzionale)"),icon:tr(this,"Icona (opzionale)"),giorno_kwh:tr(this,"Energia oggi (kWh)"),giorno_eur:tr(this,"Costo oggi"),settimana_kwh:tr(this,"Energia settimana (kWh)"),settimana_eur:tr(this,"Costo settimana"),mese_kwh:tr(this,"Energia mese (kWh)"),mese_eur:tr(this,"Costo mese"),anno_kwh:tr(this,"Energia anno (kWh)"),anno_eur:tr(this,"Costo anno"),power_entity:tr(this,"Sensore potenza (sostituisce quello automatico)"),show_switch:tr(this,"Mostra interruttore alimentazione"),control_entity:tr(this,"Entità interruttore (sostituisce quella automatica)"),confirm:tr(this,"Richiedi conferma per il comando"),hide_power:tr(this,"Nascondi potenza istantanea"),hide_week:tr(this,"Nascondi settimana"),hide_year:tr(this,"Nascondi anno"),hide_costs:tr(this,"Nascondi costi in euro")})[s.name]||s.name};}
+ setConfig(config){if(!config)throw new Error(tr(this,"Configurazione mancante"));const c={profile:'asciugatrice',...config};if(!Object.hasOwn(profiles,c.profile))throw new Error(tr(this,"Profilo non valido"));if(c.power_entity&&!sensorOK(c.power_entity))throw new Error(tr(this,"Sensore potenza non valido"));if(c.control_entity&&!controlOK(c.control_entity))throw new Error(tr(this,"Interruttore non valido"));this._config=c;this._serial++;clearTimeout(this._timer);this._pending=null;this._busy=false;this._msg='';this._render();}
+ set hass(hass){this._hass=hass;;globalThis.ARGlassI18n.sync(this);this._render();}
+ getCardSize(){return 4;}
+ getGridOptions(){return {columns:12,min_columns:6,min_rows:3};}
+ _entity(id){return this._hass?.states?.[id];}
+ _detailId(){const c=this._config;return (c?.show_switch&&this._entity(controlId(c))?controlId(c):null)||energyId(c,'giorno','kwh');}
+ _more(id){if(id&&this._entity(id))this.dispatchEvent(new CustomEvent('hass-more-info',{detail:{entityId:id},bubbles:true,composed:true}));}
+ async _toggle(){const c=this._config,id=controlId(c),s=this._entity(id);if(!c?.show_switch||!controlOK(id)||!['on','off'].includes(s?.state)||this._busy||this._pending)return;const next=s.state==='on'?'off':'on';if(protectedControl(c,id)&&next==='off'){if(!window.confirm(tr(this,"ATTENZIONE: interrompere alimentazione o rete del server può arrestare Home Assistant e Pi-hole. Arresta Debian correttamente prima di spegnere. Continuare?")))return;}else if(c.confirm&&!window.confirm((next==='off'?tr(this,"Spegnere"):tr(this,"Accendere"))+' '+(c.name||tr(this,profileFor(c)[0]))+'?'))return;
+ const serial=++this._serial;this._busy=true;this._pending=next;this._msg='';this._render();try{await this._hass.callService(id.split('.')[0],'turn_'+next,{entity_id:id});if(serial===this._serial&&this._pending!==null){this._timer=setTimeout(()=>{if(serial!==this._serial)return;this._pending=null;this._busy=false;this._msg=tr(this,"Stato non confermato dal dispositivo");this._render();},15000);}}catch(e){if(serial===this._serial){this._pending=null;this._msg=tr(this,"Comando non riuscito");}}finally{if(serial===this._serial){this._busy=false;this._render();}}}
+ _render(){const c=this._config;if(!c||!this.$)return;const $=this.$,p=profileFor(c),id=controlId(c),s=this._entity(id),on=s?.state==='on',known=['on','off'].includes(s?.state),show=!!c.show_switch&&controlOK(id);if(this._pending&&s?.state===this._pending){this._pending=null;clearTimeout(this._timer);this._msg='';}this.shadowRoot.querySelector('ha-card').classList.toggle('active',show&&on);$('icon').setAttribute('icon',c.icon||p[1]);$('name').textContent=c.name||tr(this,p[0]);$('state').textContent=show?(known?(on?tr(this,"Alimentazione attiva"):tr(this,"Alimentazione spenta")):tr(this,"Interruttore non disponibile")):tr(this,"Monitoraggio energetico");$('details').disabled=!this._entity(this._detailId());$('toggle').hidden=!show;$('toggle').disabled=!known||this._busy||!!this._pending;$('toggle').classList.toggle('on',on);$('toggle').setAttribute('aria-checked',String(on));$('toggle').title=on?tr(this,"Spegni alimentazione"):tr(this,"Accendi alimentazione");
+ const pid=powerId(c),power=powerReading(this._entity(pid));$('power').hidden=!!c.hide_power;$('power').disabled=!this._entity(pid);$('powerlabel').textContent=c.profile==='daikin'&&!c.power_entity?tr(this,"Potenza stimata compressore"):tr(this,"Potenza istantanea");$('watts').textContent=fmt(power,0,1,this);
+ for(const [period,label] of periods){$(period).querySelector('.label').textContent=tr(this,label);const e=this._entity(energyId(c,period,'kwh')),cost=this._entity(energyId(c,period,'eur'));$(period).hidden=(period==='settimana'&&!!c.hide_week)||(period==='anno'&&!!c.hide_year);$(period).disabled=!e;$(period+'k').textContent=fmt(energyReading(e,'kWh'),2,3,this);$(period+'e').textContent=fmt(energyReading(cost,'EUR'),2,2,this)+' €';$(period+'e').hidden=!!c.hide_costs;}
+ const hint=c.show_switch&&!controlOK(id)?tr(this,"Seleziona un interruttore nell’editor."):c.profile==='scrivania'&&!pid&&!c.hide_power?tr(this,"Seleziona il sensore di potenza corretto nell’editor."):protectedControl(c,id)&&show?tr(this,"Spegnimento protetto: arrestare Debian prima di togliere corrente."):'';
+const missing = [];
+
+for(const [period] of periods){
+    for(const unit of ['kwh','eur']){
+        const id = energyId(c,period,unit);
+        const sensor = this._entity(id);
+        const expected = unit==='kwh'?'kWh':'EUR';
+
+        if(energyReading(sensor,expected)===null){
+            missing.push(
+                id + ': ' +
+                (sensor
+                    ? sensor.state + ' [' +
+                      (sensor.attributes?.unit_of_measurement || tr(this,"unità assente")) + ']'
+                    : tr(this,"sensore assente"))
+            );
+        }
+    }
+}
+
+const diagnostic = missing.length
+    ? tr(this,"Profilo: ")+keyFor(c)+' | '+missing.join(' | ')
+    : '';
+
+const message = [hint,diagnostic].filter(Boolean).join(' · ');
+$('hint').textContent=message;
+$('hint').hidden=!message;
+$('status').textContent=this._msg||(this._pending?tr(this,"In attesa di conferma…"):'');$('status').hidden=!$('status').textContent;
+ }
+ disconnectedCallback(){clearTimeout(this._timer);this._serial++;this._busy=false;this._pending=null;}
+}
+if(!customElements.get(TAG))customElements.define(TAG,ARGlassAppliance);
+window.customCards=window.customCards||[];if(!window.customCards.some(c=>c.type===TAG))window.customCards.push({type:TAG,get name(){return "AR Glass Dashboard · "+tr(null,"Elettrodomestici");},get description(){return tr(null,"Potenza, consumi e costi per periodo, con interruttore opzionale.");},preview:false});
+})();
+
+(() => {
+'use strict';
+const tr=globalThis.ARGlassI18n.t;
+
+const TAG='ar-glass-universal-battery';
+const groups={valves:'Termovalvole',temperature:'Sensori temperatura',security:'Sicurezza',diagnostic:'Diagnostica',extra:'Altri dispositivi'};
+const canonical=id=>id;
+const valid=id=>typeof id==='string'&&/^[a-z0-9_]+\.[a-z0-9_]+$/.test(id);
+const numeric=v=>v!==null&&v!==undefined&&typeof v!=='boolean'&&String(v).trim()!==''&&Number.isFinite(Number(v));
+const percent=v=>numeric(v)&&Number(v)>=0&&Number(v)<=100?Number(v):null;
+const live=e=>e&&e.state!==''&&!['unknown','unavailable'].includes(e.state);
+const fmt=(v,scope)=>v.toLocaleString(globalThis.ARGlassI18n.locale(scope),{maximumFractionDigits:1})+'%';
+const palette={good:'#6ee7b7',warn:'#facc75',critical:'#f87171',unknown:'#a7b5c8',diagnostic:'#facc75'};
+function readings(row,states,warning,critical,scope){
+ const e=states[row.id],a=e?.attributes||{};
+ let v=null, note='';
+ if(live(e)){
+  if(row.kind==='attribute')v=percent(a.battery_level??a.batteryLevel);
+  else if(['percent','extender'].includes(row.kind))v=String(a.unit_of_measurement||'').trim()==='%'?percent(e.state):null;
+  else if(row.kind==='binary'||row.id.startsWith('binary_sensor.')){
+   if(['on','off'].includes(e.state))return {value:null,status:row.kind==='binary'?'diagnostic':e.state==='on'?'critical':'good',text:tr(scope,a.device_class==='battery'?(e.state==='on'?'Batteria scarica':'Batteria non segnalata scarica'):(e.state==='on'?'Attivo':'Disattivo')),note:tr(scope,'Stato binario · percentuale non disponibile')};
+  }else if(row.kind==='auto'){
+   if(String(a.unit_of_measurement||'').trim()==='%'&&(a.device_class==='battery'||/battery|batteria/i.test(row.id)))v=percent(e.state);
+   else v=percent(a.battery_level??a.batteryLevel);
+  }
+ }
+ if(v===null)return {value:null,status:'unknown',text:'—',note:note||tr(scope,'Dato non disponibile')};
+ return {value:v,status:v<=critical?'critical':v<=warning?'warn':'good',text:fmt(v,scope),note};
+}
+function rowsFor(c,states){
+ const omitted=new Set((Array.isArray(c.exclude_entities)?c.exclude_entities:[]).map(canonical));
+ const discovered=Object.entries(states).flatMap(([id,e])=>{
+ const a=e.attributes||{};
+ const battery=a.device_class==='battery'||(/battery|batteria/i.test(id)&&a.unit_of_measurement==='%');
+ const attr=a.battery_level!=null||a.batteryLevel!=null;
+ if(!battery&&!attr)return [];
+ const group=id.startsWith('climate.')?'valves':a.device_class==='temperature'?'temperature':'extra';
+ return [{id,name:a.friendly_name||id,group,kind:id.startsWith('binary_sensor.')?'binary':battery?'auto':'attribute'}];
+ });
+ const rows=(c.auto_detect===false||c.profile==='extra'?[]:discovered).filter(r=>(c.profile==='all'||r.group===c.profile)&&!omitted.has(r.id));
+ const used=new Set(rows.map(r=>r.id));
+ for(const input of Array.isArray(c.extra_entities)?c.extra_entities:[]){
+  const id=canonical(input);if(!valid(id)||used.has(id)||omitted.has(id))continue;
+  const existing=discovered.find(r=>r.id===id);
+  rows.push(existing||{id,name:states[id]?.attributes?.friendly_name||id,group:'extra',kind:id.startsWith('binary_sensor.')?'binary':'auto'});used.add(id);
+ }
+ return rows;
+}
+const pathOK=p=>typeof p==='string'&&/^\/(?!\/)[a-zA-Z0-9_/-]+$/.test(p);
+const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
+const icon=(name)=>{const i=el('ha-icon');i.setAttribute('icon',name);return i;};
+class ARGlassBattery extends HTMLElement{
+ constructor(){super();this.attachShadow({mode:'open'});this.shadowRoot.innerHTML=`<style>
+ :host{display:block;min-width:0;color:#eef4fc}*{box-sizing:border-box}ha-card{width:100%;height:auto;min-width:0;padding:14px;border:1px solid #dbeafe30;border-radius:22px;background:linear-gradient(145deg,#293d51e8,#182638ee);color:#eef4fc;box-shadow:0 6px 18px #0003,inset 0 1px 0 #ffffff12;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);container-type:inline-size}.head{display:grid;grid-template-columns:42px minmax(0,1fr);align-items:center;gap:10px;margin-bottom:12px}.iconbox{width:42px;height:42px;display:grid;place-items:center;background:#ffffff0d;border-radius:12px;color:#6ee7b7}.title{font-weight:650;font-size:16px;overflow-wrap:anywhere}.sub,.label,.note{font-size:12px;color:#c5d3e2;line-height:1.4;overflow-wrap:anywhere}.summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.stat{background:#ffffff08;border:1px solid #ffffff15;border-radius:13px;padding:9px 5px;text-align:center;min-width:0}.count{font-size:24px;font-weight:650;font-variant-numeric:tabular-nums}.group{margin-top:16px}.heading{font-size:14px;font-weight:650;margin-bottom:7px}.list{display:grid;gap:5px}.item{display:grid;grid-template-columns:24px minmax(0,1fr);align-items:center;gap:9px;background:#ffffff06;border:1px solid #ffffff10;border-radius:11px;width:100%;padding:8px;color:inherit;text-align:left;font:inherit;cursor:pointer;min-width:0}.item:disabled{cursor:default}.body{display:grid;gap:5px;min-width:0}.line{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:7px;align-items:center}.name{font-size:12px;line-height:1.3;overflow-wrap:anywhere}.value{font-size:13px;font-weight:650;font-variant-numeric:tabular-nums;max-width:100%;text-align:right}.bar{height:5px;background:#ffffff14;border-radius:8px;overflow:hidden}.fill{height:100%;border-radius:8px}.note{font-size:11px}.foot{margin-top:10px;font-size:11px;color:#c5d3e2;line-height:1.5}@container(max-width:280px){.summary{grid-template-columns:1fr 1fr 1fr}.stat{padding:7px 3px}.label{font-size:10px}.line{grid-template-columns:minmax(0,1fr)}.value{text-align:left}}button:focus-visible{outline:2px solid #7dd3fc;outline-offset:2px}
+ ha-card.compact{height:100%;min-height:112px;padding:12px 13px;border-radius:21px;background:linear-gradient(140deg,#203b36a8,rgba(16,26,43,.76) 80%),linear-gradient(160deg,rgba(255,255,255,.12),transparent 50%);border-color:rgba(226,232,240,.20);box-shadow:0 6px 20px #0003,inset 0 1px 0 #ffffff1a;display:grid;align-items:stretch}ha-card.compact .head{display:none}.shortcut{border:0;background:none;color:inherit;font:inherit;width:100%;height:100%;padding:0;text-align:left;display:grid;grid-template-rows:auto 1fr auto auto;gap:3px;cursor:pointer;min-width:0}.shortcut .top{display:grid;grid-template-columns:29px minmax(0,1fr) 15px;align-items:center;gap:5px}.shortcut .top ha-icon{--mdc-icon-size:26px}.shortcut .top .arrow{--mdc-icon-size:15px;color:#94a3b8}.shortcut .status{font-size:12px;font-weight:650;text-align:right;overflow-wrap:anywhere;line-height:1.15}.shortcut .name{font-size:clamp(13px,1.5vw,17px);font-weight:650;line-height:1.25}.shortcut .counts{display:flex;flex-wrap:wrap;gap:2px 7px;font-size:11px;line-height:1.25;font-variant-numeric:tabular-nums}.shortcut .diag{font-size:10px;color:#c5d3e2;line-height:1.2;overflow-wrap:anywhere}.shortcut:focus-visible{outline:2px solid #7dd3fc;outline-offset:2px;border-radius:5px}
+ </style><ha-card id="card"><div class="head"><div class="iconbox"><ha-icon id="icon" icon="mdi:battery-charging"></ha-icon></div><div><div id="title" class="title"></div><div id="sub" class="sub"></div></div></div><div id="content"></div></ha-card>`;this.$=id=>this.shadowRoot.getElementById(id);}
+ static getStubConfig(){return {profile:'all',warning:50,critical:20,display:'summary',navigation_path:'/ar-glass-universal/batterie',auto_detect:true};}
+ static getConfigForm(){return {schema:[{name:'name',selector:{text:{}}},{name:'icon',selector:{icon:{}}},{name:'display',selector:{select:{mode:'dropdown',options:[{value:'summary',label:tr(this,"Riepilogo compatto")},{value:'detail',label:tr(this,"Centro batterie completo")}]}}},{name:'navigation_path',selector:{text:{}}},{name:'profile',selector:{select:{mode:'dropdown',options:[{value:'all',label:tr(this,"Tutta la domotica")},{value:'valves',label:tr(this,groups.valves)},{value:'temperature',label:tr(this,groups.temperature)},{value:'security',label:tr(this,groups.security)},{value:'diagnostic',label:tr(this,groups.diagnostic)},{value:'extra',label:tr(this,"Solo entità selezionate")}]}}},{name:'warning',selector:{number:{min:0,max:100,step:1,mode:'box',unit_of_measurement:'%'}}},{name:'critical',selector:{number:{min:0,max:100,step:1,mode:'box',unit_of_measurement:'%'}}},{name:'only_attention',selector:{boolean:{}}},{name:'auto_detect',selector:{boolean:{}}},{name:'extra_entities',selector:{entity:{multiple:true}}},{name:'exclude_entities',selector:{entity:{multiple:true}}}],computeLabel:s=>({name:tr(this,"Nome"),icon:tr(this,"Icona"),display:tr(this,"Modalità di visualizzazione"),navigation_path:tr(this,"Percorso pagina batterie (per il riepilogo)"),profile:tr(this,"Gruppo di dispositivi"),warning:tr(this,"Soglia di attenzione (≤)"),critical:tr(this,"Soglia critica (≤)"),only_attention:tr(this,"Mostra solo problemi e dati mancanti"),auto_detect:tr(this,"Rileva automaticamente le batterie"),extra_entities:tr(this,"Aggiungi entità batteria"),exclude_entities:tr(this,"Escludi entità")}[s.name]||s.name)};}
+ setConfig(config){if(!config)throw new Error(tr(this,"Configurazione mancante"));const c={profile:'all',warning:50,critical:20,display:'detail',navigation_path:'/ar-glass-universal/batterie',auto_detect:true,...config};if(!['summary','detail'].includes(c.display))throw new Error(tr(this,"Modalità non valida"));if(c.display==='summary'&&!pathOK(c.navigation_path))throw new Error(tr(this,"Inserire un percorso locale valido, es. /ar-glass-universal-lab/batterie"));if(!['all',...Object.keys(groups)].includes(c.profile))throw new Error(tr(this,"Profilo non valido"));c.warning=percent(c.warning)??50;c.critical=percent(c.critical)??20;if(c.critical>c.warning)throw new Error(tr(this,"La soglia critica non può superare quella di attenzione"));this._config=c;this._signature=null;this._render();}
+ set hass(hass){this._hass=hass;;globalThis.ARGlassI18n.sync(this);this._render();}
+ getCardSize(){return this._config?.display==='summary'?2:4;}
+ getGridOptions(){return this._config?.display==='summary'?{columns:6,rows:2,min_columns:4,min_rows:2}:{columns:12,min_columns:6,min_rows:3};}
+ _more(id){if(this._hass?.states?.[id])this.dispatchEvent(new CustomEvent('hass-more-info',{detail:{entityId:id},bubbles:true,composed:true}));}
+ _compact(c,rows){
+  const counts=Object.fromEntries(['good','warn','critical','diagnostic','unknown'].map(s=>[s,rows.filter(r=>r.status===s).length]));
+  const problem=counts.critical?'critical':counts.warn?'warn':counts.diagnostic?'diagnostic':counts.unknown||!rows.length?'unknown':'good';
+  const status=counts.critical?counts.critical+tr(this," critiche"):counts.warn?counts.warn+tr(this," attenzione"):counts.diagnostic?tr(this,"Da verificare"):counts.unknown?tr(this,"Dati mancanti"):rows.length?tr(this,"Tutte OK"):tr(this,"Nessun dato");
+  const btn=el('button','shortcut');btn.type='button';btn.setAttribute('aria-label',tr(this,"Apri ")+(c.name||tr(this,"Centro batterie")));
+  btn.onclick=()=>{history.pushState(null,'',c.navigation_path);window.dispatchEvent(new CustomEvent('location-changed',{detail:{replace:false}}));};
+  const top=el('div','top'),ico=icon(c.icon||'mdi:battery-charging');ico.style.color=palette[problem];const label=el('span','status',status);label.style.color=palette[problem];const arrow=icon('mdi:arrow-top-right');arrow.className='arrow';top.append(ico,label,arrow);
+  const totals=el('div','counts');for(const [k,text] of [['good','OK'],['warn',tr(this,"basse")],['critical',tr(this,"crit.")]]){const n=el('span','',counts[k]+' '+text);n.style.color=palette[k];totals.append(n);}
+  const diag=el('div','diag',counts.diagnostic+tr(this," diagnostica · ")+counts.unknown+tr(this," mancanti"));
+  btn.append(top,el('div','name',c.name||tr(this,"Centro batterie")),totals,diag);
+  this.$('content').replaceChildren(btn);
+ }
+ _render(){const c=this._config;if(!c)return;const states=this._hass?.states||{};const rows=rowsFor(c,states).map(r=>({...r,...readings(r,states,c.warning,c.critical,this),exists:!!states[r.id]}));const signature=JSON.stringify([c,rows,this._arLocale]);if(signature===this._signature)return;this._signature=signature;this.$('card').classList.toggle('compact',c.display==='summary');if(c.display==='summary'){this._compact(c,rows);return;}
+ this.$('title').textContent=c.name||tr(this,"Centro batterie");this.$('icon').setAttribute('icon',c.icon||'mdi:battery-charging');this.$('sub').textContent=rows.length+tr(this," dispositivi monitorati");
+ const content=this.$('content'),fragment=document.createDocumentFragment();const summary=el('div','summary');
+ for(const [status,label] of [['good',tr(this,"Buone")],['warn',tr(this,"Attenzione")],['critical',tr(this,"Critiche")]]){const n=el('div','stat');const v=el('div','count',String(rows.filter(r=>r.status===status).length));v.style.color=palette[status];n.append(v,el('div','label',label));summary.append(n);}fragment.append(summary);
+ const shown=rows.filter(r=>!c.only_attention||r.status!=='good');
+ for(const [group,title] of Object.entries(groups)){const members=shown.filter(r=>r.group===group);if(!members.length)continue;const section=el('section','group');section.dataset.group=group;section.append(el('div','heading',tr(this,title)));const list=el('div','list');for(const r of members){const button=el('button','item');button.type='button';button.disabled=!r.exists;button.onclick=()=>this._more(r.id);const i=icon(r.status==='diagnostic'?'mdi:alert-circle-outline':r.value===null?'mdi:battery-unknown':r.value<=c.critical?'mdi:battery-alert-variant-outline':r.value<=50?'mdi:battery-40':'mdi:battery');i.style.color=palette[r.status];const body=el('div','body');const line=el('div','line');const val=el('span','value',r.text);val.style.color=palette[r.status];line.append(el('span','name',r.name),val);body.append(line);if(r.value!==null){const bar=el('div','bar');const fill=el('div','fill');fill.style.width=r.value+'%';fill.style.background=palette[r.status];bar.append(fill);body.append(bar);}if(r.note)body.append(el('div','note',r.note));button.append(i,body);list.append(button);}section.append(list);fragment.append(section);}
+ if(!shown.length)fragment.append(el('div','foot',rows.length?tr(this,"Nessun problema rilevato nei dispositivi selezionati."):tr(this,"Nessun dispositivo selezionato.")));
+ const unknown=rows.filter(r=>r.status==='unknown').length,diagnostic=rows.filter(r=>r.status==='diagnostic').length;
+ fragment.append(el('div','foot',`${tr(this,"Soglie: critica ≤ ")}${c.critical}${tr(this,"% · attenzione ≤ ")}${c.warning}${tr(this,"%. Diagnostica: ")}${diagnostic}${tr(this," · dati mancanti: ")}${unknown}${tr(this,". Le voci diagnostiche non sono conteggiate nei tre indicatori.")}`));
+
+/* AR_GLASS_GRID_130 */
+
+const groupCards = Array.from(
+    fragment.querySelectorAll('section.group')
+);
+
+if (groupCards.length) {
+
+    const layout = document.createElement('div');
+    layout.style.cssText = `
+        display:grid;
+        gap:14px;
+        width:100%;
+        min-width:0;
+        box-sizing:border-box;
+    `;
+
+    const topGrid = document.createElement('div');
+    topGrid.style.cssText = `
+        display:grid;
+        grid-template-columns:
+          repeat(auto-fit,minmax(min(100%,280px),1fr));
+        gap:14px;
+        align-items:start;
+        min-width:0;
+    `;
+
+    const attention = rows.filter(r =>
+        r.status === 'warn' ||
+        r.status === 'critical'
+    );
+
+    if (attention.length) {
+        const alert = document.createElement('div');
+        const critical = attention.some(
+            r => r.status === 'critical'
+        );
+
+        alert.style.cssText = `
+            padding:12px 14px;
+            border-radius:14px;
+            font-size:13px;
+            line-height:1.6;
+            background:rgba(255,185,70,.09);
+            border:1px solid rgba(255,185,70,.25);
+            color:#ffd080;
+        `;
+
+        if (critical) {
+            alert.style.color = '#ff8585';
+            alert.style.background = 'rgba(255,80,80,.09)';
+            alert.style.borderColor = 'rgba(255,80,80,.3)';
+        }
+
+        const title = document.createElement('strong');
+        title.textContent = tr(this,"Batterie da controllare");
+        title.style.display = 'block';
+        alert.append(title);
+
+        for (const r of attention) {
+            const line = document.createElement('div');
+            const group = tr(this,groups[r.group] || '');
+            line.textContent =
+                (group ? group + ' - ' : '') +
+                (r.name || r.id) + ': ' +
+                (r.value == null ? tr(this,"N/D") : r.value + '%');
+            alert.append(line);
+        }
+
+        fragment.insertBefore(alert, groupCards[0]);
+    }
+
+    fragment.insertBefore(layout, groupCards[0]);
+
+    layout.append(topGrid);
+
+    const wideGroups = [];
+    const diagnostics = [];
+
+    for (const group of groupCards) {
+
+        group.style.minWidth = '0';
+        group.style.margin = '0';
+        group.style.padding = '12px';
+        group.style.borderRadius = '16px';
+        group.style.background = 'rgba(255,255,255,.025)';
+        group.style.border = '1px solid rgba(255,255,255,.08)';
+        group.style.boxSizing = 'border-box';
+
+        const heading = group.querySelector('.heading');
+        const name = group.dataset.group;
+
+        if (heading) {
+            heading.style.fontSize = '14px';
+            heading.style.marginBottom = '10px';
+        }
+
+        const list = group.querySelector('.list');
+
+        if (name==='valves' || name==='temperature') {
+
+            topGrid.append(group);
+
+        } else {
+
+            if (list) {
+                list.style.display = 'grid';
+                list.style.gridTemplateColumns =
+                    'repeat(auto-fit,minmax(min(100%,max(260px,45%)),1fr))';
+                list.style.gap = '8px';
+                list.style.alignItems = 'start';
+            }
+
+            if (name==='diagnostic') {
+                diagnostics.push(group);
+            } else {
+                wideGroups.push(group);
+            }
+        }
+    }
+
+    if (!topGrid.children.length) {
+        topGrid.remove();
+    }
+
+    for (const group of wideGroups) {
+        layout.append(group);
+    }
+
+    for (const group of diagnostics) {
+        layout.append(group);
+    }
+}
+
+content.replaceChildren(fragment);
+
+
+ }
+}
+if(!customElements.get(TAG))customElements.define(TAG,ARGlassBattery);
+window.customCards=window.customCards||[];if(!window.customCards.some(c=>c.type===TAG))window.customCards.push({type:TAG,get name(){return "AR Glass Dashboard · "+tr(null,"Centro batterie");},get description(){return tr(null,"Riepilogo Classic Glass o centro completo; rilevamento automatico e selezione manuale.");},preview:false});
+})();
+
+(() => {
+  'use strict';
+const tr=globalThis.ARGlassI18n.t;
+
+  const TAG = 'ar-glass-universal-color-editor';
+  const validColor = value => typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value);
+  class ColorEditor extends HTMLElement {
+    constructor() {
+      super();
+      this.attachShadow({mode:'open'});
+      this.shadowRoot.innerHTML = `
+        <style>
+          :host{display:block}
+          .appearance{display:grid;gap:12px;margin-top:16px}
+          h3{margin:0;font-size:16px;font-weight:600}
+          .colors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+          .picker{display:grid;gap:6px;min-width:0;padding:12px;border:1px solid var(--divider-color,#888);border-radius:12px}
+          label{display:grid;gap:8px;font-size:14px}
+          input[type=color]{box-sizing:border-box;width:100%;height:44px;padding:3px;cursor:pointer;border:1px solid var(--divider-color,#888);border-radius:8px;background:var(--card-background-color,transparent)}
+          .hint{font-size:12px;color:var(--secondary-text-color)}
+          button{min-height:36px;border:1px solid var(--divider-color,#888);background:transparent;color:var(--primary-text-color);border-radius:8px;cursor:pointer;padding:6px 10px;font:inherit}
+          button:disabled{opacity:.45;cursor:default}
+          input:focus-visible,button:focus-visible{outline:2px solid var(--primary-color,#7dd3fc);outline-offset:2px}
+        </style>
+        <ha-form></ha-form>
+        <section class="appearance"><h3 data-ar-text="Aspetto">Aspetto</h3><div class="colors"></div></section>`;
+      this.form = this.shadowRoot.querySelector('ha-form');
+      this.inputs = new Map();
+      this.form.addEventListener('value-changed', event => {
+        event.stopPropagation();
+        if (!this.definition || !this.config) return;
+        const next = {...this.config};
+        for (const field of this.definition.schema) delete next[field.name];
+        Object.assign(next, event.detail.value || {});
+        this.commit(next);
+      });
+    }
+    setDefinition(definition, defaults) {
+      this.definition = {...definition,schema:definition.schema.filter(field => !['accent','surface'].includes(field.name))};
+      this.defaults = defaults;
+      this.form.schema = this.definition.schema;
+      this.form.computeLabel = this.definition.computeLabel;
+      this.form.computeHelper = this.definition.computeHelper;
+      const container = this.shadowRoot.querySelector('.colors');
+      container.replaceChildren();
+      this.inputs.clear();
+      for (const [key,title] of [['accent',tr(this,"Colore icona")],['surface',tr(this,"Colore sfondo")]]) {
+        const box = document.createElement('div');box.className='picker';
+        const label = document.createElement('label');label.textContent=title;const caption=document.createElement('span');caption.textContent=title;label.textContent='';label.append(caption);
+        const input = document.createElement('input');input.type='color';
+        label.append(input);
+        const hint = document.createElement('div');hint.className='hint';
+        const reset = document.createElement('button');reset.type='button';reset.textContent=tr(this,"Ripristina predefinito");
+        input.onchange = () => this.commit({...this.config,[key]:input.value});
+        reset.onclick = () => {const next={...this.config};delete next[key];this.commit(next);};
+        box.append(label,hint,reset);container.append(box);
+        this.inputs.set(key,{input,hint,reset,caption});
+      }
+      this.update();
+    }
+    set hass(value) { this.h=value;globalThis.ARGlassI18n.sync(this);this.form.hass = value;this.update(); }
+    setConfig(config) { this.config={...config};this.update(); }
+    update() {
+      if (!this.config || !this.definition) return;
+      const data = Object.fromEntries(this.definition.schema.filter(field => this.config[field.name]!==undefined).map(field => [field.name,this.config[field.name]]));
+      const signature = JSON.stringify(data);
+      if (signature !== this.formSignature) {
+        this.formSignature=signature;
+        this.form.data=data;
+      }
+      const defaults = this.defaults(this.config);
+      for (const [key,ui] of this.inputs) {
+        ui.caption.textContent=tr(this,key==='accent'?'Colore icona':'Colore sfondo');ui.reset.textContent=tr(this,'Ripristina predefinito');const custom=validColor(this.config[key]);
+        ui.input.value=custom?this.config[key]:defaults[key];
+        ui.reset.disabled=!custom;
+        ui.hint.textContent=custom?tr(this,"Personalizzato"):tr(this,"Predefinito");
+      }
+    }
+    commit(config) {
+      this.setConfig(config);
+      this.dispatchEvent(new CustomEvent('config-changed',{detail:{config},bubbles:true,composed:true}));
+    }
+  }
+  if (!customElements.get(TAG)) customElements.define(TAG,ColorEditor);
+})();
+(() => {
+const tr=globalThis.ARGlassI18n.t;
+
+  const TAG = 'ar-glass-universal-cover';
+  class Cover extends HTMLElement {
+    static getStubConfig() { return {entity: ''}; }
+    static getConfigForm() {
+      return {schema:[
+        {name:'entity',required:true,selector:{entity:{filter:{domain:'cover'}}}},
+        {name:'name',selector:{text:{}}},
+        {name:'icon',selector:{icon:{}}}
+      ],computeLabel:f=>tr(this,({entity:'Entità',name:'Nome visualizzato',icon:'Icona'})[f.name]||f.name)};
+    }
+    constructor(){
+      super();
+      this.attachShadow({mode:'open'});
+      this.shadowRoot.innerHTML = `<style>
+        :host{display:block;min-width:0}*{box-sizing:border-box}
+        ha-card{color:#f4f7fc;background:linear-gradient(145deg,#293d51,#182638);border:1px solid #dbeafe35;border-radius:20px;box-shadow:0 4px 16px #0003,inset 0 1px 0 #ffffff0f;padding:14px;display:grid;gap:12px;backdrop-filter:blur(6px)}
+        .header{display:flex;gap:10px;align-items:center}.header ha-icon{color:#7dd3fc}.name{font-weight:650}.state{font-size:12px;color:#b4c3d6}
+        .actions{display:flex;gap:8px}button{flex:1;min-height:44px;color:#f1f5f9;border:1px solid #ffffff30;background:#ffffff0b;border-radius:14px;font:inherit;cursor:pointer}button:disabled{opacity:.4;cursor:default}input{width:100%;accent-color:#7dd3fc}.position{display:grid;gap:4px;font-size:13px}[hidden]{display:none!important}
+      </style><ha-card><div class="header"><ha-icon id="icon" icon="mdi:blinds"></ha-icon><div><div class="name"></div><div class="state"></div></div></div><div class="actions"><button data-feature="1" data-service="open_cover"><ha-icon icon="mdi:chevron-up"></ha-icon><span data-ar-text="Apri">Apri</span></button><button data-feature="8" data-service="stop_cover"><ha-icon icon="mdi:stop"></ha-icon><span>Stop</span></button><button data-feature="2" data-service="close_cover"><ha-icon icon="mdi:chevron-down"></ha-icon><span data-ar-text="Chiudi">Chiudi</span></button></div><label class="position" hidden><span id="position"></span><input type="range" min="0" max="100" step="1" aria-label="Posizione di apertura" data-ar-aria-label="Posizione di apertura"></label><div class="state" role="status"></div></ha-card>`;
+      this.$ = s=>this.shadowRoot.querySelector(s);
+      for(const button of this.shadowRoot.querySelectorAll('button'))button.onclick=()=>this.command(button.dataset.service,Number(button.dataset.feature));
+      this.$('input').oninput=e=>{this.dragging=true;this.$('#position').textContent=tr(this,"Apertura ")+e.target.value+'%';};
+      this.$('input').onchange=e=>{this.dragging=false;this.command('set_cover_position',4,{position:Number(e.target.value)});};
+    }
+    setConfig(c){this.c=c;this.render();}
+    set hass(h){this.h=h;;globalThis.ARGlassI18n.sync(this);this.render();}
+    getGridOptions(){return {columns:6,rows:'auto',min_columns:4};}
+    render(){
+      if(!this.c)return;
+      const e=this.h?.states?.[this.c.entity];
+      const flags=Number(e?.attributes?.supported_features)||0;
+      const live=e&&!['unknown','unavailable'].includes(e.state);
+      this.$('.name').textContent=this.c.name||e?.attributes?.friendly_name||tr(this,"Tapparella");
+      this.$('#icon').setAttribute('icon',this.c.icon||'mdi:blinds');
+      this.$('.state').textContent=({open:tr(this,"Aperta"),closed:tr(this,"Chiusa"),opening:tr(this,"In apertura"),closing:tr(this,"In chiusura")})[e?.state]||tr(this,"Non disponibile");
+      const position=e?.attributes?.current_position;
+      for(const b of this.shadowRoot.querySelectorAll('button')){
+        b.hidden=!(flags&Number(b.dataset.feature));
+        b.disabled=!live||this.busy;
+      }
+      this.$('.position').hidden=!(flags&4);
+      this.$('input').disabled=!live||this.busy;
+      if(!this.dragging){
+        this.$('input').value=Number.isFinite(position)?position:0;
+        this.$('#position').textContent=Number.isFinite(position)?tr(this,"Apertura ")+position+'%':tr(this,"Posizione non disponibile");
+      }
+    }
+    async command(service,flag,data={}){
+      const e=this.h?.states?.[this.c.entity];
+      if(this.busy||!e||!e.entity_id.startsWith('cover.')||['unknown','unavailable'].includes(e.state)||!(e.attributes.supported_features&flag))return;
+      this.busy=true;this.render();
+      try{await this.h.callService('cover',service,{entity_id:e.entity_id,...data});this.$('[role=status]').textContent='';}
+      catch{this.$('[role=status]').textContent=tr(this,"Comando non riuscito.");}
+      finally{this.busy=false;this.render();}
+    }
+  }
+  customElements.define(TAG,Cover);
+  (window.customCards ||= []).push({type:TAG,get name(){return "AR Glass Dashboard · "+tr(null,"Tapparelle");},get description(){return tr(null,"Apertura, stop, chiusura e posizione supportata.");}});
+})();
+(() => {
+  'use strict';
+const tr=globalThis.ARGlassI18n.t;
+
+  const TAG = 'ar-glass-universal-daikin';
+  const MODES=[['cool','Raffrescamento','mdi:snowflake','#60a5fa'],['dry','Deumidifica','mdi:water-percent','#67e8f9'],['heat','Riscaldamento','mdi:fire','#fb923c'],['fan_only','Ventilazione','mdi:fan','#6ee7b7'],['heat_cool','Automatico','mdi:autorenew','#c4b5fd'],['off','Spento','mdi:power','#94a3b8']];
+  const labels={Auto:'Automatica',Silence:'Silenziosa',Off:'Ferme',Vertical:'Verticale',Horizontal:'Orizzontale','3D':'3D · entrambe',none:'Normale',away:'Assenza',eco:'Eco',boost:'Boost'};
+  const numeric = v => v !== null && v !== undefined && String(v).trim() !== '' && Number.isFinite(Number(v));
+  const fmt = (n,scope) => numeric(n) ? Number(n).toLocaleString(globalThis.ARGlassI18n.locale(scope),{minimumFractionDigits:1,maximumFractionDigits:1}) : '—';
+  const clamp = (n,l,h) => Math.min(h,Math.max(l,n));
+  const tint = n => !numeric(n) ? '#94a3b8' : n<=16 ? '#60a5fa' : n<=19 ? '#67e8f9' : n<=21.5 ? '#facc75' : n<=24 ? '#fb923c' : '#f87171';
+  const near = (a,b) => numeric(a)&&numeric(b)&&Math.abs(Number(a)-Number(b))<0.01;
+  const climateId = id => typeof id==='string' && /^climate\.[a-z0-9_]+$/.test(id);
+  class ARGlassDaikin extends HTMLElement {
+    constructor(){
+      super(); this.attachShadow({mode:'open'});
+      this._draft=null; this._review=null; this._dragging=false; this._scale=null; this._pending=null; this._message=''; this._busy=false; this._serial=0;
+      this.shadowRoot.innerHTML=`
+        <style>
+          :host{display:block;min-width:0;color:#f1f5f9;--accent:#facc75;}
+          ha-card{box-sizing:border-box;width:100%;height:auto;min-width:0;padding:16px 16px 12px;border:1px solid #dbeafe30;border-radius:22px;background:linear-gradient(145deg,#293f56e8,#142336ee);box-shadow:0 6px 18px #0003,inset 0 1px 0 #ffffff12;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#f1f5f9;}
+          .head{display:flex;align-items:center;gap:8px;min-width:0;}
+          .head ha-icon{color:var(--accent);--mdc-icon-size:21px;flex:none;}
+          .name{font-weight:650;font-size:15px;flex:1;min-width:0;overflow-wrap:anywhere;}
+          .ambient{font-size:12px;color:#c5d5e5;text-align:right;white-space:nowrap;}
+          .dial{position:relative;width:min(100%,210px);aspect-ratio:1/1;margin:7px auto -6px;}
+          svg{display:block;width:100%;height:100%;overflow:visible;}
+          .progress{stroke:var(--accent);transition:stroke .14s,stroke-dasharray .12s;}
+          .dialtext{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;pointer-events:none;padding-bottom:7px;}
+          .target{font-size:clamp(29px,7vw,43px);font-weight:650;line-height:1.12;letter-spacing:-1.6px;font-variant-numeric:tabular-nums;}
+          .subtitle{font-size:11px;color:#d4deeb;}
+          .mode{font-size:10px;font-weight:650;letter-spacing:.7px;color:var(--accent);margin-top:5px;text-align:center;}
+          .range{display:block;appearance:none;-webkit-appearance:none;width:100%;height:38px;margin:0;background:transparent;cursor:pointer;touch-action:pan-y;box-sizing:border-box;accent-color:var(--accent);}
+          .range::-webkit-slider-runnable-track{height:8px;background:linear-gradient(90deg,#60a5fa,#67e8f9,#facc75,#fb923c,#f87171);border-radius:20px;}
+          .range::-moz-range-track{height:8px;background:linear-gradient(90deg,#60a5fa,#67e8f9,#facc75,#fb923c,#f87171);border-radius:20px;}
+          .range::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;background:var(--accent);border:3px solid #fff;width:26px;height:26px;border-radius:50%;margin-top:-9px;box-shadow:0 2px 8px #0007;}
+          .range::-moz-range-thumb{background:var(--accent);border:3px solid #fff;width:20px;height:20px;border-radius:50%;box-shadow:0 2px 8px #0007;}
+          .range:disabled{opacity:.42;cursor:default;}.range:focus-visible{outline:2px solid #7dd3fc;outline-offset:3px;border-radius:10px;}
+          .controls{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;gap:8px;align-items:center;margin-top:3px;}
+          .step{box-sizing:border-box;width:42px;height:42px;padding:0;display:grid;place-items:center;border:1px solid #dbeafe40;border-radius:50%;background:#ffffff12;color:#f1f5f9;font:500 27px/1 system-ui;cursor:pointer;touch-action:manipulation;}
+          .step:active{background:#ffffff28;}.step:disabled{opacity:.35;cursor:default;}.step:focus-visible{outline:2px solid #7dd3fc;outline-offset:2px;}
+          .review{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px;}.review[hidden]{display:none;}
+          .review button{border:1px solid #dbeafe40;border-radius:12px;background:#ffffff12;color:#f1f5f9;padding:9px 13px;font:600 12px system-ui;cursor:pointer;}.review .apply{background:#854d25;border-color:#fdba74;}.review button:disabled{opacity:.4;}
+          .limits{display:flex;justify-content:space-between;font-size:11px;color:#b9cadc;}
+          .status{min-height:30px;font-size:11px;line-height:1.4;margin-top:8px;color:#c5d5e5;text-align:center;overflow-wrap:anywhere;}.status.wait{color:#fcd38b;}.status.error{color:#fda4af;}
+          .mode{display:none}.ambient{white-space:normal;flex:none;max-width:42%;line-height:1.4}.dial{width:min(100%,210px);margin:7px auto 0}.dialtext{padding:0;gap:4px}.target{font-size:clamp(28px,6vw,40px)}.subtitle{font-size:10px;text-align:center;max-width:70%;line-height:1.3}.active-mode{text-align:center;color:var(--accent);font-weight:650;font-size:13px;margin:0 0 8px;min-height:18px}.section-title{font-size:12px;color:#c5d5e5;margin:12px 0 8px;font-weight:650}.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;align-items:stretch}.mode-btn{box-sizing:border-box;min-width:0;width:100%;height:78px;border:1px solid #ffffff25;border-radius:13px;background:#ffffff09;color:#e5edf5;padding:6px 3px;display:grid;grid-template-rows:26px 30px;align-content:center;justify-items:center;align-items:center;gap:3px;cursor:pointer;touch-action:manipulation}.mode-btn ha-icon{--mdc-icon-size:24px;color:var(--mode-color)}.mode-btn span{display:flex;align-items:center;justify-content:center;text-align:center;font:550 11px/1.2 system-ui;overflow-wrap:anywhere;width:100%;height:30px}.mode-btn[aria-pressed=true]{border-color:var(--mode-color);background:color-mix(in srgb,var(--mode-color) 20%,transparent)}.mode-btn:disabled{opacity:.38;cursor:default}.setting{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:10px;padding:10px 0;border-top:1px solid #ffffff15;font-size:12px}.setting[hidden]{display:none}.setting select{box-sizing:border-box;width:100%;min-width:0;border:1px solid #ffffff25;border-radius:10px;background:#25394d;color:#eef6ff;font:500 13px system-ui;padding:8px 5px}.setting select:disabled{opacity:.45}.setting label{overflow-wrap:anywhere}.controls{grid-template-columns:42px minmax(0,1fr) 42px}.controls[hidden],.limits[hidden]{display:none}.remote{container-type:inline-size}.status{min-height:18px}.range::-webkit-slider-runnable-track{background:linear-gradient(90deg,#ffffff30,var(--accent))}.range::-moz-range-track{background:linear-gradient(90deg,#ffffff30,var(--accent))}@container (max-width: 285px){.modes{grid-template-columns:repeat(2,minmax(0,1fr))}.setting{grid-template-columns:minmax(0,1fr)}.head{flex-wrap:wrap}.ambient{max-width:100%}} 
+        </style>
+        <ha-card class="remote">
+          <div class="head"><ha-icon icon="mdi:air-conditioner"></ha-icon><div class="name"></div><div class="ambient"></div></div>
+          <div class="dial"><svg viewBox="0 0 190 190" aria-hidden="true"><circle cx="95" cy="95" r="77" pathLength="100" transform="rotate(135 95 95)" stroke="#ffffff20" stroke-width="12" stroke-linecap="round" stroke-dasharray="75 100" fill="none"/><circle class="progress" cx="95" cy="95" r="77" pathLength="100" transform="rotate(135 95 95)" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 100" fill="none"/></svg><div class="dialtext"><div class="target">—</div><div class="subtitle" data-ar-text="Temperatura desiderata">Temperatura desiderata</div><div class="mode"></div></div></div>
+          <div class="active-mode"></div><div class="controls"><button type="button" class="step minus" aria-label="Diminuisci temperatura" data-ar-aria-label="Diminuisci temperatura" disabled>−</button><input class="range" type="range" aria-label="Temperatura desiderata" data-ar-aria-label="Temperatura desiderata" disabled><button type="button" class="step plus" aria-label="Aumenta temperatura" data-ar-aria-label="Aumenta temperatura" disabled>+</button></div><div class="limits"><span class="min">—</span><span class="max">—</span></div><div class="status" role="status" aria-live="polite"></div><div class="review" hidden><button type="button" class="cancel" data-ar-text="Annulla">Annulla</button><button type="button" class="apply" data-ar-text="Conferma">Conferma</button></div>
+          <div class="section-title" data-ar-text="Modalità di funzionamento">Modalità di funzionamento</div><div class="modes">${MODES.map(([id,label,icon,color])=>`<button type="button" class="mode-btn" data-mode="${id}" style="--mode-color:${color}" aria-pressed="false" disabled><ha-icon icon="${icon}"></ha-icon><span>${label}</span></button>`).join('')}</div>
+          <div class="section-title" data-ar-text="Ventola e impostazioni">Ventola e impostazioni</div>
+          <div class="setting" data-field="fan_mode"><label for="fan" data-ar-text="Velocità ventola">Velocità ventola</label><select id="fan" disabled></select></div>
+          <div class="setting" data-field="swing_mode"><label for="swing" data-ar-text="Oscillazione alette">Oscillazione alette</label><select id="swing" disabled></select></div>
+          <div class="setting" data-field="preset_mode"><label for="preset" data-ar-text="Programma">Programma</label><select id="preset" disabled></select></div>
+        </ha-card>`;
+      const q = s=>this.shadowRoot.querySelector(s);
+      this._els={subtitle:q('.subtitle'),name:q('.name'),ambient:q('.ambient'),target:q('.target'),mode:q('.mode'),progress:q('.progress'),range:q('.range'),minus:q('.minus'),plus:q('.plus'),min:q('.min'),max:q('.max'),status:q('.status'),review:q('.review'),apply:q('.apply'),cancel:q('.cancel')};
+      this._stepTimer=null;this._op=null;this._opSerial=0;
+      for(const [button,direction] of [[this._els.minus,-1],[this._els.plus,1]]){
+        button.addEventListener('click',e=>{e.stopPropagation();this._nudge(direction);});
+      }
+      this._modeButtons=[...this.shadowRoot.querySelectorAll('.mode-btn')];
+      this._settings=[['fan_mode','fan_modes','set_fan_mode'],['swing_mode','swing_modes','set_swing_mode'],['preset_mode','preset_modes','set_preset_mode']].map(([field,list,service])=>({field,list,service,row:q(`[data-field="${field}"]`),select:q(`[data-field="${field}"] select`)}));
+      for(const b of this._modeButtons)b.addEventListener('click',e=>{e.stopPropagation();this._command('set_hvac_mode','hvac_mode','hvac_modes',b.dataset.mode);});
+      for(const item of this._settings)item.select.addEventListener('change',e=>{e.stopPropagation();this._command(item.service,item.field,item.list,item.select.value);});
+      const r=this._els.range;
+      this._els.apply.addEventListener('click',e=>{e.stopPropagation();const v=this._review;this._review=null;if(numeric(v))this._commit(v,true);else this._render();});
+      this._els.cancel.addEventListener('click',e=>{e.stopPropagation();this._review=null;this._message='';this._render();});
+      r.addEventListener('input',e=>{
+        e.stopPropagation();if(r.disabled||!this._scale)return;
+        const tick=Number(r.value),scale=this._scale;
+        if(!Number.isInteger(tick)||tick<0||tick>scale.count)return;
+        this._cancelStep();this._review=null;this._dragging=true;
+        this._draft=Number((scale.lo+tick*scale.step).toFixed(3));this._message='';this._render();
+      });
+      r.addEventListener('change',e=>{
+        e.stopPropagation();if(!this._dragging)return;
+        const value=this._draft;this._dragging=false;this._draft=null;
+        if(!r.disabled&&numeric(value))this._commit(value);else this._render();
+      });
+      const cancelDrag=()=>{if(this._dragging){this._dragging=false;this._draft=null;this._render();}};
+      r.addEventListener('pointercancel',cancelDrag);r.addEventListener('blur',cancelDrag);
+    }
+    setConfig(c){
+      if(c.entity && !climateId(c.entity))throw new Error(tr(this,"Seleziona un climatizzatore climate."));
+      if(c.room_sensor && !/^sensor\.[a-z0-9_]+$/.test(c.room_sensor))throw new Error(tr(this,"Seleziona un sensore di temperatura."));
+      if(this._config?.entity!==c.entity){this._opSerial++;clearTimeout(this._opTimer);this._op=null;this._cancelStep();this._review=null;this._dragging=false;this._scale=null;this._serial++;clearTimeout(this._timer);this._pending=null;this._draft=null;this._busy=false;this._message='';}
+      this._config={...c};this._render();
+    }
+    set hass(h){this._hass=h;;globalThis.ARGlassI18n.sync(this);this._render();}
+    set preview(v){this._preview=!!v;this._render();} get preview(){return this._preview;}
+    getCardSize(){return 9;}
+    getGridOptions(){return {columns:12,rows:'auto',min_columns:6,max_columns:12};}
+    static getStubConfig(hass,entities=[],fallback=[]){
+      const ids=[...(entities||[]),...(fallback||[]),...Object.keys(hass?.states||{})];
+      return {entity:ids.find(id=>climateId(id)&&hass?.states?.[id]?.attributes?.hvac_modes?.includes('cool'))||'',name:tr(hass,"Climatizzatore")};
+    }
+    static getConfigForm(){return {schema:[
+      {name:'entity',required:true,selector:{entity:{domain:'climate'}}},
+      {name:'room_sensor',selector:{entity:{domain:'sensor',device_class:'temperature'}}},
+      {name:'name',selector:{text:{}}}
+    ],computeLabel:f=>({entity:tr(this,"Climatizzatore"),room_sensor:tr(this,"Sensore temperatura ambiente"),name:tr(this,"Nome visualizzato")})[f.name],computeHelper:f=>f.name==='room_sensor'?tr(this,"Opzionale: usa un sensore ambiente separato; altrimenti la temperatura del climatizzatore."):undefined};}
+    _state(){
+      const e=this._hass?.states?.[this._config?.entity],a=e?.attributes||{};
+      const target=numeric(a.temperature)?Number(a.temperature):null;
+      const step=numeric(a.target_temp_step)&&Number(a.target_temp_step)>0?Number(a.target_temp_step):1;
+      const lo=numeric(a.min_temp)?Number(a.min_temp):null, hi=numeric(a.max_temp)?Number(a.max_temp):null;
+      const available=!!e&&!['unknown','unavailable'].includes(e.state);
+      const ok=available&&['heat','cool','heat_cool','auto'].includes(e.state)&&Boolean(Number(a.supported_features)&1)&&a.temperature_unit==='°C'&&target!==null&&lo!==null&&hi!==null&&hi>lo&&step>0&&step<=hi-lo;
+      return {e,a,target,step,lo,hi,ok,available};
+    }
+    _cancelStep(){clearTimeout(this._stepTimer);this._stepTimer=null;}
+    _nudge(direction){
+      const s=this._state();if(this._preview||!s.ok||this._busy||this._op)return;
+      const current=this._draft??this._review??this._pending?.target??s.target;
+      const tick=clamp(Math.round((current-s.lo)/s.step)+direction,0,Math.floor((s.hi-s.lo)/s.step+1e-8));
+      const next=Number((s.lo+tick*s.step).toFixed(3));
+      if(near(next,current))return;
+      this._cancelStep();this._review=null;this._dragging=false;this._draft=next;this._message='';
+      this._stepTimer=setTimeout(()=>{this._stepTimer=null;const value=this._draft;this._draft=null;if(numeric(value))this._commit(value);else this._render();},350);
+      this._render();
+    }
+    _commit(value,approved=false){
+      const s=this._state();if(this._preview||!s.ok||this._busy||this._op){this._render();return;}
+      if(!numeric(value)||Number(value)<s.lo-0.001||Number(value)>s.hi+0.001){this._message=tr(this,"Valore non valido: nessun comando inviato.");this._render();return;}
+      const target=Number((s.lo+Math.round((Number(value)-s.lo)/s.step)*s.step).toFixed(3));
+      if(target<s.lo-0.001||target>s.hi+0.001||!near(target,value)){this._message=tr(this,"Incremento non valido: nessun comando inviato.");this._render();return;}
+      // Large changes and upward moves to maximum require an explicit separate click.
+      if(!approved&&(Math.abs(target-s.target)>2.001||(target>s.target&&target>=s.hi-0.01))){this._review=target;this._message='';this._render();return;}
+      this._review=null;
+      if(this._pending&&near(target,this._pending.target)){this._render();return;}
+      if(!this._pending&&near(target,s.target)){this._render();return;}
+      const token=++this._serial;
+      clearTimeout(this._timer);this._pending={target,token};this._message='';this._busy=true;this._render();
+      this._timer=setTimeout(()=>{if(this._pending?.token===token){this._pending=null;this._busy=false;this._serial++;this._message=tr(this,"Valore non confermato da Home Assistant. Riprova o verifica il Daikin.");this._render();}},45000);
+      let request;
+      try{request=this._hass.callService('climate','set_temperature',{entity_id:this._config.entity,temperature:target});}
+      catch(err){request=Promise.reject(err);}
+      Promise.resolve(request).then(()=>{
+        if(this._serial!==token)return;this._busy=false;this._render();
+      }).catch(()=>{
+        if(this._serial!==token)return;this._busy=false;clearTimeout(this._timer);this._pending=null;this._message=tr(this,"Comando non riuscito. Riprova.");this._render();
+      });
+    }
+    _command(service,field,list,value){
+      const s=this._state();if(this._preview||!s.available||this._busy||this._pending||this._op||this._draft!==null||this._review!==null||!Array.isArray(s.a[list])||!s.a[list].includes(value)||(field!=='hvac_mode'&&s.e.state==='off')){this._render();return;}
+      if((field==='hvac_mode'?s.e.state:s.a[field])===value){this._render();return;}
+      const token=++this._opSerial;this._op={field,value,token};this._message='';this._render();
+      this._opTimer=setTimeout(()=>{if(this._op?.token===token){this._op=null;this._message=tr(this,"Impostazione non confermata da Home Assistant.");this._render();}},30000);
+      Promise.resolve().then(()=>{if(this._op?.token!==token)return;return this._hass.callService('climate',service,{entity_id:this._config.entity,[field]:value});}).catch(()=>{if(this._op?.token===token){clearTimeout(this._opTimer);this._op=null;this._message=tr(this,"Comando non riuscito.");this._render();}});
+    }
+    _renderRemote(s){
+      if(this._op&&s.available&&(this._op.field==='hvac_mode'?s.e.state:s.a[this._op.field])===this._op.value){clearTimeout(this._opTimer);this._op=null;this._message='';}
+      const locked=this._preview||!s.available||this._busy||!!this._pending||!!this._op||this._draft!==null||this._review!==null;
+      for(const b of this._modeButtons){b.disabled=locked||!s.a.hvac_modes?.includes(b.dataset.mode);b.setAttribute('aria-pressed',String(s.e?.state===b.dataset.mode));}
+      for(const b of this._modeButtons){const label=MODES.find(m=>m[0]===b.dataset.mode)?.[1];if(label)b.querySelector('span').textContent=tr(this,label);}
+      for(const item of this._settings){const options=Array.isArray(s.a[item.list])?s.a[item.list]:[];item.row.hidden=!options.length;const key=JSON.stringify([options,this._arLocale]);if(item.key!==key){item.key=key;item.select.replaceChildren();const blank=document.createElement('option');blank.value='';blank.textContent='—';item.select.append(blank);for(const v of options){const o=document.createElement('option');o.value=v;o.textContent=labels[v]?tr(this,labels[v]):v;item.select.append(o);}}item.select.value=options.includes(s.a[item.field])?s.a[item.field]:'';item.select.disabled=locked||s.e?.state==='off'||!options.length;}
+    }
+    _render(){
+      if(!this._config||!this._els)return;
+      const s=this._state(),el=this._els;
+      if(this._pending&&!this._busy&&s.ok&&near(s.target,this._pending.target)){
+        clearTimeout(this._timer);this._pending=null;this._message='';
+      }
+      this._renderRemote(s);
+      const val=this._draft??this._review??this._pending?.target??s.target;
+      const active=MODES.find(m=>m[0]===s.e?.state);const color=active?.[3]||'#94a3b8';this.style.setProperty('--accent',color);this.shadowRoot.querySelector('.active-mode').textContent=active?tr(this,active[1]):tr(this,"Non disponibile");
+      const ambient=this._hass?.states?.[this._config.room_sensor];
+      el.name.textContent=this._config.name||s.a.friendly_name||tr(this,"Climatizzatore");
+      const room=this._config.room_sensor?ambient?.state:s.a.current_temperature;el.ambient.textContent=tr(this,"Ambiente · ")+(numeric(room)?fmt(room,this)+' °C':'—');
+      el.target.textContent=s.ok&&numeric(val)?fmt(val,this)+'°':'—';el.subtitle.textContent=s.ok?tr(this,"Temperatura desiderata"):s.e?.state==='off'?tr(this,"Climatizzatore spento"):tr(this,"Temperatura non regolabile");
+      el.mode.textContent=!s.ok?tr(this,"NON DISPONIBILE"):s.e.state==='off'?tr(this,"SPENTO"):s.a.hvac_action==='heating'?tr(this,"RISCALDAMENTO"):s.a.hvac_action==='idle'?tr(this,"IN ATTESA"):tr(this,"TERMOVALVOLA");
+      const f=s.ok&&numeric(val)?clamp((val-s.lo)/(s.hi-s.lo),0,1):0;
+      el.progress.setAttribute('stroke-dasharray',`${f*75} 100`);el.progress.style.visibility=f>0?'visible':'hidden';
+      const r=el.range;r.disabled=!s.ok||this._preview||this._busy||!!this._op;this.shadowRoot.querySelector('.controls').hidden=!s.ok;this.shadowRoot.querySelector('.limits').hidden=!s.ok;
+      if(s.ok&&!this._dragging){
+        const count=Math.floor((s.hi-s.lo)/s.step+1e-8);
+        const scale={lo:s.lo,hi:s.hi,step:s.step,count};
+        if(!this._scale||['lo','hi','step','count'].some(k=>this._scale[k]!==scale[k])){
+          r.min='0';r.max=String(count);r.step='1';this._scale=scale;
+        }
+        const tick=String(Math.round(clamp((val-s.lo)/s.step,0,count)));
+        if(r.value!==tick)r.value=tick;
+      }
+      if(s.ok)r.setAttribute('aria-valuetext',fmt(val,this)+tr(this," gradi Celsius"));
+      el.minus.disabled=r.disabled||(s.ok&&numeric(val)&&Number(val)<=s.lo);el.plus.disabled=r.disabled||(s.ok&&numeric(val)&&Number(val)>=s.hi);
+      el.min.textContent=s.ok?fmt(s.lo,this)+'°':'—';el.max.textContent=s.ok?fmt(s.hi,this)+'°':'—';
+      let msg='';let cls='status';
+      if(this._preview){msg=tr(this,"Anteprima · comandi disabilitati");}
+      else if(this._draft!==null){msg=(this._stepTimer!==null?tr(this,"Impostazione in corso · "):tr(this,"Rilascia per impostare · "))+fmt(s.target,this)+tr(this," °C attuali");cls+=' wait';}
+      else if(this._review!==null){msg=tr(this,"Variazione ampia o temperatura massima: conferma ")+fmt(this._review,this)+tr(this," °C. Nessun nuovo comando inviato.");cls+=' wait';}
+      else if(this._pending){msg=tr(this,"In attesa di conferma HA · ")+fmt(s.target,this)+tr(this," °C attuali");cls+=' wait';}
+      else if(this._op){msg=tr(this,"In attesa di conferma della nuova impostazione");cls+=' wait';}
+      else if(this._message){msg=this._message;cls+=' error';}
+      else if(!s.available){msg=tr(this,"Climatizzatore non disponibile");cls+=' error';}
+      else if(!s.ok){msg=tr(this,"Seleziona una modalità con temperatura regolabile");}
+      else{msg=tr(this,"Confermato da HA · passo ")+fmt(s.step,this)+' °C';}
+      el.review.hidden=this._review===null||this._preview;
+      el.apply.disabled=!s.ok||this._busy||this._preview;
+      el.apply.textContent=tr(this,"Conferma ")+fmt(this._review,this)+' °C';
+      el.status.className=cls;el.status.textContent=msg;
+    }
+    disconnectedCallback(){this._opSerial++;clearTimeout(this._opTimer);this._op=null;this._cancelStep();clearTimeout(this._timer);this._serial++;this._busy=false;this._pending=null;this._draft=null;this._review=null;this._dragging=false;}
+  }
+  if(!customElements.get(TAG))customElements.define(TAG,ARGlassDaikin);
+  window.customCards=window.customCards||[];
+  if(!window.customCards.some(c=>c.type===TAG))window.customCards.push({type:TAG,get name(){return "AR Glass Dashboard · "+tr(null,"Climatizzazione");},get description(){return tr(null,"Climatizzatore con selettore circolare, modalità, ventola, alette e programmi.");},preview:false});
+})();
+(() => {
+const tr=globalThis.ARGlassI18n.t;
+
+  const TAG='ar-glass-universal-floorplan';
+  const node=(name,text)=>{const e=document.createElement(name);if(text!==undefined)e.textContent=text;return e;};
+  class FloorplanEditor extends HTMLElement {
+    constructor(){
+      super();this.attachShadow({mode:'open'});
+      this.form=node('ha-form');
+      this.form.schema=[{name:'image',selector:{text:{}}},{name:'night_image',selector:{text:{}}}];
+      this.form.computeLabel=f=>({image:tr(this,"Immagine diurna (/local/...)"),night_image:tr(this,"Immagine notturna (facoltativa)")})[f.name];
+      this.form.addEventListener('value-changed',e=>this.save({...this.c,...e.detail.value}));
+      this.list=node('section');
+      const add=node('button',tr(this,"Aggiungi indicatore"));add.setAttribute('data-ar-text','Aggiungi indicatore');add.onclick=()=>this.save({...this.c,markers:[...(this.c.markers||[]),{x:50,y:50}]});
+      const style=node('style','section{display:grid;gap:10px;margin:12px 0}fieldset{border:1px solid var(--divider-color);border-radius:10px}button{padding:10px;color:inherit;background:var(--card-background-color);border:1px solid var(--divider-color);border-radius:9px;cursor:pointer}');
+      this.shadowRoot.append(style,this.form,this.list,add);
+    }
+    set hass(h){const changed=this._arLocale!==globalThis.ARGlassI18n.language(h);this.h=h;globalThis.ARGlassI18n.sync(this);if(changed&&this.c)this.setConfig(this.c);this.form.hass=h;for(const f of this.list.querySelectorAll('ha-form'))f.hass=h;}
+    setConfig(c){
+      this.c=c;this.form.data={image:c.image||'',night_image:c.night_image||''};
+      this.list.replaceChildren();
+      (c.markers||[]).forEach((marker,i)=>{
+        const group=node('fieldset');group.append(node('legend',tr(this,"Indicatore ")+(i+1)));
+        const form=node('ha-form');form.hass=this.h;form.data=marker;
+        form.schema=[{name:'entity',selector:{entity:{}}},{name:'icon',selector:{icon:{}}},{name:'x',selector:{number:{min:0,max:100,step:0.5,mode:'box'}}},{name:'y',selector:{number:{min:0,max:100,step:0.5,mode:'box'}}},{name:'show_value',selector:{boolean:{}}}];
+        form.computeLabel=f=>({entity:tr(this,"Entità"),icon:tr(this,"Icona"),x:tr(this,"Posizione orizzontale %"),y:tr(this,"Posizione verticale %"),show_value:tr(this,"Mostra valore del sensore")})[f.name];
+        form.addEventListener('value-changed',e=>{const markers=[...this.c.markers];markers[i]=e.detail.value;this.save({...this.c,markers});});
+        const remove=node('button',tr(this,"Rimuovi indicatore"));remove.onclick=()=>this.save({...this.c,markers:this.c.markers.filter((_,index)=>index!==i)});
+        group.append(form,remove);this.list.append(group);
+      });
+    }
+    save(c){this.setConfig(c);this.dispatchEvent(new CustomEvent('config-changed',{detail:{config:c},bubbles:true,composed:true}));}
+  }
+  class Floorplan extends HTMLElement{
+    static getStubConfig(){return {image:'',markers:[]};}
+    static getConfigElement(){return node(TAG+'-editor');}
+    constructor(){
+      super();this.attachShadow({mode:'open'});
+      this.shadowRoot.innerHTML=`<style>
+        :host{display:block}[hidden]{display:none!important}ha-card{background:#172a3d;border:1px solid #dbeafe35;border-radius:21px;overflow:hidden;color:#f1f5f9;position:relative}img{width:100%;display:block}button{position:absolute;transform:translate(-50%,-50%);border-radius:999px;color:#f8fafc;background:#0d192ad9;border:1px solid #ebf5ff70;box-shadow:0 2px 6px #0005;min-width:32px;min-height:28px;padding:4px 8px;font:inherit;cursor:pointer;white-space:nowrap;font-size:12px}button.active{color:#fbbf24}ha-icon{--mdc-icon-size:20px}.empty{padding:20px;text-align:center}
+      </style><ha-card><img alt="Planimetria della casa" data-ar-alt="Planimetria della casa" hidden><div class="empty" data-ar-text="Configura la tua immagine e gli indicatori.">Configura la tua immagine e gli indicatori.</div><div class="markers"></div></ha-card>`;
+    }
+    setConfig(c){this.c=c;this.render();}
+    set hass(h){this.h=h;;globalThis.ARGlassI18n.sync(this);this.render();}
+    render(){
+      if(!this.c)return;const c=this.c,root=this.shadowRoot;
+      const image=this.h?.states?.['sun.sun']?.state==='below_horizon'&&c.night_image?c.night_image:c.image;
+      const usable=typeof image==='string'&&/^\/local\//.test(image);
+      const img=root.querySelector('img');img.hidden=!usable;root.querySelector('.empty').hidden=usable;
+      if(usable&&img.getAttribute('src')!==image)img.src=image;
+      const markers=root.querySelector('.markers');markers.replaceChildren();
+      if(!usable)return;
+      for(const m of c.markers||[]){
+        const e=this.h?.states?.[m.entity];if(!e)continue;
+        const b=node('button');b.style.left=Math.max(0,Math.min(100,Number(m.x)||0))+'%';b.style.top=Math.max(0,Math.min(100,Number(m.y)||0))+'%';
+        b.title=e.attributes.friendly_name||m.entity;b.setAttribute('aria-label',b.title);
+        if(m.show_value)b.textContent=e.state+(e.attributes.unit_of_measurement?' '+e.attributes.unit_of_measurement:'');
+        else {const i=node('ha-icon');i.setAttribute('icon',m.icon||e.attributes.icon||'mdi:circle');b.append(i);}
+        b.classList.toggle('active',e.state==='on');
+        b.onclick=()=>this.dispatchEvent(new CustomEvent('hass-more-info',{detail:{entityId:m.entity},bubbles:true,composed:true}));
+        markers.append(b);
+      }
+    }
+    getGridOptions(){return {columns:12,rows:'auto',min_columns:6};}
+  }
+  customElements.define(TAG+'-editor',FloorplanEditor);
+  customElements.define(TAG,Floorplan);
+  (window.customCards ||= []).push({type:TAG,get name(){return "AR Glass Dashboard · "+tr(null,"Planimetria");},get description(){return tr(null,"Immagini personali giorno e notte e indicatori posizionabili.");}});
+})();
+
+(() => {
+const tr=globalThis.ARGlassI18n.t;
+
+const defaults = {name:'', stream:'', ding:'', door:'', duration:120};
+class ARGlassIntercom extends HTMLElement {
+  static getStubConfig(){return {...defaults};}
+  static getConfigElement(){return document.createElement('ar-glass-universal-intercom-editor');}
+  constructor(){super();this.attachShadow({mode:'open'});this._hide=()=>{if(document.hidden)this.stop();};}
+  setConfig(config){this.stop();this.c={...defaults,...config};this.c.duration=Math.max(15,Math.min(120,Number(this.c.duration)||120));this.render();this.update();}
+  set hass(h){const changed=this._arLocale!==globalThis.ARGlassI18n.language(h);this._hass=h;globalThis.ARGlassI18n.sync(this);if(changed&&this.c&&!this.player)this.render();if(this.player)this.player.hass=h;this.update();}
+  connectedCallback(){document.addEventListener('visibilitychange',this._hide);clearInterval(this.idleTimer);this.idleTimer=setInterval(()=>this.update(),1000);this.update();}
+  disconnectedCallback(){document.removeEventListener('visibilitychange',this._hide);clearInterval(this.idleTimer);this.stop();}
+  getCardSize(){return 2;}
+  getGridOptions(){return {columns:12,rows:2,min_columns:6,min_rows:2};}
+  $(id){return this.shadowRoot.getElementById(id);}
+  render(){this.shadowRoot.innerHTML=`<style>
+    :host{display:block;min-width:0}*{box-sizing:border-box}ha-card{padding:12px;border:1px solid #ffffff25;border-radius:17px;background:linear-gradient(145deg,#293e55,#17283c);color:#f1f5f9;min-width:0;box-shadow:none}.top{display:flex;align-items:center;gap:10px;margin-bottom:10px}.top ha-icon{color:#7dd3fc;--mdc-icon-size:23px}.txt{min-width:0;flex:1}.name{font-size:14px;font-weight:650;overflow-wrap:anywhere}.status{font-size:12px;color:#b8c9da;overflow-wrap:anywhere}.status.ring{color:#facc75}.status.active{color:#6ee7b7}.actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}button{min-width:0;min-height:42px;padding:5px 3px;border:1px solid #ffffff24;border-radius:10px;background:#ffffff0b;color:inherit;display:flex;justify-content:center;align-items:center;gap:5px;font:inherit;font-size:12px;cursor:pointer}button ha-icon{--mdc-icon-size:18px;flex-shrink:0}button span{overflow-wrap:anywhere}button:disabled{opacity:.38;cursor:default}#answer{color:#6ee7b7}#end{color:#fca5a5}#door{color:#7dd3fc}#player{margin-top:5px}#player:empty{display:none}#sound{min-height:32px;margin-top:5px;width:100%}#sound[hidden]{display:none}.note{font-size:11px;color:#facc75;margin-top:6px;overflow-wrap:anywhere}.note:empty{display:none} @media(max-width:340px){button{flex-direction:column;gap:2px}}
+    </style><ha-card><div class="top"><ha-icon icon="mdi:phone-in-talk"></ha-icon><div class="txt"><div class="name" id="name"></div><div class="status" id="status">${tr(this,"In attesa")}</div></div></div><div class="actions"><button id="answer"><ha-icon icon="mdi:phone"></ha-icon><span>${tr(this,"Rispondi")}</span></button><button id="end"><ha-icon icon="mdi:phone-hangup"></ha-icon><span>${tr(this,"Termina")}</span></button><button id="door"><ha-icon icon="mdi:door-open"></ha-icon><span>${tr(this,"Apri")}</span></button></div><div id="player"></div><button id="sound" hidden>${tr(this,"Riattiva audio")}</button><div class="note" id="note" role="status"></div></ha-card>`;
+    this.$('name').textContent=this.c.name||tr(this,'Citofono');this.$('answer').onclick=()=>this.start();this.$('end').onclick=()=>this.stop();this.$('door').onclick=()=>this.openDoor();this.$('sound').onclick=async()=>{const v=this.player?.video;if(v){try{v.muted=false;await v.play();this.update();}catch{this.note(tr(this,"Audio bloccato dal browser."));}}};
+  }
+  note(s){if(this.$('note'))this.$('note').textContent=s;}
+  update(){if(!this.$('status')||!this.c)return;const s=this._hass?.states||{};const e=s[this.c.ding];const isMqtt=(this.c.ding||'').startsWith('binary_sensor.');
+    const timestamp=Date.parse(
+      isMqtt?e?.last_changed:(e?.state||'')
+    );const age=Date.now()-timestamp;const ringing=isMqtt
+      ? e?.state==='on'
+      : Number.isFinite(age)&&age>=0&&age<45000;const p=this.player;const connected=p?.pc?.connectionState==='connected'&&p?.video?.srcObject?.getAudioTracks?.().length>0;const status=this.$('status');status.textContent=p?(connected?tr(this,"Conversazione · "):tr(this,"Connessione · "))+Math.max(0,Math.ceil((this.until-Date.now())/1000))+' s':ringing?tr(this,"Chiamata in arrivo"):e&&e.state!=='unavailable'?tr(this,"In attesa"):tr(this,"Evento non disponibile");status.className='status '+(p?'active':ringing?'ring':'');this.$('answer').disabled=!!p||!this._hass;this.$('end').disabled=!p;const d=s[this.c.door];this.$('door').disabled=!!this.busy||!d||d.state==='unavailable';this.$('sound').hidden=!(p?.video?.srcObject&&(p.video.muted||p.video.paused));}
+  start(){if(this.player||!this._hass||!this.c.stream)return;if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia){this.note(tr(this,"Apri Home Assistant in HTTPS per il microfono."));return;}if(!customElements.get('webrtc-camera')){this.note(tr(this,"WebRTC Camera non caricato: controlla la risorsa."));return;}this.note('');const p=document.createElement('webrtc-camera');this.tracks=new Set();const tracks=this.tracks;this.player=p;this.until=Date.now()+this.c.duration*1000;
+    try{p.setConfig({url:this.c.stream,mode:'webrtc',media:'audio,microphone',background:false,intersection:0,muted:false,ui:false,digital_ptz:false,style:'ha-card {background:transparent!important;border:0!important;box-shadow:none!important;} .player {height:1px!important;background:transparent!important;overflow:hidden;} video {height:1px!important;opacity:0;} .header {position:static!important;font-size:11px;color:var(--secondary-text-color,#b8c9da);overflow-wrap:anywhere;} .mode {pointer-events:none!important;} .status {overflow-wrap:anywhere;}' });
+    // Guard a permission request that resolves after the user ends a call.
+    p.createOffer=async pc=>{try{const m=await navigator.mediaDevices.getUserMedia({audio:true});for(const t of m.getTracks()){if(this.player!==p||pc.signalingState==='closed'){t.stop();continue;}tracks.add(t);try{pc.addTransceiver(t,{direction:'sendonly'});}catch{t.stop();}}}catch{if(this.player===p)this.note(tr(this,"Microfono non autorizzato: ascolto soltanto."));}if(this.player!==p||pc.signalingState==='closed')return {sdp:''};pc.addTransceiver('audio',{direction:'recvonly'});try{const offer=await pc.createOffer();if(this.player!==p||pc.signalingState==='closed')return {sdp:''};await pc.setLocalDescription(offer);return offer;}catch{if(this.player===p)this.note(tr(this,"Connessione audio non riuscita."));return {sdp:''};}};
+    p.hass=this._hass;this.$('player').appendChild(p);this.update();}catch{this.stop(tr(this,"Impossibile avviare WebRTC."));return;}
+    this.stopTimer=setTimeout(()=>this.stop(tr(this,"Tempo massimo raggiunto.")),this.c.duration*1000);this.updateTimer=setInterval(()=>{if(Date.now()>=this.until)this.stop(tr(this,"Tempo massimo raggiunto."));else this.update();},500);}
+  stop(message=''){clearTimeout(this.stopTimer);clearInterval(this.updateTimer);const p=this.player;this.player=null;if(p){for(const t of this.tracks||[])t.stop();try{p.remove();clearTimeout(p.disconnectTID);clearTimeout(p.reconnectTID);p.ondisconnect?.();}catch{} }this.tracks=null;this.note(message);this.update();}
+  async openDoor(){if(this.busy||!this._hass||!this._hass.states[this.c.door]||!window.confirm(tr(this,"Vuoi aprire il porta?")))return;this.busy=true;this.update();try{await this._hass.callService('button','press',{entity_id:this.c.door});this.note(tr(this,"Comando di apertura inviato."));}catch{this.note(tr(this,"Apertura non riuscita."));}finally{this.busy=false;this.update();}}
+}
+class ARGlassIntercomEditor extends HTMLElement{
+  constructor(){super();this.attachShadow({mode:'open'});}
+  setConfig(c){this.c={...defaults,...c};this.render();}
+  set hass(h){const changed=this._arLocale!==globalThis.ARGlassI18n.language(h);this.h=h;globalThis.ARGlassI18n.sync(this);if(changed&&this.c)this.render();if(this.shadowRoot.querySelector('ha-entity-picker'))this.shadowRoot.querySelectorAll('ha-entity-picker').forEach(e=>e.hass=h);else if(this.c)this.render();}
+  render(){if(!this.c)return;this.shadowRoot.innerHTML='<style>:host{display:grid;gap:12px}label{display:grid;gap:5px}input{font:inherit;padding:9px;color:var(--primary-text-color);background:var(--card-background-color);border:1px solid var(--divider-color);border-radius:8px}</style>';
+    for(const [key,label,domain] of [['name',tr(this,"Nome")],['stream',tr(this,"Nome stream go2rtc")],['ding',tr(this,"Sensore chiamata"),['event','binary_sensor']],['door',tr(this,"Pulsante apertura"),'button'],['duration',tr(this,"Durata massima (15–120 s)")]]){const l=document.createElement('label');l.textContent=label;let e;if(domain&&customElements.get('ha-entity-picker')){e=document.createElement('ha-entity-picker');e.hass=this.h;e.includeDomains=Array.isArray(domain)?domain:[domain];e.value=this.c[key];e.addEventListener('value-changed',ev=>{if(ev.detail?.value)this.change(key,ev.detail.value);});}else{e=document.createElement('input');e.value=this.c[key];if(key==='duration'){e.type='number';e.min=15;e.max=120;}e.addEventListener('change',()=>this.change(key,key==='duration'?Number(e.value):e.value));}l.appendChild(e);this.shadowRoot.appendChild(l);}}
+  change(k,v){this.c={...this.c,[k]:v};this.dispatchEvent(new CustomEvent('config-changed',{detail:{config:this.c},bubbles:true,composed:true}));}
+}
+if(!customElements.get('ar-glass-universal-intercom-editor'))customElements.define('ar-glass-universal-intercom-editor',ARGlassIntercomEditor);
+if(!customElements.get('ar-glass-universal-intercom')){customElements.define('ar-glass-universal-intercom',ARGlassIntercom);window.customCards=window.customCards||[];window.customCards.push({type:'ar-glass-universal-intercom',get name(){return "AR Glass Dashboard · "+tr(null,"Citofono");},get description(){return tr(null,"Ring Intercom Audio con comandi compatti");},preview:false});}
+})();
+
+
+/* AR_INTERCOM_MQTT */
+(() => {
+  'use strict';
+const tr=globalThis.ARGlassI18n.t;
+
+  const TAG = 'ar-glass-universal-light';
+  const valid = id => typeof id === 'string' && /^light\.[a-z0-9_]+$/.test(id);
+  const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
+  const finite = n => n != null && Number.isFinite(Number(n));
+  const palette = [['Rosa','#f9a8d4'],['Viola','#a78bfa'],['Blu','#60a5fa'],['Azzurro','#67e8f9'],['Verde','#86efac'],['Ambra','#ffbc64']];
+  const toRGB = hex => [1,3,5].map(i=>parseInt(hex.slice(i,i+2),16));
+  const toHex = rgb => '#'+rgb.slice(0,3).map(n=>clamp(Math.round(Number(n)||0),0,255).toString(16).padStart(2,'0')).join('');
+  function capabilities(a={}) {
+    const modes=Array.isArray(a.supported_color_modes)?a.supported_color_modes:[];
+    return {brightness:modes.some(m=>['brightness','color_temp','hs','xy','rgb','rgbw','rgbww','white'].includes(m)),
+      temperature:modes.includes('color_temp'), color:modes.some(m=>['hs','xy','rgb','rgbw','rgbww'].includes(m))};
+  }
+  class ARGlassLight extends HTMLElement {
+    constructor(){
+      super(); this.attachShadow({mode:'open'});
+      this.shadowRoot.innerHTML=`<style>
+      :host{display:block;min-width:0;height:100%;color:#f1f5f9}
+      [hidden]{display:none!important}
+      ha-card{box-sizing:border-box;width:100%;height:100%;min-height:82px;padding:14px;display:flex;flex-direction:column;justify-content:center;gap:12px;overflow:auto;background:linear-gradient(145deg,#293d51e8,#182638e8);border:1px solid #dbeafe35;border-radius:20px;box-shadow:0 4px 14px #0003,inset 0 1px 0 #ffffff12;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#f1f5f9;--glow:#ffd28b}
+      ha-card.on{background:linear-gradient(135deg,color-mix(in srgb,var(--glow) 23%,#293d51),#182638f0);border-color:color-mix(in srgb,var(--glow) 45%,#34465b)}
+      .head,.line,.palette{display:flex;align-items:center;gap:10px;min-width:0}
+      .symbol{display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;border-radius:13px;background:#ffffff0d;color:#93b5cf;cursor:pointer;border:0;padding:0}
+      .on .symbol{color:var(--glow);background:color-mix(in srgb,var(--glow) 15%,transparent)}
+      ha-icon{--mdc-icon-size:24px;width:24px;height:24px}
+      .text{flex:1;min-width:0}.name{font-size:14px;font-weight:650;line-height:1.3;overflow-wrap:anywhere}.status{font-size:12px;color:#bacbdb;margin-top:3px;line-height:1.4}.on .status{color:#f7e6cb}
+      .toggle{appearance:none;box-sizing:border-box;border:1px solid #ffffff25;background:#53667b;border-radius:999px;width:46px;height:28px;padding:3px;display:flex;align-items:center;justify-content:flex-start;flex:0 0 46px;cursor:pointer}.toggle.on{background:var(--glow);justify-content:flex-end}.knob{width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 2px 6px #0004}
+      .control{display:flex;flex-direction:column;gap:5px;min-width:0}.line{justify-content:space-between;font-size:12px;color:#c5d3e2}.value{font-weight:650;color:#f8fafc;white-space:nowrap;font-variant-numeric:tabular-nums}
+      input[type=range]{appearance:none;-webkit-appearance:none;box-sizing:border-box;width:100%;height:22px;border-radius:999px;margin:0;background:#ffffff18;cursor:pointer;touch-action:pan-y}
+      input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:white;box-shadow:0 1px 4px #0008;border:1px solid #ffffff50}
+      input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:white;border:1px solid #ffffff50}
+      #temperature{background:linear-gradient(90deg,#ffb46b,#fff2ce,#cfe6ff)}
+      .palette{justify-content:space-between;gap:5px;flex-wrap:wrap}.swatch{flex:0 0 30px;width:30px;height:30px;border-radius:50%;background:var(--swatch);border:2px solid #ffffff35;cursor:pointer;padding:0;box-sizing:border-box}.swatch.selected{border-color:white;box-shadow:0 0 0 2px #ffffff55}
+      .picker{width:32px;height:30px;flex:0 0 32px;padding:0;border:1px solid #ffffff50;border-radius:50%;background:transparent;overflow:hidden;cursor:pointer}.picker::-webkit-color-swatch-wrapper{padding:0}.picker::-webkit-color-swatch{border:none;border-radius:50%}.picker::-moz-color-swatch{border:0;border-radius:50%}
+      button:disabled,input:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible{outline:2px solid #7dd3fc;outline-offset:3px}.hint{font-size:11px;color:#bacbdb;line-height:1.3}
+      </style><ha-card><div class="head"><button class="symbol" type="button" title="Dettagli luce" data-ar-title="Dettagli luce" aria-label="Dettagli luce" data-ar-aria-label="Dettagli luce"><ha-icon></ha-icon></button><div class="text"><div class="name"></div><div class="status" aria-live="polite"></div></div><button class="toggle" role="switch" aria-checked="false" type="button"><span class="knob"></span></button></div>
+      <div class="control" id="brightnessBlock" hidden><div class="line"><span data-ar-text="Luminosità">Luminosità</span><span class="value" id="brightnessValue"></span></div><input id="brightness" type="range" min="1" max="100" step="1" aria-label="Luminosità percentuale" data-ar-aria-label="Luminosità percentuale"></div>
+      <div class="control" id="temperatureBlock" hidden><div class="line"><span data-ar-text="Temperatura colore">Temperatura colore</span><span class="value" id="temperatureValue"></span></div><input id="temperature" type="range" min="2000" max="6500" step="1" aria-label="Temperatura colore in kelvin" data-ar-aria-label="Temperatura colore in kelvin"></div>
+      <div class="control" id="colorBlock" hidden><div class="line"><span data-ar-text="Colore luce">Colore luce</span><span class="value">RGB</span></div><div class="palette"></div></div><div class="hint" hidden></div></ha-card>`;
+      this.$=s=>this.shadowRoot.querySelector(s);
+      this._card=this.$('ha-card');this._drag=new Set();
+      for(const [name,hex] of palette){const b=document.createElement('button');b.className='swatch';b.type='button';b.title=name;b.setAttribute('aria-label',name);b.style.setProperty('--swatch',hex);b.dataset.hex=hex;b.dataset.arSwatch=name;b.addEventListener('click',e=>{e.stopPropagation();if(this._caps?.color)this._send('turn_on',{rgb_color:toRGB(hex)});});this.$('.palette').append(b);}
+      const picker=document.createElement('input');picker.type='color';picker.className='picker';picker.title=tr(this,"Scegli un colore");picker.setAttribute('aria-label',tr(this,"Scegli un colore"));picker.value='#ffd28b';picker.addEventListener('change',()=>{if(this._caps?.color)this._send('turn_on',{rgb_color:toRGB(picker.value)});});this.$('.palette').append(picker);
+      this.$('.toggle').addEventListener('click',e=>{e.stopPropagation();this._send(this._state()?.state==='on'?'turn_off':'turn_on');});
+      this.$('.symbol').addEventListener('click',e=>{e.stopPropagation();if(this._preview||!valid(this._config?.entity))return;this.dispatchEvent(new CustomEvent('hass-more-info',{detail:{entityId:this._config.entity},bubbles:true,composed:true}));});
+      for(const id of ['brightness','temperature']){const el=this.$('#'+id);el.addEventListener('input',()=>{this._drag.add(id);this._sliderText(id);});el.addEventListener('change',()=>{const v=Number(el.value);this._drag.delete(id);if(id==='brightness'&&this._caps?.brightness)this._send('turn_on',{brightness_pct:v});if(id==='temperature'&&this._caps?.temperature)this._send('turn_on',{color_temp_kelvin:v});});for(const evt of ['pointercancel','blur'])el.addEventListener(evt,()=>{if(this._drag.delete(id))this._render();});}
+    }
+    setConfig(config){if(config.entity&&!valid(config.entity))throw Error(tr(this,"Seleziona una luce."));this._config={...config};this._error='';this._drag.clear();this._render();}
+    set hass(hass){this._hass=hass;;globalThis.ARGlassI18n.sync(this);this._render();}
+    set preview(value){this._preview=!!value;this._render();}get preview(){return this._preview;}
+    getCardSize(){return 4;}
+    getGridOptions(){return {columns:12,rows:5,min_columns:6,max_columns:12,min_rows:2,max_rows:8};}
+    static getStubConfig(hass,entities,fallback){const id=[...(entities||[]),...(fallback||[])].find(valid);return {entity:id||'',show_brightness:true,show_temperature:true,show_color:true};}
+    static getConfigForm(){return {schema:[{name:'entity',required:true,selector:{entity:{domain:'light'}}},{name:'name',selector:{text:{}}},{name:'icon',selector:{icon:{}}},{name:'show_brightness',selector:{boolean:{}}},{name:'show_temperature',selector:{boolean:{}}},{name:'show_color',selector:{boolean:{}}}],computeLabel:f=>({entity:tr(this,"Entità"),name:tr(this,"Nome visualizzato"),icon:tr(this,"Icona"),show_brightness:tr(this,"Mostra luminosità"),show_temperature:tr(this,"Mostra temperatura colore"),show_color:tr(this,"Mostra colori")})[f.name]};}
+    _state(){return this._hass?.states?.[this._config?.entity];}
+    _sliderText(id){const el=this.$('#'+id),v=Number(el.value);this.$('#'+id+'Value').textContent=id==='brightness'?v+'%':v+' K';if(id==='brightness')el.style.background=`linear-gradient(90deg,var(--glow) ${v}%,#ffffff18 ${v}%)`;}
+    _render(){if(!this._config||!this._card)return;const s=this._state(),a=s?.attributes||{},on=s?.state==='on',off=s?.state==='off',available=on||off;const c=capabilities(a);this._caps=c;const blocked=!available||!!this._busy||!!this._preview;const name=this._config.name||a.friendly_name||this._config.entity||tr(this,"Seleziona luce");const rgb=Array.isArray(a.rgb_color)&&a.rgb_color.length>=3?toHex(a.rgb_color):null;this._card.classList.toggle('on',on);this._card.style.setProperty('--glow',rgb||'#ffd28b');this.$('ha-icon').setAttribute('icon',this._config.icon||a.icon||'mdi:lightbulb-outline');this.$('.name').textContent=name;this.$('.status').textContent=this._error||(this._busy?tr(this,"Comando in corso…"):!this._config.entity?tr(this,"Configura la scheda"):on?tr(this,"Accesa")+(finite(a.brightness)?' · '+Math.round(a.brightness/255*100)+'%':''):off?tr(this,"Spenta"):tr(this,"Non disponibile"));const t=this.$('.toggle');t.classList.toggle('on',on);t.disabled=blocked;t.setAttribute('aria-checked',String(on));t.setAttribute('aria-label',(on?tr(this,"Spegni "):tr(this,"Accendi "))+name);
+      const showB=c.brightness&&this._config.show_brightness!==false,showT=c.temperature&&this._config.show_temperature!==false,showC=c.color&&this._config.show_color!==false;
+      this.$('#brightnessBlock').hidden=!showB;this.$('#temperatureBlock').hidden=!showT;this.$('#colorBlock').hidden=!showC;
+      const b=this.$('#brightness');b.disabled=blocked;if(!this._drag.has('brightness')){b.value=finite(a.brightness)?clamp(Math.round(a.brightness/255*100),1,100):100;this._sliderText('brightness');if(!finite(a.brightness))this.$('#brightnessValue').textContent='—';}
+      const k=this.$('#temperature');k.disabled=blocked;let lo=finite(a.min_color_temp_kelvin)?Math.round(a.min_color_temp_kelvin):2000,hi=finite(a.max_color_temp_kelvin)?Math.round(a.max_color_temp_kelvin):6500;if(lo<1000||hi>20000||lo>=hi){lo=2000;hi=6500;}if(!this._drag.has('temperature')){k.min=lo;k.max=hi;k.value=finite(a.color_temp_kelvin)?clamp(Math.round(a.color_temp_kelvin),lo,hi):Math.round((lo+hi)/2);this._sliderText('temperature');if(!finite(a.color_temp_kelvin))this.$('#temperatureValue').textContent='—';}
+      for(const p of this.shadowRoot.querySelectorAll('.swatch')){p.title=tr(this,p.dataset.arSwatch);p.setAttribute('aria-label',p.title);p.disabled=blocked;p.classList.toggle('selected',on&&p.dataset.hex===rgb);}const picker=this.$('.picker');picker.disabled=blocked;if(rgb&&this.shadowRoot.activeElement!==picker)picker.value=rgb;
+      this.$('.hint').hidden=!(off&&(showB||showT||showC));this.$('.hint').textContent=tr(this,"Regolando luminosità o colore, la luce si accende.");
+    }
+    async _send(service,values={}){const id=this._config?.entity;const s=this._state();if(this._preview||this._busy||!valid(id)||!['on','off'].includes(s?.state))return;this._busy=true;this._error='';this._render();try{await this._hass.callService('light',service,{entity_id:id,...values});}catch(err){this._error=tr(this,"Comando non riuscito");console.warn('[AR Glass Light]',err);}finally{this._busy=false;this._render();}}
+  }
+  if(!customElements.get(TAG))customElements.define(TAG,ARGlassLight);
+  window.customCards=window.customCards||[];
+  if(!window.customCards.some(card=>card.type===TAG))window.customCards.push({type:TAG,get name(){return "AR Glass Dashboard · "+tr(null,"Illuminazione");},get description(){return tr(null,"Luce Glass con luminosità, colori, temperatura colore ed editor visuale.");},preview:false});
+})();
+(() => {
+'use strict';
+const tr=globalThis.ARGlassI18n.t;
+
+const TAG='ar-glass-universal-media';
+const F={pause:1,volume:4,mute:8,previous:16,next:32,on:128,off:256,step:1024,source:2048,stop:4096,play:16384};
+const validId=id=>typeof id==='string'&&/^media_player\.[a-z0-9_]+$/.test(id);
+const numeric=v=>v!==null&&v!==undefined&&v!==''&&Number.isFinite(Number(v));
+const clamp=v=>Math.max(0,Math.min(100,v));
+class ARGlassMedia extends HTMLElement {
+ constructor(){super();this.attachShadow({mode:'open'});this._drag=false;this._pending=null;this._busy=false;this._msg='';this._sourcesKey='';this._serial=0;
+ this.shadowRoot.innerHTML=`<style>
+ :host{display:block;min-width:0;height:100%;color:#eef4fc;--accent:#c4b5fd}*{box-sizing:border-box}[hidden]{display:none!important}ha-card{min-width:0;width:100%;height:auto;padding:14px;border:1px solid #dbeafe30;border-radius:22px;background:linear-gradient(145deg,#293d51e8,#182638ee);color:#eef4fc;box-shadow:0 6px 18px #0003,inset 0 1px 0 #ffffff12;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}ha-card.active{background:linear-gradient(145deg,#393d5be8,#182638ee)}.head{display:grid;grid-template-columns:40px minmax(0,1fr) 42px;align-items:center;gap:10px}.iconbox{width:40px;height:40px;display:grid;place-items:center;background:#ffffff0c;border-radius:12px;color:var(--accent)}ha-icon{--mdc-icon-size:22px}.name{font-size:15px;line-height:1.3;font-weight:650;overflow-wrap:anywhere}.sub{font-size:12px;line-height:1.4;color:#becdde;overflow-wrap:anywhere}.title{min-width:0;cursor:pointer;text-align:left;background:none;border:0;padding:0;color:inherit}.btn{display:grid;place-items:center;width:42px;height:42px;background:#ffffff0b;border:1px solid #ffffff26;border-radius:13px;color:inherit;cursor:pointer;padding:0}.btn.on{color:#86efac;border-color:#86efac65}.btn:disabled{opacity:.42;cursor:default}.body{border-top:1px solid #ffffff15;margin-top:12px;padding-top:12px;display:grid;gap:12px}.volrow{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:9px}.volrow.no-mute{grid-template-columns:minmax(0,1fr)}.label{display:flex;justify-content:space-between;font-size:12px;color:#c5d3e2;gap:8px}.value{color:#f8fafc;font-weight:600;font-variant-numeric:tabular-nums}input[type=range]{width:100%;min-width:0;margin:0;height:34px;accent-color:#c4b5fd;touch-action:pan-y}select{width:100%;min-width:0;height:42px;background:#223248;color:#eef4fc;border:1px solid #ffffff26;border-radius:11px;padding:0 10px;font:inherit;font-size:14px}.src{display:grid;gap:7px}.transport{display:grid;grid-template-columns:repeat(auto-fit,minmax(42px,1fr));gap:7px}.transport .btn{width:100%}.status{font-size:11px;line-height:1.4;color:#facc75;margin-top:9px;overflow-wrap:anywhere}.controls{display:grid;gap:8px}
+ </style><ha-card><div class="head"><div class="iconbox"><ha-icon id="icon" icon="mdi:television"></ha-icon></div><button class="title" id="details" aria-label="Dettagli dispositivo" data-ar-aria-label="Dettagli dispositivo"><div class="name" id="name"></div><div class="sub" id="state"></div></button><button class="btn" id="power" aria-label="Alimentazione" data-ar-aria-label="Alimentazione"><ha-icon icon="mdi:power"></ha-icon></button></div><div class="body" id="body"><div class="controls" id="volume"><div class="label"><span data-ar-text="Volume">Volume</span><span class="value" id="value">—</span></div><div class="volrow" id="volrow"><button class="btn" id="mute" aria-label="Muto" data-ar-aria-label="Muto"><ha-icon id="muteicon" icon="mdi:volume-high"></ha-icon></button><input id="range" type="range" min="0" max="100" step="1" aria-label="Volume" data-ar-aria-label="Volume"></div></div><div class="transport" id="steps"><button class="btn" id="down" aria-label="Abbassa volume" data-ar-aria-label="Abbassa volume"><ha-icon icon="mdi:volume-minus"></ha-icon></button><button class="btn" id="up" aria-label="Alza volume" data-ar-aria-label="Alza volume"><ha-icon icon="mdi:volume-plus"></ha-icon></button></div><div class="src" id="source"><div class="label" data-ar-text="Sorgente">Sorgente</div><select id="select" aria-label="Sorgente" data-ar-aria-label="Sorgente"></select></div><div class="transport" id="transport"><button class="btn" id="previous" aria-label="Precedente" data-ar-aria-label="Precedente"><ha-icon icon="mdi:skip-previous"></ha-icon></button><button class="btn" id="play" aria-label="Riproduci" data-ar-aria-label="Riproduci"><ha-icon icon="mdi:play"></ha-icon></button><button class="btn" id="pause" aria-label="Pausa" data-ar-aria-label="Pausa"><ha-icon icon="mdi:pause"></ha-icon></button><button class="btn" id="next" aria-label="Successivo" data-ar-aria-label="Successivo"><ha-icon icon="mdi:skip-next"></ha-icon></button><button class="btn" id="stop" aria-label="Ferma" data-ar-aria-label="Ferma"><ha-icon icon="mdi:stop"></ha-icon></button></div></div><div id="status" class="status" role="status" hidden></div></ha-card>`;
+ this.$=id=>this.shadowRoot.getElementById(id);const r=this.$('range');
+ this.$('details').onclick=()=>{if(this._config?.entity)this.dispatchEvent(new CustomEvent('hass-more-info',{detail:{entityId:this._config.entity},bubbles:true,composed:true}));};
+ this.$('power').onclick=()=>{const s=this._state();if(s.active&&s.has(F.off))this._send('turn_off');else if(s.off&&s.has(F.on))this._send('turn_on');};
+ this.$('mute').onclick=()=>{const s=this._state();if(s.active&&s.has(F.mute)&&typeof s.a.is_volume_muted==='boolean')this._send('volume_mute',{is_volume_muted:!s.a.is_volume_muted});};
+ r.addEventListener('pointerdown',()=>{this._drag=true;});r.addEventListener('input',()=>{this._drag=true;this.$('value').textContent=r.value+'%';});
+ r.addEventListener('change',()=>{const s=this._state(),v=Number(r.value);this._drag=false;if(s.active&&s.has(F.volume)&&numeric(s.a.volume_level)&&Number.isFinite(v)&&v>=0&&v<=100)this._send('volume_set',{volume_level:v/100},v);else this._render();});
+ r.addEventListener('pointercancel',()=>{this._drag=false;this._render();});r.addEventListener('blur',()=>{if(this._drag){this._drag=false;this._render();}});
+ this.$('select').onchange=()=>{const s=this._state(),v=this.$('select').value;if(s.active&&s.has(F.source)&&s.sources.includes(v))this._send('select_source',{source:v});};
+ for(const [id,service,flag] of [['down','volume_down',F.step],['up','volume_up',F.step],['previous','media_previous_track',F.previous],['play','media_play',F.play],['pause','media_pause',F.pause],['next','media_next_track',F.next],['stop','media_stop',F.stop]])this.$(id).onclick=()=>{const s=this._state();if(s.active&&s.has(flag))this._send(service);};
+ }
+ static getStubConfig(hass){const ids=Object.keys(hass?.states||{}).filter(validId);return {entity:ids[0]||'',show_transport:false};}
+ static getConfigForm(){return {schema:[{name:'entity',required:true,selector:{entity:{domain:'media_player'}}},{name:'name',selector:{text:{}}},{name:'icon',selector:{icon:{}}},{name:'show_transport',selector:{boolean:{}}}],computeLabel:s=>({entity:tr(this,"Dispositivo multimediale"),name:tr(this,"Nome visualizzato"),icon:tr(this,"Icona"),show_transport:tr(this,"Mostra comandi riproduzione")})[s.name]||s.name};}
+ setConfig(config){if(!validId(config?.entity))throw new Error(tr(this,"Seleziona un dispositivo multimediale"));this._config={...config};this._drag=false;this._pending=null;this._busy=false;this._msg='';this._serial++;clearTimeout(this._timer);this._render();}
+ set hass(hass){this._hass=hass;;globalThis.ARGlassI18n.sync(this);this._render();}
+ getCardSize(){return this._state().active?3:1;}
+ getGridOptions(){return {columns:12,min_columns:6,min_rows:2};}
+ _state(){const e=this._hass?.states?.[this._config?.entity],a=e?.attributes||{},available=!!e&&!['unknown','unavailable'].includes(e.state),off=available&&e.state==='off';return {e,a,available,off,active:available&&!off&&e.state!=='standby',has:f=>(Number(a.supported_features||0)&f)!==0,sources:Array.isArray(a.source_list)?a.source_list.filter(v=>typeof v==='string'&&v.length):[]};}
+ async _send(service,data={},volume=null){if(this._busy||!this._state().available||!this._hass||!this._config)return;const serial=++this._serial;this._busy=true;this._msg='';if(volume!==null)this._pending=volume;this._render();try{await this._hass.callService('media_player',service,{entity_id:this._config.entity,...data});if(serial!==this._serial)return;if(volume!==null&&this._pending!==null){clearTimeout(this._timer);this._timer=setTimeout(()=>{if(serial!==this._serial||this._pending===null)return;this._pending=null;this._msg=tr(this,"Volume non ancora confermato");this._render();},12000);}}catch(e){if(serial===this._serial){this._pending=null;this._msg=tr(this,"Comando non riuscito");}}finally{if(serial===this._serial){this._busy=false;this._render();}}}
+ _render(){if(!this._config||!this.$)return;const s=this._state(),$=this.$,a=s.a;this.shadowRoot.querySelector('ha-card').classList.toggle('active',s.active);$('icon').setAttribute('icon',this._config.icon||a.icon||(a.device_class==='speaker'?'mdi:speaker':'mdi:television'));$('name').textContent=this._config.name||a.friendly_name||this._config.entity;$('state').textContent=!s.available?tr(this,"Non disponibile"):s.off?tr(this,"Spenta"):s.active?({playing:tr(this,"In riproduzione"),paused:tr(this,"In pausa"),idle:tr(this,"Inattiva"),on:tr(this,"Accesa")}[s.e.state]||s.e.state)+(a.source?' · '+a.source:''):'Standby';$('power').classList.toggle('on',s.active);$('power').disabled=this._busy||!(s.active&&s.has(F.off)||s.off&&s.has(F.on));$('power').title=s.off&&!s.has(F.on)?tr(this,"Accensione non supportata"):s.active?tr(this,"Spegni"):tr(this,"Accendi");$('power').setAttribute('aria-label',$('power').title);
+ const hasVolume=s.has(F.volume)&&numeric(a.volume_level),hasMute=s.has(F.mute)&&typeof a.is_volume_muted==='boolean';$('volume').hidden=!(hasVolume||hasMute);$('range').hidden=!hasVolume;$('range').disabled=this._busy||!s.active;$('mute').hidden=!hasMute;$('mute').disabled=this._busy||!s.active;$('mute').setAttribute('aria-pressed',String(!!a.is_volume_muted));$('muteicon').setAttribute('icon',a.is_volume_muted?'mdi:volume-off':'mdi:volume-high');$('volrow').classList.toggle('no-mute',!hasMute);
+ const actual=hasVolume?Math.round(clamp(Number(a.volume_level)*100)):null;if(this._pending!==null&&actual!==null&&Math.abs(actual-this._pending)<=1){clearTimeout(this._timer);this._pending=null;this._msg='';}const value=this._pending??actual;if(!this._drag){if(value!==null)$('range').value=String(value);$('value').textContent=a.is_volume_muted?tr(this,"Muto"):value===null?'—':value+'%';}
+ $('steps').hidden=hasVolume||!s.has(F.step);$('up').disabled=$('down').disabled=this._busy||!s.active;
+ const sourceVisible=s.has(F.source)&&s.sources.length>0;$('source').hidden=!sourceVisible;const key=JSON.stringify([s.sources,this._arLocale]);if(key!==this._sourcesKey){this._sourcesKey=key;$('select').replaceChildren();const blank=document.createElement('option');blank.value='';blank.textContent=tr(this,"Seleziona sorgente");blank.disabled=true;$('select').append(blank);for(const v of s.sources){const o=document.createElement('option');o.value=v;o.textContent=v;$('select').append(o);}}$('select').value=s.sources.includes(a.source)?a.source:'';$('select').disabled=this._busy||!s.active;
+ let transport=false;for(const id of ['previous','play','pause','next','stop']){const visible=!!this._config.show_transport&&s.has(F[id]);$(id).hidden=!visible;$(id).disabled=this._busy||!s.active;transport||=visible;}$('transport').hidden=!transport;$('body').hidden=!s.active||!(hasVolume||hasMute||s.has(F.step)||sourceVisible||transport);$('status').textContent=this._msg||(this._pending!==null?tr(this,"In attesa di conferma volume"):'');$('status').hidden=!$('status').textContent;
+ }
+ disconnectedCallback(){clearTimeout(this._timer);this._serial++;this._busy=false;this._pending=null;this._drag=false;}
+}
+if(!customElements.get(TAG))customElements.define(TAG,ARGlassMedia);
+window.customCards=window.customCards||[];if(!window.customCards.some(c=>c.type===TAG))window.customCards.push({type:TAG,get name(){return "AR Glass Dashboard · "+tr(null,"Multimedia");},get description(){return tr(null,"TV e dispositivi multimediali, volume e sorgenti.");},preview:false});
+})();
+(() => {
+const tr=globalThis.ARGlassI18n.t;
+
+  const TAG='ar-glass-universal-overview';
+  class Overview extends HTMLElement {
+    static getStubConfig(){return {mode:'metric',name:tr(this,"Sensore"),icon:'mdi:chart-line',accent:'#7dd3fc'};}
+    static getEditorForm(){return {schema:[
+      {name:'mode',selector:{select:{options:[{value:'header',label:tr(this,"Intestazione e meteo")},{value:'room_header',label:tr(this,"Intestazione stanza")},{value:'metric',label:tr(this,"Indicatore")}]}}},
+      {name:'name',selector:{text:{}}},{name:'icon',selector:{icon:{}}},{name:'entity',selector:{entity:{}}},
+      {name:'accent',selector:{text:{}}},{name:'surface',selector:{text:{}}},{name:'glass',selector:{select:{options:[{value:'soft',label:tr(this,"Leggero")},{value:'classic',label:tr(this,"Classico")},{value:'strong',label:tr(this,"Intenso")}]}}},{name:'subtitle',selector:{text:{}}},{name:'navigation_path',selector:{text:{}}}
+    ],computeLabel:f=>tr(this,({mode:'Modalità di visualizzazione',name:'Nome visualizzato',icon:'Icona',entity:'Entità',accent:'Colore icona',surface:'Colore sfondo',glass:'Effetto Glass',subtitle:'Sottotitolo',navigation_path:'Percorso pagina'})[f.name]||f.name)};}
+    static getConfigElement(){
+      const editor=document.createElement('ar-glass-universal-color-editor');
+      editor.setDefinition(this.getEditorForm(),config=>({accent:'#7dd3fc',surface:config.mode==='metric'?'#25384e':'#233b55'}));
+      return editor;
+    }
+    constructor(){
+      super();this.attachShadow({mode:'open'});
+      this.shadowRoot.innerHTML=`<style>
+        :host{display:block;min-width:0;container-type:inline-size}[hidden]{display:none!important}ha-card{box-sizing:border-box;color:#f1f5f9;border-radius:21px;border:1px solid rgba(226,232,240,.20);box-shadow:0 6px 20px #0003,inset 0 1px 0 #ffffff1a;backdrop-filter:blur(var(--ar-glass-blur,8px));background:linear-gradient(140deg,var(--ar-glass-surface,rgba(140,179,220,.19)),rgba(18,30,49,.78));padding:13px;min-height:112px;display:flex;gap:10px;align-items:center;cursor:pointer}
+        ha-card.header{background:linear-gradient(125deg,var(--ar-glass-surface,rgba(89,148,207,.30)),rgba(15,27,45,.85) 65%,rgba(84,127,164,.20));min-height:84px}
+        ha-icon{--mdc-icon-size:34px;color:var(--accent,#7dd3fc);flex-shrink:0}.text{min-width:0;flex:1}.name{font-size:15px;font-weight:650;overflow-wrap:anywhere}.value{font-size:26px;font-weight:700;overflow-wrap:anywhere}.header .name{font-size:clamp(17px,3vw,26px)}.header .value{font-size:12px;color:#b4c3d6;font-weight:normal}.clock{font-size:clamp(22px,4vw,36px);font-weight:700;text-align:right}.weather{font-size:12px;text-align:right;color:#fbbf24;display:flex;align-items:center;justify-content:flex-end;gap:5px}.weather ha-icon{--mdc-icon-size:20px;color:#fbbf24}.room-header .clock{background:#0f172a59;border:1px solid #e2e8f924;border-radius:18px;padding:10px 14px;font-size:clamp(20px,4vw,32px)}
+        .right{min-width:0;flex:0 1 auto}.weather{flex-wrap:wrap}.weather span{overflow-wrap:anywhere}
+        @container(max-width:370px){ha-card.header{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px}.header>.right{grid-column:2;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}.header .clock{font-size:22px;text-align:left}.header .weather{justify-content:flex-start;text-align:left}.header ha-icon{--mdc-icon-size:26px}.room-header .clock{padding:7px 10px}}
+        @container(max-width:220px){ha-card:not(.header){display:grid;grid-template-columns:1fr;gap:5px;padding:11px;align-content:center}.name{font-size:13px}.value{font-size:20px}ha-icon{--mdc-icon-size:25px}}
+      </style><ha-card tabindex="0"><ha-icon></ha-icon><div class="text"><div class="name"></div><div class="value"></div></div><div class="right" hidden><div class="clock"></div><div class="weather"><ha-icon id="weather-icon"></ha-icon><span id="weather-text"></span></div></div></ha-card>`;
+      this.$=s=>this.shadowRoot.querySelector(s);
+      this.$('ha-card').onclick=()=>this.activate();
+      this.$('ha-card').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();this.activate();}};
+    }
+    setConfig(c){this.c=c;this.render();}
+    set hass(h){this.h=h;;globalThis.ARGlassI18n.sync(this);this.render();}
+    connectedCallback(){this.timer=setInterval(()=>this.render(),15000);}
+    disconnectedCallback(){clearInterval(this.timer);}
+    render(){
+      if(!this.c)return;
+      const c=this.c,e=this.h?.states?.[c.entity],a=e?.attributes||{},header=c.mode==='header',roomHeader=c.mode==='room_header';
+      this.$('ha-card').classList.toggle('header',header||roomHeader);
+      this.$('ha-card').classList.toggle('room-header',roomHeader);
+      const surface=/^#[a-f0-9]{6}$/i.test(c.surface||'')?c.surface+({soft:'75',classic:'a8',strong:'dc'}[c.glass]||'a8'):'';
+      this.$('ha-card').style.setProperty('--ar-glass-surface',surface);
+      this.$('ha-card').style.setProperty('--ar-glass-blur',({soft:4,classic:8,strong:16}[c.glass]||8)+'px');
+      this.$('ha-card').style.setProperty('--accent',/^#[a-f0-9]{6}$/i.test(c.accent||'')?c.accent:'#7dd3fc');
+      this.$('ha-icon').setAttribute('icon',c.icon||(header?'mdi:home-automation':'mdi:chart-line'));
+      const locale=this.h?.locale?.language||this.h?.language||globalThis.navigator?.language||'en',it=locale.toLowerCase().startsWith('it');
+      const t=(italian,english)=>it?italian:english;
+      this.$('.name').textContent=header?(c.name||t('Seleziona il nome','Choose a name')):(c.name||a.friendly_name||t('Indicatore','Metric'));
+      this.$('.right').hidden=!(header||roomHeader);
+      const known=e&&!['unknown','unavailable',''].includes(e.state);
+      const translated=it?{good:'Buona',medium:'Media',moderate:'Moderata',poor:'Scarsa',bad:'Scarsa',excellent:'Ottima'}:{good:'Good',medium:'Medium',moderate:'Moderate',poor:'Poor',bad:'Poor',excellent:'Excellent'};
+      const date=new Date();
+      this.$('.value').textContent=roomHeader?(c.subtitle||t('Controlli della stanza','Room controls')):header?date.toLocaleDateString(locale,{weekday:'long',day:'numeric',month:'long'}):known?(translated[e.state]||e.state)+(a.unit_of_measurement?' '+a.unit_of_measurement:''):'—';
+      this.$('.clock').textContent=roomHeader?(known?e.state+' '+(a.unit_of_measurement||''):'—'):date.toLocaleTimeString(locale,{hour:'2-digit',minute:'2-digit'});
+      const conditions={
+        sunny:['mdi:weather-sunny','Soleggiato'],'clear-night':['mdi:weather-night','Sereno'],
+        partlycloudy:['mdi:weather-partly-cloudy','Parzialmente nuvoloso'],cloudy:['mdi:weather-cloudy','Nuvoloso'],
+        rainy:['mdi:weather-rainy','Pioggia'],pouring:['mdi:weather-pouring','Pioggia intensa'],
+        snowy:['mdi:weather-snowy','Neve'],'snowy-rainy':['mdi:weather-snowy-rainy','Nevischio'],
+        fog:['mdi:weather-fog','Nebbia'],hail:['mdi:weather-hail','Grandine'],
+        lightning:['mdi:weather-lightning','Temporali'],'lightning-rainy':['mdi:weather-lightning-rainy','Temporali e pioggia'],
+        windy:['mdi:weather-windy','Vento'],'windy-variant':['mdi:weather-windy-variant','Ventoso'],
+        exceptional:['mdi:alert-circle-outline','Meteo eccezionale']
+      };
+      this.$('.weather').hidden=!header||!known;
+      if(header&&known){
+        const w=conditions[e.state]||['mdi:weather-cloudy-alert','Meteo non disponibile'];
+        const english={sunny:'Sunny','clear-night':'Clear night',partlycloudy:'Partly cloudy',cloudy:'Cloudy',rainy:'Rainy',pouring:'Heavy rain',snowy:'Snowy','snowy-rainy':'Sleet',fog:'Fog',hail:'Hail',lightning:'Thunderstorms','lightning-rainy':'Thunderstorms and rain',windy:'Windy','windy-variant':'Windy',exceptional:'Exceptional weather'};
+        const label=it?w[1]:(english[e.state]||'Weather unavailable');
+        const temp=Number(a.temperature);
+        this.$('#weather-icon').setAttribute('icon',w[0]);
+        this.$('#weather-text').textContent=label+(a.temperature!=null&&Number.isFinite(temp)?' · '+temp.toLocaleString(locale,{maximumFractionDigits:1})+' '+(a.temperature_unit||'°C'):'');
+      }
+    }
+    activate(){
+      if(/^\/(?!\/)[a-z0-9_/-]+$/i.test(this.c.navigation_path||'')){
+        history.pushState(null,'',this.c.navigation_path);window.dispatchEvent(new CustomEvent('location-changed',{detail:{replace:false}}));
+      }else if(this.h?.states?.[this.c.entity])this.dispatchEvent(new CustomEvent('hass-more-info',{detail:{entityId:this.c.entity},bubbles:true,composed:true}));
+    }
+    getGridOptions(){return {columns:['header','room_header'].includes(this.c?.mode)?12:6,rows:'auto',min_columns:4};}
+  }
+  customElements.define(TAG,Overview);
+  (window.customCards ||= []).push({type:TAG,get name(){return "AR Glass Dashboard · "+tr(null,"Intestazione e indicatori");}});
+})();
+(() => {
+'use strict';
+const tr=globalThis.ARGlassI18n.t;
+
+
+const TAG = 'ar-glass-universal-robot';
+
+const defaults = {
+    entity: '',
+    name: 'Robot',
+    battery: '',
+    area: '',
+    duration: '',
+    map: ''
+};
+
+const labels = {
+    docked: 'Alla base',
+    cleaning: 'Pulizia in corso',
+    returning: 'Ritorno alla base',
+    paused: 'In pausa',
+    idle: 'In attesa',
+    error: 'Errore',
+    unavailable: 'Non disponibile',
+    unknown: 'Sconosciuto'
+};
+
+function el(tag, cls, text) {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined) n.textContent = text;
+    return n;
+}
+
+function icon(name) {
+    const n = el('ha-icon');
+    n.setAttribute('icon', name);
+    return n;
+}
+
+class ARGlassRobot extends HTMLElement {
+
+    constructor() {
+        super();
+        this.attachShadow({mode:'open'});
+        this._busy = false;
+        this._message = '';
+    }
+
+    static getStubConfig(hass) {
+        const states = hass?.states || {};
+
+        if (states[defaults.entity]) {
+            return {...defaults};
+        }
+
+        return {
+            entity: Object.keys(states)
+                .find(id => id.startsWith('vacuum.'))
+                || defaults.entity
+        };
+    }
+
+    static getConfigForm() {
+        return {
+            schema: [
+                {name:'entity',required:true,
+                 selector:{entity:{domain:'vacuum'}}},
+                {name:'name',selector:{text:{}}},
+                {name:'battery',
+                 selector:{entity:{domain:'sensor'}}},
+                {name:'area',
+                 selector:{entity:{domain:'sensor'}}},
+                {name:'duration',
+                 selector:{entity:{domain:'sensor'}}},
+                {name:'map',
+                 selector:{entity:{domain:'image'}}}
+            ],
+            computeLabel: s => ({
+                entity:tr(this,"Robot aspirapolvere"),
+                name:tr(this,"Nome"),
+                battery:tr(this,"Sensore batteria"),
+                area:tr(this,"Area pulita"),
+                duration:tr(this,"Durata pulizia"),
+                map:tr(this,"Mappa")
+            })[s.name]
+        };
+    }
+
+    getCardSize() {
+        return 4;
+    }
+
+    getGridOptions() {
+        return {
+            columns:12,
+            min_columns:6,
+            rows:'auto'
+        };
+    }
+
+    setConfig(c) {
+        if (!c.entity) throw new Error(tr(this,"Seleziona un robot"));
+        this._c = c;
+        this.render();
+    }
+
+    set hass(h) {
+        this._h = h;;globalThis.ARGlassI18n.sync(this);
+        this.render();
+    }
+
+    moreInfo(id) {
+        if (!this._h.states[id]) return;
+
+        this.dispatchEvent(new CustomEvent(
+            'hass-more-info', {
+                detail:{entityId:id},
+                bubbles:true,
+                composed:true
+            }
+        ));
+    }
+
+    async command(service) {
+        if (this._busy) return;
+
+        this._busy = true;
+        this._message = '';
+        this.render();
+
+        try {
+            await this._h.callService(
+                'vacuum', service,
+                {entity_id:this._c.entity}
+            );
+            this._message = tr(this,"Comando inviato");
+        } catch(e) {
+            this._message = tr(this,"Comando non riuscito");
+        } finally {
+            this._busy = false;
+            this.render();
+        }
+    }
+
+    value(id) {
+        const s = this._h.states[id];
+
+        if (!s || ['unknown','unavailable']
+            .includes(s.state)) return tr(this,"N/D");
+
+        return s.state + (
+            s.attributes.unit_of_measurement
+            ? ' ' + s.attributes.unit_of_measurement
+            : ''
+        );
+    }
+
+    render() {
+        if (!this._h || !this._c) return;
+
+        const c = this._c;
+        const v = this._h.states[c.entity];
+        const state = v?.state || 'unavailable';
+
+        const available = ![
+            'unknown','unavailable'
+        ].includes(state);
+
+        const features =
+            Number(v?.attributes.supported_features || 0);
+
+        const rawBattery =
+            this._h.states[c.battery]?.state
+            ?? v?.attributes.battery_level;
+
+        const battery = (
+            rawBattery == null || rawBattery === ''
+        ) ? NaN : Number(rawBattery);
+
+        const validBattery =
+            Number.isFinite(battery) &&
+            battery >= 0 && battery <= 100;
+
+        const batteryColor = battery <= 20
+            ? '#ff8585' : battery <= 50
+            ? '#ffd080' : '#8ce5b5';
+
+        const css = el('style');
+
+        css.textContent = `
+        :host{display:block;color:var(--primary-text-color)}
+        ha-card{
+          padding:14px;
+          border-radius:20px;
+          background:linear-gradient(145deg,
+            rgba(61,131,176,.38),
+            rgba(29,70,102,.72));
+          border:1px solid rgba(180,220,255,.28);
+          box-sizing:border-box;
+          display:grid;
+          gap:12px;
+        }
+        .head{display:flex;align-items:center;gap:12px}
+        .robot{
+          width:48px;height:48px;
+          display:grid;place-items:center;
+          background:rgba(255,255,255,.09);
+          border-radius:50%;
+          color:#9bdcff;
+          flex-shrink:0;
+        }
+        .robot ha-icon{--mdc-icon-size:32px}
+        .info{flex:1;min-width:0}
+        .title{font-size:18px;font-weight:700}
+        .sub{font-size:11px;opacity:.75}
+        .status{font-size:13px;font-weight:600;margin-top:4px}
+        .battery{text-align:right;font-size:16px;font-weight:700}
+        .bar{
+          height:5px;border-radius:8px;
+          background:rgba(255,255,255,.12);
+          overflow:hidden;
+        }
+        .fill{height:100%;border-radius:8px}
+        .actions{
+          display:grid;
+          grid-template-columns:repeat(3,minmax(0,1fr));
+          gap:7px;
+        }
+        button{
+          color:inherit;
+          font:inherit;
+          cursor:pointer;
+          border:1px solid rgba(200,225,255,.2);
+          border-radius:12px;
+          background:rgba(255,255,255,.06);
+        }
+        .action{
+          display:flex;
+          flex-direction:column;
+          justify-content:center;
+          align-items:center;
+          min-height:58px;
+          padding:6px 2px;
+          gap:6px;
+          font-size:11px;
+          min-width:0;
+        }
+        button ha-icon{color:#9bdcff}
+        button:disabled{opacity:.35;cursor:default}
+        button:active:not(:disabled){
+          background:rgba(130,210,255,.22)
+        }
+        .stats{
+          display:grid;
+          grid-template-columns:repeat(2,minmax(0,1fr));
+          gap:8px;
+        }
+        .metric{
+          padding:10px;
+          border-radius:12px;
+          background:rgba(255,255,255,.05);
+          border:1px solid rgba(255,255,255,.1);
+        }
+        .number{font-size:17px;font-weight:700}
+        .map{
+          display:flex;align-items:center;
+          justify-content:center;gap:8px;
+          min-height:42px;font-size:12px;
+        }
+        .message{font-size:11px;text-align:center}
+        `;
+
+        const card = el('ha-card');
+        const head = el('div','head');
+
+        const robot = el('div','robot');
+        robot.append(icon('mdi:robot-vacuum'));
+
+        const info = el('div','info');
+
+        const status = el(
+            'div','status',labels[state] ? tr(this,labels[state]) : state
+        );
+
+        status.style.color =
+            state === 'error' ? '#ff8585' :
+            !available ? '#ffd080' :
+            state === 'docked' ? '#8ce5b5' : '#9bdcff';
+
+        info.append(
+            el('div','title',c.name ||
+                v?.attributes.friendly_name || 'Robot'),
+            el('div','sub',tr(this,"Robot aspirapolvere")),
+            status
+        );
+
+        const batt = el(
+            'div','battery',
+            validBattery ? battery+'%' : tr(this,"N/D")
+        );
+
+        batt.style.color =
+            validBattery ? batteryColor : '#ffd080';
+
+        head.append(robot,info,batt);
+        card.append(head);
+
+        if (validBattery) {
+            const bar = el('div','bar');
+            const fill = el('div','fill');
+
+            fill.style.width = battery+'%';
+            fill.style.background = batteryColor;
+
+            bar.append(fill);
+            card.append(bar);
+        }
+
+        const actions = el('div','actions');
+
+        for (const [label,ic,service,flag,blocked] of [
+            [tr(this,"Avvia"),'mdi:play','start',8192,
+                state==='cleaning'],
+            [tr(this,"Pausa"),'mdi:pause','pause',4,
+                state!=='cleaning'],
+            [tr(this,"Alla base"),'mdi:home-map-marker',
+                'return_to_base',16,
+                ['docked','returning'].includes(state)]
+        ]) {
+            const b = el('button','action');
+            b.type = 'button';
+
+            b.disabled = !available ||
+                this._busy || blocked ||
+                !(features & flag);
+
+            b.append(icon(ic),el('span','',label));
+
+            b.onclick = () => this.command(service);
+            actions.append(b);
+        }
+
+        card.append(actions);
+
+        const stats = el('div','stats');
+
+        for (const [label,id] of [
+            [tr(this,"Area pulita"),c.area],
+            [tr(this,"Durata pulizia"),c.duration]
+        ]) {
+            if (!id) continue;
+
+            const m = el('div','metric');
+            m.append(
+                el('div','sub',label),
+                el('div','number',this.value(id))
+            );
+            stats.append(m);
+        }
+
+        if (stats.children.length) card.append(stats);
+
+        if (c.map) {
+            const b = el('button','map');
+            b.type = 'button';
+
+            b.disabled = !this._h.states[c.map] ||
+                ['unknown','unavailable'].includes(
+                    this._h.states[c.map]?.state);
+
+            b.append(
+                icon('mdi:map-outline'),
+                el('span','',tr(this,"Visualizza mappa"))
+            );
+
+            b.onclick = () => this.moreInfo(c.map);
+            card.append(b);
+        }
+
+        if (this._message) {
+            card.append(el(
+                'div','message',this._message
+            ));
+        }
+
+        this.shadowRoot.replaceChildren(css,card);
+    }
+}
+
+if (!customElements.get(TAG)) {
+    customElements.define(TAG,ARGlassRobot);
+}
+
+window.customCards = window.customCards || [];
+
+if (!window.customCards.some(c => c.type === TAG)) {
+    window.customCards.push({
+        type:TAG,
+        get name(){return "AR Glass Dashboard · "+tr(null,"Robot");},
+        get description(){return tr(null,"Robot, batteria, mappa e comandi rapidi");},
+        preview:false
+    });
+}
+
+})();
+(() => {
+'use strict';
+const tr=globalThis.ARGlassI18n.t;
+
+const TAG='ar-glass-universal-room';
+const rooms={
+ living:['Living Room','mdi:sofa','','','','','#fbbf24','#3c3020','Apri stanza'],
+ cucina:['Cucina','mdi:stove','','','','','#fb923c','#392a22','Luce'],
+ camera:['Camera da letto','mdi:bed-double','','','','','#c4b5fd','#302743','Apri stanza'],
+ cameretta:['Cameretta','mdi:bed-single','','','','','#f9a8d4','#39273a','Luce'],
+ studio:['Studio','mdi:desk','','','','','#7dd3fc','#20394a','Luce'],
+ corridoio:['Corridoio','mdi:door-open','','','','','#6ee7b7','#203b36','Luce'],
+ garage:['Garage','mdi:garage','','','','','#a5b4fc','#263047','Apri stanza'],
+ custom:['Stanza','mdi:home-outline','','','','','#7dd3fc','#172a3d','Apri stanza']
+};
+const known=e=>!!e&&!['unknown','unavailable',''].includes(e.state);
+const number=v=>v!==null&&v!==undefined&&String(v).trim()!==''&&Number.isFinite(Number(v));
+const lang=h=>String(h?.locale?.language||h?.language||globalThis.navigator?.language||'en').toLowerCase().startsWith('it')?'it':'en';
+const fmt=(v,h)=>number(v)?Number(v).toLocaleString(h?.locale?.language||h?.language||lang(h),{maximumFractionDigits:1}):'—';
+const enNames={living:'Living room',cucina:'Kitchen',camera:'Bedroom',cameretta:'Kids’ room',studio:'Office',corridoio:'Hallway',garage:'Garage',custom:'Room'};
+const pathOK=p=>typeof p==='string'&&/^\/(?!\/)[a-zA-Z0-9_/-]+$/.test(p);
+const hex=v=>typeof v==='string'&&/^#[a-fA-F0-9]{6}$/.test(v);
+class ARGlassRoom extends HTMLElement {
+ constructor(){super();this.attachShadow({mode:'open'});this.shadowRoot.innerHTML=`<style>
+ :host{display:block;min-width:0;container-type:inline-size}#controls{display:grid;gap:8px;margin-top:8px}#controls[hidden]{display:none}ha-card{height:auto!important;min-height:112px}*{box-sizing:border-box}[hidden]{display:none!important}
+ ha-card{--accent:#7dd3fc;--surface:#172a3d;position:relative;min-width:0;width:100%;height:100%;min-height:112px;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:3px;padding:12px 13px;border:1px solid rgba(226,232,240,.20);border-radius:21px;background:linear-gradient(140deg,var(--surface) 0%,rgba(16,26,43,.76) 80%),linear-gradient(160deg,rgba(255,255,255,.12),transparent 50%);color:#f1f5f9;box-shadow:0 6px 20px rgba(0,0,0,.20),inset 0 1px 0 rgba(255,255,255,.10);backdrop-filter:blur(var(--ar-glass-blur,8px));-webkit-backdrop-filter:blur(var(--ar-glass-blur,8px))}
+ ha-card.lit{border-color:var(--accent)}button{font:inherit;color:inherit;min-width:0;cursor:pointer;background:none;border:0;padding:0;text-align:left}button:disabled{cursor:default}button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+ .nav{display:grid;grid-template-rows:1fr auto;gap:5px;width:100%;min-width:0}.top{display:grid;grid-template-columns:30px minmax(0,1fr) 15px;align-items:start;gap:5px;min-width:0}.icon{color:var(--accent);--mdc-icon-size:29px;align-self:start}.temperature{font-size:clamp(13px,1.6vw,19px);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;justify-self:end;line-height:1.35}.arrow{color:#94a3b8;--mdc-icon-size:15px;align-self:start;margin-top:3px}.name{font-size:clamp(13px,1.5vw,17px);font-weight:650;line-height:1.25;min-width:0;overflow-wrap:anywhere}.detail{font-size:12px;color:#b4c3d6;line-height:1.3;min-height:16px;display:flex;align-items:center;gap:4px;width:100%;overflow-wrap:anywhere}.detail.on{color:var(--accent)}.detail.control{cursor:pointer}.detail.control:hover{text-decoration:underline}.detail ha-icon{--mdc-icon-size:13px;flex-shrink:0}.message{font-size:10px;color:#facc75;overflow-wrap:anywhere}.message:empty{display:none}
+ @container(max-width:235px){ha-card{padding:10px}.top{grid-template-columns:25px minmax(0,1fr) 14px;gap:3px}.icon{--mdc-icon-size:24px}.temperature{font-size:13px}.name{font-size:14px}.detail{font-size:11px}}
+ @container(max-width:145px){.top{grid-template-columns:23px minmax(0,1fr) 12px}.temperature{font-size:11px}ha-card{padding:8px}.name{font-size:13px}}
+ </style><ha-card id="card"><button class="nav" id="nav"><span class="top"><ha-icon class="icon" id="icon"></ha-icon><span class="temperature" id="temperature"></span><ha-icon class="arrow" id="arrow" icon="mdi:arrow-top-right"></ha-icon></span><span class="name" id="name"></span></button><button class="detail" id="detail"><span id="detailText"></span><ha-icon id="controlIcon" icon="mdi:lightbulb-outline" hidden></ha-icon></button><div class="message" id="message" role="status"></div></ha-card><section id="controls" hidden></section>`;
+ this.$=id=>this.shadowRoot.getElementById(id);this.$('nav').onclick=()=>this.navigate();this.$('detail').onclick=()=>this.canToggle()?this.toggle():this.navigate();}
+ static getStubConfig(){return {profile:'custom'};}
+ static getEditorForm(){return {schema:[{name:'profile',selector:{select:{mode:'dropdown',options:Object.entries(rooms).map(([value,r])=>({value,label:tr(this,r[0])}))}}},{name:'name',selector:{text:{}}},{name:'icon',selector:{icon:{}}},{name:'navigation_path',selector:{text:{}}},{name:'temperature_entity',selector:{entity:{domain:'sensor'}}},{name:'climate_entity',selector:{entity:{domain:'climate'}}},{name:'light_entity',selector:{entity:{domain:'light'}}},{name:'humidity_entity',selector:{entity:{filter:{domain:'sensor',device_class:'humidity'}}}},{name:'controls',selector:{entity:{multiple:true}}},{name:'detail',selector:{text:{}}},{name:'accent',selector:{text:{}}},{name:'surface',selector:{text:{}}},{name:'glass',selector:{select:{options:[{value:'soft',label:tr(this,"Leggero")},{value:'classic',label:tr(this,"Classico")},{value:'strong',label:tr(this,"Intenso")}]}}},{name:'light_control',selector:{boolean:{}}},{name:'hide_light',selector:{boolean:{}}}],computeLabel:s=>({profile:tr(this,"Stanza"),name:tr(this,"Nome (opzionale)"),icon:tr(this,"Icona (opzionale)"),navigation_path:tr(this,"Percorso pagina stanza (opzionale)"),humidity_entity:tr(this,"Umidità (facoltativa)"),controls:tr(this,"Dispositivi della stanza"),temperature_entity:tr(this,"Sensore temperatura"),climate_entity:tr(this,"Termostato"),light_entity:tr(this,"Luce principale"),detail:tr(this,"Etichetta inferiore (opzionale)"),accent:tr(this,"Colore icona HEX (opzionale)"),surface:tr(this,"Colore sfondo HEX (opzionale)"),glass:tr(this,"Effetto Glass"),light_control:tr(this,"Controllo luce tramite etichetta inferiore"),hide_light:tr(this,"Nascondi stato luce")})[s.name]||s.name};}
+ static getConfigElement(){
+  const editor=document.createElement('ar-glass-universal-color-editor');
+  editor.setDefinition(this.getEditorForm(),config=>{
+   const p=rooms[config.profile]||rooms.custom;
+   return {accent:p[6],surface:p[7]};
+  });
+  return editor;
+ }
+ setConfig(config){const c={profile:'custom',...config};if(!Object.hasOwn(rooms,c.profile))throw Error(tr(this,"Profilo stanza non valido"));for(const [k,d] of [['temperature_entity','sensor'],['climate_entity','climate'],['light_entity','light']])if(c[k]&&!new RegExp('^'+d+'\\.[a-z0-9_]+$').test(c[k]))throw Error(tr(this,"Entità non valida: ")+k);if(c.navigation_path&&!pathOK(c.navigation_path))throw Error(tr(this,"Inserire un percorso locale, es. /ar-glass-universal/living"));for(const k of ['accent','surface'])if(c[k]&&!hex(c[k]))throw Error(tr(this,"Colore HEX non valido: ")+k);this.c=c;this.update();this.syncControls();}
+ set hass(h){this.h=h;;globalThis.ARGlassI18n.sync(this);this.update();this.syncControls();}
+ getCardSize(){return 2;}
+ getGridOptions(){return {columns:6,rows:'auto',min_columns:3,min_rows:2};}
+ syncControls(){
+  if(!this.c||!this.h)return;
+  const panel=this.$('controls');
+  panel.hidden=!this.expanded;
+  if(!this.expanded)return;
+  const ids=[...new Set([...(this.c.controls||[]),this.c.climate_entity,this.c.light_entity].filter(Boolean))];
+  const key=JSON.stringify(ids);
+  if(key!==this.controlsKey){
+   this.controlsKey=key;panel.replaceChildren();
+   this.childrenCards=[];
+   const build=async()=>{
+    for(const id of ids){
+     const domain=id.split('.')[0];
+     const suffix={light:'light',switch:'switch',input_boolean:'switch',climate:'thermostat',cover:'cover',media_player:'media',sensor:'sensor',binary_sensor:'sensor'}[domain];
+     let card;
+     if(suffix){
+      card=document.createElement('ar-glass-universal-'+suffix);
+      card.setConfig({entity:id,profile:'generic',show_brightness:true,show_color:true,show_temperature:true,room_sensor:this.c.temperature_entity});
+     }else{
+      const helpers=await window.loadCardHelpers();
+      card=helpers.createCardElement({type:'tile',entity:id,tap_action:{action:'more-info'}});
+     }
+     if(this.controlsKey!==key)return;
+     card.hass=this.h;this.childrenCards.push(card);panel.append(card);
+    }
+    if(!ids.length)panel.textContent=this.t('Seleziona i dispositivi nell’editor della stanza.','Select devices in the room editor.');
+   };
+   build().catch(()=>{if(this.controlsKey===key){panel.textContent=this.t('Impossibile caricare un controllo.','Unable to load a control.');this.controlsKey=null;}});
+  }
+  for(const card of this.childrenCards||[])card.hass=this.h;
+ }
+
+ ids(){const r=rooms[this.c.profile];return {temp:this.c.temperature_entity||r[2],climate:this.c.climate_entity||r[3],light:this.c.light_entity||r[4],path:this.c.navigation_path||''};}
+ t(it,en){return lang(this.h)==='it'?it:en;}
+ entity(id){return this.h?.states?.[id];}
+ navigate(){const p=this.ids().path;if(!pathOK(p)){this.expanded=!this.expanded;this.update();this.syncControls();return;}history.pushState(null,'',p);window.dispatchEvent(new CustomEvent('location-changed',{detail:{replace:false}}));}
+ canToggle(){if(!this.c||!this.c.light_control||this.c.hide_light)return false;const l=this.entity(this.ids().light);return known(l)&&['on','off'].includes(l.state);}
+ async toggle(){if(!this.canToggle()||this.busy)return;const id=this.ids().light,e=this.entity(id);this.busy=true;this.$('message').textContent='';this.update();try{await this.h.callService('light',e.state==='on'?'turn_off':'turn_on',{entity_id:id});}catch{this.$('message').textContent=this.t('Comando luce non riuscito.','Light command failed.');}finally{this.busy=false;this.update();}}
+ update(){if(!this.c||!this.$)return;const c=this.c,r=rooms[c.profile],ids=this.ids(),t=this.entity(ids.temp),l=this.entity(ids.light),card=this.$('card'),detail=this.$('detail');const accent=c.accent||r[6],surface=c.surface||r[7];card.style.setProperty('--accent',accent);card.style.setProperty('--surface',surface+({soft:'75',classic:'a8',strong:'dc'}[c.glass]||'a8'));card.style.setProperty('--ar-glass-blur',({soft:4,classic:8,strong:16}[c.glass]||8)+'px');const displayName=c.name||this.t(r[0],enNames[c.profile]);const on=known(l)&&l.state==='on';card.classList.toggle('lit',on&&!c.hide_light);this.$('name').textContent=displayName;this.$('icon').setAttribute('icon',c.icon||r[1]);this.$('nav').disabled=false;this.$('nav').setAttribute('aria-label',this.t('Apri ','Open ')+displayName);this.$('arrow').hidden=false;this.$('arrow').setAttribute('icon',pathOK(ids.path)?'mdi:arrow-top-right':this.expanded?'mdi:chevron-up':'mdi:chevron-down');this.$('temperature').hidden=!ids.temp;this.$('temperature').textContent=known(t)&&number(t.state)&&t.attributes?.unit_of_measurement==='°C'?fmt(t.state,this.h)+' °C':'— °C';const humidity=this.entity(c.humidity_entity);const label=(known(humidity)&&number(humidity.state)?fmt(humidity.state,this.h)+'% · ':'')+(c.detail||(c.profile==='camera'&&ids.light?this.t('Luce','Light'):this.t(r[8],r[8]==='Luce'?'Light':'Open room')));const show=!!ids.light&&!c.hide_light;this.$('detailText').textContent=label+(show?(known(l)&&['on','off'].includes(l.state)?' · '+l.state.toUpperCase():this.t(' · Stato n.d.',' · State unavailable')):'');const control=this.canToggle();detail.disabled=control?!!this.busy:false;detail.classList.toggle('on',show&&on);detail.classList.toggle('control',control);this.$('controlIcon').hidden=!control;this.$('controlIcon').setAttribute('icon',on?'mdi:lightbulb-on':'mdi:lightbulb-outline');detail.setAttribute('aria-label',control?(on?this.t('Spegni ','Turn off '):this.t('Accendi ','Turn on '))+label:this.t('Apri ','Open ')+displayName);}
+}
+if(!customElements.get(TAG))customElements.define(TAG,ARGlassRoom);
+window.customCards=window.customCards||[];if(!window.customCards.some(c=>c.type===TAG))window.customCards.push({type:TAG,get name(){return "AR Glass Dashboard · "+tr(null,"Stanze");},get description(){return tr(null,"Classic Glass: stanza con dispositivi selezionabili.");},preview:false});
+})();
+(() => {
+'use strict';
+const tr=globalThis.ARGlassI18n.t;
+
+const TAG='ar-glass-universal-security', EDITOR='ar-glass-universal-security-editor';
+const doors=[];
+const motions=[];
+const tampers=[];
+const defaults={name:'',ring:'',blink:'',ring_camera:'',blink_camera:'',doors,motions,tampers,show_tamper:true,blink_snapshot:false};
+const titles={disarmed:'Disattivato',armed_home:'In casa',armed_away:'Fuori casa',armed_night:'Notte',armed_vacation:'Vacanza',armed_custom_bypass:'Personalizzato',arming:'Attivazione in corso',disarming:'Disattivazione in corso',pending:'In attesa',triggered:'ALLARME ATTIVO',unavailable:'Non disponibile',unknown:'Stato sconosciuto'};
+const ok=e=>e&&!['unknown','unavailable'].includes(e.state);
+const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
+const icon=(name)=>{const n=el('ha-icon');n.setAttribute('icon',name);return n;};
+const btn=(label,ic,fn,disabled=false)=>{const b=el('button','action');b.type='button';b.append(icon(ic),el('span','',label));b.disabled=!!disabled;b.addEventListener('click',fn);return b;};
+const more=(host,id)=>host.dispatchEvent(new CustomEvent('hass-more-info',{detail:{entityId:id},bubbles:true,composed:true}));
+const safeList=(a,fallback)=>Array.isArray(a)?[...new Set(a.filter(x=>typeof x==='string'&&x.startsWith('binary_sensor.')))]:[...fallback];
+const cfg=c=>({...defaults,...c,doors:safeList(c.doors,doors),motions:safeList(c.motions,motions),tampers:safeList(c.tampers,tampers)});
+const style=`:host{display:block;min-width:0}ha-card{box-sizing:border-box;width:100%;height:auto;min-width:0;padding:16px;border:1px solid #dbeafe30;border-radius:22px;background:linear-gradient(145deg,#293e55,#17283c 85%);color:#f1f5f9;box-shadow:0 6px 20px #0003;backdrop-filter:blur(8px);overflow:hidden}*{box-sizing:border-box}.head,.line,.status{display:flex;align-items:center;gap:10px;min-width:0}.head{margin-bottom:14px}.head ha-icon{--mdc-icon-size:30px;color:#6ee7b7}.title{font-size:19px;font-weight:650;overflow-wrap:anywhere}.sub{color:#b4c3d6;font-size:12px}.panel{padding:12px;background:#ffffff09;border:1px solid #ffffff20;border-radius:16px;margin-top:10px;min-width:0}.status{justify-content:space-between;flex-wrap:wrap;margin:8px 0 12px}.state{font-size:18px;font-weight:650}.actions{display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:7px}.action{font:inherit;font-size:12px;line-height:1.2;color:#f1f5f9;background:#ffffff0b;border:1px solid #ffffff24;border-radius:12px;min-width:0;width:100%;height:68px;padding:5px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;cursor:pointer;text-align:center;overflow-wrap:anywhere}.action ha-icon{--mdc-icon-size:23px;color:#7dd3fc}.action:disabled{opacity:.42;cursor:default}.action.active{border-color:#6ee7b7;background:#6ee7b71a}.action:focus-visible,.line:focus-visible{outline:2px solid #7dd3fc;outline-offset:2px}.section{font-size:14px;font-weight:650;margin-bottom:8px}.line{width:100%;text-align:left;background:none;color:inherit;border:0;border-bottom:1px solid #ffffff12;padding:9px 0;font:inherit;cursor:pointer}.line:last-child{border-bottom:0}.line ha-icon{--mdc-icon-size:20px;flex-shrink:0}.label{flex:1;min-width:0;font-size:13px;overflow-wrap:anywhere}.value{font-size:12px;text-align:right;max-width:45%;overflow-wrap:anywhere}.green{color:#6ee7b7}.amber{color:#facc75}.red{color:#f87171}.muted{color:#a7b6c8}.camera{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:8px}.camera .panel{margin:0}.photo{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#101b2b;border-radius:10px;margin:9px 0}.notice{font-size:12px;color:#facc75;white-space:normal;margin-top:8px;overflow-wrap:anywhere}.camera .action{height:56px;margin-top:8px}.name{font-size:14px;font-weight:600;overflow-wrap:anywhere}@container (max-width:260px){.actions{grid-template-columns:1fr}}`;
+class Security extends HTMLElement {
+ static getConfigElement(){return document.createElement(EDITOR);}
+ static getStubConfig(){return {type:'custom:'+TAG,...defaults};}
+ constructor(){super();this.attachShadow({mode:'open'});this._busy=new Set();this._msg='';}
+ setConfig(c){this._c=cfg(c||{});this.render();}
+ set hass(h){this._h=h;;globalThis.ARGlassI18n.sync(this);this.render();}
+ getCardSize(){return 15;}
+ getGridOptions(){return {columns:12,min_columns:6,rows:'auto',min_rows:3};}
+ connectedCallback(){this.render();}
+ _entity(id){return this._h?.states?.[id];}
+ async service(domain,service,id,data={}){if(this._busy.has(id))return;this._busy.add(id);this._msg='';this.render();try{await this._h.callService(domain,service,{entity_id:id,...data});this._msg=domain==='blink'?tr(this,"Richiesta foto inviata; la nuova immagine può richiedere tempo."):tr(this,"Comando inviato; attendere lo stato confermato.");}catch(err){this._msg=tr(this,"Comando non riuscito: ")+(err?.message||'errore');}finally{this._busy.delete(id);this.render();}}
+ alarm(id,name,isBlink){const p=el('div','panel');const e=this._entity(id);const h=el('div','head');h.append(icon('mdi:shield-home-outline'),el('div','name',name));p.append(h);const state=el('div','status');state.append(el('span','state '+(!ok(e)?'muted':e.state==='triggered'?'red':e.state==='disarmed'?'green':'amber'),titles[e?.state]?tr(this,titles[e.state]):e?.state||tr(this,"Entità assente")));p.append(state);const a=el('div','actions');const feats=Number(e?.attributes?.supported_features)||0;const modes=[];if(feats&1)modes.push([tr(this,"In casa"),'mdi:home','alarm_arm_home','armed_home']);if(feats&2)modes.push([tr(this,"Fuori casa"),'mdi:shield-lock-outline','alarm_arm_away','armed_away']);a.style.setProperty('--cols',String(modes.length+1));for(const [label,ic,svc,target] of modes){const b=btn(label,ic,()=>{if(!ok(this._entity(id)))return;const x=this._entity(id);if(x.attributes?.code_arm_required!==false){more(this,id);return;}this.service('alarm_control_panel',svc,id);},!ok(e)||this._busy.has(id)||e?.state===target||['arming','disarming','pending','triggered'].includes(e?.state));if(e?.state===target)b.classList.add('active');a.append(b);}const dis=btn(tr(this,"Disattiva"),'mdi:shield-off-outline',()=>more(this,id),!ok(e)||e?.state==='disarmed');if(e?.state==='disarmed')dis.classList.add('active');a.append(dis);p.append(a);const detail=btn(tr(this,"Pannello allarme"),'mdi:shield-key-outline',()=>more(this,id),!e);detail.style.height='43px';detail.style.marginTop='8px';p.append(detail);if(!isBlink)p.append(el('div','sub',tr(this,"Disattivazione tramite pannello nativo: il PIN resta gestito da Home Assistant.")));return p;}
+ group(name,ids,kind){const p=el('div','panel');p.append(el('div','section',name));for(const id of ids){const e=this._entity(id);const on=e?.state==='on',off=e?.state==='off';const valid=on||off;const label=e?.attributes?.friendly_name||id;const text=!valid?tr(this,"Non disponibile"):kind==='door'?(on?tr(this,"Aperta"):tr(this,"Chiusa")):kind==='motion'?(on?tr(this,"Movimento"):tr(this,"Nessun movimento")):(on?tr(this,"Manomissione"):tr(this,"Regolare"));const color=!valid?'muted':on?(kind==='motion'?'amber':'red'):'green';const b=el('button','line');b.type='button';const i=icon(kind==='door'?(on?'mdi:door-open':'mdi:door-closed'):kind==='motion'?'mdi:motion-sensor':'mdi:shield-alert-outline');i.classList.add(color);b.append(i,el('span','label',label),el('span','value '+color,text));b.addEventListener('click',()=>more(this,id));p.append(b);}if(!ids.length)p.append(el('div','sub',tr(this,"Nessun sensore selezionato")));return p;}
+ camera(id,name,blink){const p=el('div','panel');const e=this._entity(id);p.append(el('div','name',name),el('div','sub',!ok(e)?tr(this,"Non disponibile"):blink?tr(this,"Ultima fotografia"):tr(this,"Diretta tramite pannello nativo")));if(blink&&ok(e)){const path=e.attributes?.entity_picture;if(typeof path==='string'&&path.startsWith('/api/camera_proxy/')){if(!this._photo||this._photoPath!==path){this._photo=el('img','photo');this._photo.alt=tr(this,"Ultima fotografia disponibile");this._photo.src=path;this._photoPath=path;this._photo.addEventListener('error',()=>{this._photo.hidden=true;});}p.append(this._photo);}}p.append(btn(blink?tr(this,"Apri fotografia"):tr(this,"Apri telecamera"),blink?'mdi:camera':'mdi:video',()=>more(this,id),!e));if(blink&&this._c.blink_snapshot){p.append(btn(tr(this,"Scatta nuova foto"),'mdi:camera-refresh-outline',()=>{if(ok(this._entity(id)))this.service('blink','trigger_camera',id);},!ok(e)||this._busy.has(id)||!this._h?.services?.blink?.trigger_camera));}return p;}
+ render(){if(!this._c||!this._h)return;const s=this.shadowRoot;const css=el('style');css.textContent=style;const card=el('ha-card');card.style.containerType='inline-size';const h=el('div','head');const label=el('div');label.append(el('div','title',this._c.name||tr(this,'Sicurezza casa')),el('div','sub','AR Glass Dashboard · '+tr(this,'Centro sicurezza')));h.append(icon('mdi:shield-home-outline'),label);card.append(h);for(const [id,n,b] of [[this._c.ring,tr(this,"Allarme principale"),false],[this._c.blink,tr(this,"Allarme secondario"),true]])if(id)card.append(this.alarm(id,n,b));card.append(this.group(tr(this,"Porte e finestre"),this._c.doors,'door'),this.group(tr(this,"Movimento"),this._c.motions,'motion'));if(this._c.show_tamper)card.append(this.group(tr(this,"Antimanomissione"),this._c.tampers,'tamper'));const cameras=el('div','camera');if(this._c.ring_camera)cameras.append(this.camera(this._c.ring_camera,tr(this,"Telecamera principale"),false));if(this._c.blink_camera)cameras.append(this.camera(this._c.blink_camera,tr(this,"Telecamera secondaria"),true));if(cameras.children.length){const p=el('div','panel');p.append(el('div','section',tr(this,"Telecamere")),cameras);card.append(p);}if(this._msg){const n=el('div','notice',this._msg);n.setAttribute('role','status');card.append(n);}s.replaceChildren(css,card);}
+}
+class Editor extends HTMLElement {
+ constructor(){super();this.attachShadow({mode:'open'});}
+ setConfig(c){this._c=cfg(c||{});this.draw();}
+ set hass(h){const changed=this._arLocale!==globalThis.ARGlassI18n.language(h);this._h=h;globalThis.ARGlassI18n.sync(this);if((changed||!this.shadowRoot.children.length)&&this._c)this.draw();}
+ change(k,v){this._c={...this._c,[k]:v};this.dispatchEvent(new CustomEvent('config-changed',{detail:{config:this._c},bubbles:true,composed:true}));}
+ draw(){if(!this._c||!this._h)return;const s=this.shadowRoot;const css=el('style');css.textContent=':host{display:block}label{display:block;margin:10px 0 4px;font-size:13px;font-weight:600}input[type=text],select{box-sizing:border-box;width:100%;padding:10px;border:1px solid var(--divider-color,#888);border-radius:8px;background:var(--card-background-color,#263748);color:var(--primary-text-color,#fff);font:inherit}details{margin:12px 0;border:1px solid var(--divider-color,#888);padding:10px;border-radius:8px}summary{cursor:pointer;font-weight:600} .check{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:400;overflow-wrap:anywhere}.hint{font-size:12px;color:var(--secondary-text-color,#aaa)}';const form=el('div');const input=el('input');input.type='text';input.value=this._c.name||'';input.addEventListener('change',()=>this.change('name',input.value));form.append(el('label','',tr(this,"Nome")),input);const all=Object.values(this._h.states||{});for(const [key,title,domain] of [['ring',tr(this,"Allarme Ring"),'alarm_control_panel.'],['blink',tr(this,"Allarme Blink"),'alarm_control_panel.'],['ring_camera',tr(this,"Telecamera Ring"),'camera.'],['blink_camera',tr(this,"Telecamera Blink"),'camera.']]){const select=el('select');const empty=el('option','',tr(this,"Nessuno"));empty.value='';select.append(empty);const ids=new Set(all.filter(x=>x.entity_id.startsWith(domain)).map(x=>x.entity_id));if(this._c[key])ids.add(this._c[key]);for(const id of [...ids].sort()){const o=el('option','',this._h.states[id]?.attributes?.friendly_name||id);o.value=id;select.append(o);}select.value=this._c[key]||'';select.addEventListener('change',()=>this.change(key,select.value));form.append(el('label','',title),select);}for(const [key,title] of [['show_tamper',tr(this,"Mostra antimanomissione")],['blink_snapshot',tr(this,"Mostra pulsante acquisizione Blink")]]){const label=el('label','check');const ch=el('input');ch.type='checkbox';ch.checked=!!this._c[key];ch.addEventListener('change',()=>this.change(key,ch.checked));label.append(ch,el('span','',title));form.append(label);}for(const [key,title,classes] of [['doors',tr(this,"Porte e finestre"),['door','window','opening']],['motions',tr(this,"Movimento"),['motion','occupancy']],['tampers',tr(this,"Antimanomissione"),['tamper']]]){const d=el('details');d.append(el('summary','',title+tr(this," · seleziona entità")));const ids=new Set([...this._c[key],...all.filter(x=>x.entity_id.startsWith('binary_sensor.')&&classes.includes(x.attributes?.device_class)).map(x=>x.entity_id)]);for(const id of [...ids].sort()){const label=el('label','check');const ch=el('input');ch.type='checkbox';ch.checked=this._c[key].includes(id);ch.addEventListener('change',()=>{const v=new Set(this._c[key]);ch.checked?v.add(id):v.delete(id);this.change(key,[...v]);});label.append(ch,el('span','',(this._h.states[id]?.attributes?.friendly_name||id)+' · '+id));d.append(label);}form.append(d);}form.append(el('p','hint',tr(this,"Nessun PIN viene salvato. I comandi di disattivazione aprono il pannello nativo.")));s.replaceChildren(css,form);}
+}
+if(!customElements.get(EDITOR))customElements.define(EDITOR,Editor);if(!customElements.get(TAG))customElements.define(TAG,Security);window.customCards=window.customCards||[];if(!window.customCards.some(x=>x.type===TAG))window.customCards.push({type:TAG,get name(){return "AR Glass Dashboard · "+tr(null,"Centro sicurezza");},get description(){return tr(null,"Ring, Blink, sensori e telecamere");},preview:true});
+})();
+
+
+/* AR_SECURITY_110 */
+(() => {
+'use strict';
+const tr=globalThis.ARGlassI18n.t;
+
+
+const Base = customElements.get('ar-glass-universal-security');
+
+if (!Base) throw new Error('Security base missing');
+
+const el = (tag, cls, text) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined) n.textContent = text;
+    return n;
+};
+
+function counts(h, ids) {
+    const a = {on:0, off:0, unknown:0, total:0};
+
+    for (const id of new Set(
+        Array.isArray(ids) ? ids : []
+    )) {
+        a.total++;
+        const state = h?.states?.[id]?.state;
+
+        if (state === 'on') a.on++;
+        else if (state === 'off') a.off++;
+        else a.unknown++;
+    }
+    return a;
+}
+
+function status(a, on, off, scope) {
+    if (!a.total) return tr(scope,'Non configurati');
+
+    return [
+        a.on ? a.on+' '+on : '',
+        a.off ? a.off+' '+off : '',
+        a.unknown ? a.unknown+tr(scope,' N/D') : ''
+    ].filter(Boolean).join(' · ');
+}
+
+class Quick extends Base {
+
+    getCardSize() { return 5; }
+
+    group() {
+        const n = el('div');
+        n.hidden = true;
+        return n;
+    }
+
+    camera() {
+        const n = el('div');
+        n.hidden = true;
+        return n;
+    }
+
+    render() {
+        super.render();
+
+        const root = this.shadowRoot;
+        if (!root || !this._c || !this._h) return;
+
+        const card = root.querySelector('ha-card');
+        if (!card) return;
+
+        const css = el('style');
+
+        css.textContent = `
+        .panel{
+            padding:10px!important;
+            margin-bottom:8px!important;
+        }
+        .action{
+            min-height:38px!important;
+            padding:6px!important;
+            font-size:11px!important;
+            gap:4px!important;
+        }
+        .action ha-icon{
+            --mdc-icon-size:20px;
+        }
+        .ar-sec-overview{
+            margin-top:10px;
+            padding:10px;
+            border:1px solid rgba(255,255,255,.12);
+            border-radius:14px;
+        }
+        .ar-sec-row{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            gap:8px;
+            padding:7px 0;
+            font-size:12px;
+        }
+        .ar-sec-value{
+            text-align:right;
+            font-weight:600;
+        }
+        .ar-sec-link{
+            display:block;
+            text-align:center;
+            padding:12px;
+            margin-top:8px;
+            border-radius:12px;
+            background:rgba(255,255,255,.05);
+            border:1px solid rgba(255,255,255,.12);
+            color:var(--primary-text-color);
+            text-decoration:none;
+            font-size:13px;
+            font-weight:600;
+        }
+        `;
+
+        root.append(css);
+
+        const overview = el('div','ar-sec-overview');
+
+        for (const [name,ids,on,off] of [
+            [tr(this,"Porte e finestre"),this._c.doors,
+             tr(this,'aperte'),tr(this,'chiuse')],
+            [tr(this,"Movimento"),this._c.motions,
+             tr(this,'attivi'),tr(this,'inattivi')],
+            [tr(this,"Antimanomissione"),this._c.tampers,
+             tr(this,'anomalie'),tr(this,'regolari')]
+        ]) {
+            const a = counts(this._h,ids);
+
+            const row = el('div','ar-sec-row');
+
+            const value = el(
+                'span','ar-sec-value',
+                status(a,on,off,this)
+            );
+
+            value.style.color =
+                a.on || a.unknown || !a.total
+                ? '#ffd080' : '#8ce5b5';
+
+            row.append(el('span','',name),value);
+            overview.append(row);
+        }
+
+        const link = el(
+            'a','ar-sec-link',
+            tr(this,"Apri centro sicurezza →")
+        );
+
+        link.href = this._c.navigation_path || '/ar-glass-universal/sicurezza';
+
+        card.append(overview,link);
+    }
+}
+
+class Wide extends Base {
+
+    render() {
+        super.render();
+
+        const root = this.shadowRoot;
+
+        if (!root || !this._c || !this._h) return;
+
+        const panels = Array.from(
+            root.querySelectorAll('.panel')
+        );
+
+        const parents = new Set(
+            panels.map(p => p.parentElement)
+            .filter(Boolean)
+        );
+
+        for (const parent of parents) {
+            const children = [...parent.children];
+
+            parent.style.display = 'grid';
+            parent.style.gridTemplateColumns =
+                'repeat(auto-fit,minmax(min(100%,max(300px,46%)),1fr))';
+
+            parent.style.gap = '12px';
+            parent.style.alignItems = 'start';
+            parent.style.minWidth = '0';
+
+            for (const child of children) {
+                if (!panels.includes(child)) {
+                    child.style.gridColumn = '1 / -1';
+                }
+            }
+        }
+
+        for (const p of panels) {
+            p.style.margin = '0';
+            p.style.minWidth = '0';
+            p.style.boxSizing = 'border-box';
+
+            const heading = p.querySelector('.section');
+            const title = heading?.textContent || '';
+
+            if (!title.toLowerCase()
+                .includes('antimanomissione')) continue;
+
+            const a = counts(this._h,this._c.tampers);
+            const warning = a.on || a.unknown || !a.total;
+
+            const details = el('details');
+
+            details.style.cssText = `
+                grid-column:1/-1;
+                min-width:0;
+                padding:12px;
+                border-radius:16px;
+                border:1px solid rgba(255,255,255,.12);
+            `;
+
+            const label = el(
+                'summary','',
+                tr(this,"Antimanomissione · ") +
+                status(a,tr(this,'anomalie'),tr(this,'regolari'))
+            );
+
+            label.style.cssText = `
+                cursor:pointer;
+                font-size:14px;
+                font-weight:700;
+                color:${warning?'#ffd080':'#8ce5b5'};
+            `;
+
+            details.open =
+                Boolean(warning || this._arTamperOpen);
+
+            label.addEventListener('click',() => {
+                this._arTamperOpen = !details.open;
+            });
+
+            p.parentNode.insertBefore(details,p);
+            details.append(label,p);
+
+            p.style.marginTop = '12px';
+        }
+
+        for (const img of root.querySelectorAll('img')) {
+            img.style.maxWidth = '100%';
+        }
+    }
+}
+
+if (!customElements.get('ar-glass-universal-security-quick'))
+    customElements.define('ar-glass-universal-security-quick',Quick);
+
+if (!customElements.get('ar-glass-universal-security-wide'))
+    customElements.define('ar-glass-universal-security-wide',Wide);
+
+})();
+
+
+/* AR_SECURITY_111 */
+(() => {
+const tr=globalThis.ARGlassI18n.t;
+
+    for (const tag of [
+        'ar-glass-universal-security-quick',
+        'ar-glass-universal-security-wide'
+    ]) {
+        const Card = customElements.get(tag);
+        if (!Card) continue;
+
+        const original = Card.prototype.render;
+
+        Card.prototype.render = function() {
+            original.call(this);
+
+            if (!this.shadowRoot) return;
+
+            for (const b of this.shadowRoot
+                .querySelectorAll('button')) {
+
+                if (b.textContent.trim() !==
+                    'Pannello allarme') continue;
+
+                const rules = {
+                    'display': 'flex',
+                    'flex-direction': 'row',
+                    'align-items': 'center',
+                    'justify-content': 'center',
+                    'gap': '10px',
+                    'min-height': '44px',
+                    'height': 'auto',
+                    'padding': '10px 14px',
+                    'box-sizing': 'border-box',
+                    'line-height': '1.4'
+                };
+
+                for (const [k,v] of
+                    Object.entries(rules)) {
+                    b.style.setProperty(k,v,'important');
+                }
+
+                const icon = b.querySelector('ha-icon');
+                if (icon) {
+                    icon.style.flexShrink = '0';
+                }
+            }
+        };
+    }
+})();
+
+(() => {
+'use strict';
+const tr=globalThis.ARGlassI18n.t;
+
+const TAG='ar-glass-universal-sensor';
+const definitions=[
+ ['air_entity','Qualità dell’aria','mdi:air-filter',''],
+ ['humidity_entity','Umidità','mdi:water-percent',''],
+ ['pm_entity','PM2.5','mdi:blur',''],
+ ['tvoc_entity','TVOC','mdi:molecule','']
+];
+const valid=e=>typeof e==='string'&&/^(sensor|binary_sensor)\.[a-z0-9_]+$/.test(e);
+const numeric=v=>v!==null&&v!==undefined&&String(v).trim()!==''&&Number.isFinite(Number(v));
+const known=e=>e&&e.state!==''&&!['unknown','unavailable'].includes(e.state);
+const words={good:'Buona',medium:'Media',moderate:'Moderata',poor:'Scarsa',bad:'Scarsa',unhealthy:'Insalubre',very_poor:'Molto scarsa',excellent:'Ottima',low:'Basso',high:'Alto',normal:'Normale',on:'Attivo',off:'Disattivo'};
+const tone={good:'#6ee7b7',excellent:'#6ee7b7',low:'#6ee7b7',normal:'#6ee7b7',medium:'#facc75',moderate:'#facc75',high:'#fca5a5',poor:'#f87171',bad:'#f87171',unhealthy:'#f87171',very_poor:'#f87171'};
+const text=(e,scope)=>!known(e)?'—':numeric(e.state)?Number(e.state).toLocaleString(globalThis.ARGlassI18n.locale(scope),{maximumFractionDigits:2}):words[e.state.toLowerCase()]?tr(scope,words[e.state.toLowerCase()]):e.state;
+const unit=e=>known(e)?(e.attributes?.unit_of_measurement||''):'';
+const color=e=>known(e)?tone[e.state.toLowerCase()]||'#7dd3fc':'#94a3b8';
+class ARGlassSensor extends HTMLElement {
+ constructor(){super();this.attachShadow({mode:'open'});this.shadowRoot.innerHTML=`<style>
+ :host{display:block;min-width:0;color:#eef4fc}*{box-sizing:border-box}[hidden]{display:none!important}ha-card{width:100%;height:auto;min-width:0;padding:14px;border:1px solid #dbeafe30;border-radius:22px;background:linear-gradient(145deg,#293d51e8,#182638ee);color:#eef4fc;box-shadow:0 6px 18px #0003,inset 0 1px 0 #ffffff12;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);container-type:inline-size}.head{display:grid;grid-template-columns:42px minmax(0,1fr);align-items:center;gap:10px;margin-bottom:12px}.iconbox{width:42px;height:42px;display:grid;place-items:center;background:#ffffff0d;border-radius:12px;color:#7dd3fc}ha-icon{--mdc-icon-size:24px}.name{font-size:15px;font-weight:650;line-height:1.35;overflow-wrap:anywhere}.sub,.label{font-size:12px;color:#c5d3e2;line-height:1.4;overflow-wrap:anywhere}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.panel{display:grid;gap:6px;min-width:0;width:100%;text-align:left;background:#ffffff08;border:1px solid #ffffff15;border-radius:15px;padding:12px;color:inherit;font:inherit;cursor:pointer}.panel:disabled{cursor:default}.panel-label{display:flex;align-items:center;gap:7px;min-width:0}.panel-label ha-icon{--mdc-icon-size:17px;flex-shrink:0}.value{font-size:clamp(19px,5cqi,28px);line-height:1.25;font-weight:650;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.unit{font-size:12px;color:#c5d3e2;overflow-wrap:anywhere}.hint{font-size:11px;color:#c5d3e2;line-height:1.4;margin-top:8px;overflow-wrap:anywhere}.generic{padding:14px}.generic .value{font-size:clamp(24px,8cqi,38px)}@container(max-width:250px){.stats{grid-template-columns:1fr}.panel{padding:10px}}
+ </style><ha-card><div class="head"><div class="iconbox"><ha-icon id="icon"></ha-icon></div><div><div id="name" class="name"></div><div id="sub" class="sub"></div></div></div><div class="stats" id="air">${definitions.map(([key,label,icon])=>`<button class="panel" id="${key}" type="button"><span class="panel-label"><ha-icon icon="${icon}"></ha-icon><span class="label">${label}</span></span><span id="${key}_value" class="value">—</span><span id="${key}_unit" class="unit" hidden></span></button>`).join('')}</div><button id="generic" class="panel generic" type="button" hidden><span id="generic_label" class="label" data-ar-text="Valore attuale">Valore attuale</span><span id="generic_value" class="value">—</span><span id="generic_unit" class="unit" hidden></span></button><div id="hint" class="hint" hidden></div></ha-card>`;
+ this.$=id=>this.shadowRoot.getElementById(id);
+ for(const [key,,,id] of definitions)this.$(key).onclick=()=>this._more(this._config?.[key]||id);
+ this.$('generic').onclick=()=>this._more(this._config?.entity);
+ }
+ static getStubConfig(){return {profile:'air'};}
+ static getConfigForm(){return {schema:[{name:'profile',selector:{select:{mode:'dropdown',options:[{value:'air',label:tr(this,"Qualità dell’aria")},{value:'generic',label:tr(this,"Sensore singolo")}]}}},{name:'name',selector:{text:{}}},{name:'icon',selector:{icon:{}}},{name:'entity',selector:{entity:{domain:['sensor','binary_sensor']}}},...definitions.map(([name])=>({name,selector:{entity:{domain:'sensor'}}}))],computeLabel:s=>({profile:tr(this,"Tipo di scheda"),name:tr(this,"Nome visualizzato (opzionale)"),icon:tr(this,"Icona (opzionale)"),entity:tr(this,"Entità (solo sensore singolo)"),air_entity:tr(this,"Qualità dell’aria (sostituzione opzionale)"),humidity_entity:tr(this,"Umidità (sostituzione opzionale)"),pm_entity:tr(this,"PM2.5 (sostituzione opzionale)"),tvoc_entity:tr(this,"TVOC (sostituzione opzionale)")})[s.name]||s.name};}
+ setConfig(config){if(!config)throw new Error(tr(this,"Configurazione mancante"));const c={profile:'air',...config};if(!['air','generic'].includes(c.profile))throw new Error(tr(this,"Profilo non valido"));for(const id of [c.entity,...definitions.map(([k])=>c[k])])if(id&&!valid(id))throw new Error(tr(this,"Entità sensore non valida"));this._config=c;this._render();}
+ set hass(hass){this._hass=hass;;globalThis.ARGlassI18n.sync(this);this._render();}
+ getCardSize(){return this._config?.profile==='generic'?2:4;}
+ getGridOptions(){return {columns:12,min_columns:6,min_rows:2};}
+ _entity(id){return this._hass?.states?.[id];}
+ _more(id){if(this._entity(id))this.dispatchEvent(new CustomEvent('hass-more-info',{detail:{entityId:id},bubbles:true,composed:true}));}
+ _value(key,e,c){this.$(key+'_value').textContent=text(e,this);this.$(key+'_value').style.color=c;this.$(key+'_unit').textContent=unit(e);this.$(key+'_unit').hidden=!unit(e);this.$(key).disabled=!e;}
+ _render(){const c=this._config;if(!c||!this.$)return;const air=c.profile==='air',e=this._entity(c.entity);this.$('air').hidden=!air;this.$('generic').hidden=air;this.$('name').textContent=c.name||(air?tr(this,"Qualità dell’aria"):e?.attributes?.friendly_name||tr(this,"Sensore"));this.$('sub').textContent=air?tr(this,"Monitoraggio ambientale"):tr(this,"Misurazione in tempo reale");this.$('icon').setAttribute('icon',c.icon||(air?'mdi:air-filter':e?.attributes?.icon||'mdi:gauge'));let missing=[];
+ if(air){for(const [key,label,,id] of definitions){const s=this._entity(c[key]||id);const tint=key==='humidity_entity'?'#7dd3fc':key==='pm_entity'?'#a5b4fc':color(s);this._value(key,s,known(s)?tint:'#94a3b8');this.$(key).querySelector('ha-icon').style.color=known(s)?tint:'#94a3b8';this.$(key).querySelector('.label').textContent=tr(this,label);if(!known(s))missing.push(tr(this,label));} }else{this._value('generic',e,color(e));if(!known(e))missing.push(c.entity?tr(this,"Sensore"):tr(this,"Seleziona un’entità nell’editor"));}
+ this.$('hint').textContent=missing.length?(air?tr(this,"Dati non disponibili: "):'')+missing.join(' · '):'';this.$('hint').hidden=!missing.length;
+ }
+}
+if(!customElements.get(TAG))customElements.define(TAG,ARGlassSensor);
+window.customCards=window.customCards||[];if(!window.customCards.some(c=>c.type===TAG))window.customCards.push({type:TAG,get name(){return "AR Glass Dashboard · "+tr(null,"Sensori e qualità dell’aria");},get description(){return tr(null,"Qualità dell’aria, umidità, PM2.5, TVOC o sensore singolo.");},preview:false});
+})();
+(() => {
+  'use strict';
+const tr=globalThis.ARGlassI18n.t;
+
+  const translations={
+  "Leggero": "Light",
+  "Classico": "Classic",
+  "Intenso": "Strong",
+  "Illuminazione": "Lighting",
+  "Dispositivi": "Devices",
+  "Tapparelle": "Covers",
+  "Multimedia": "Media",
+  "Sensori": "Sensors",
+  "Pulizia": "Cleaning",
+  "Comfort": "Comfort",
+  "Altri dispositivi": "Other devices",
+  "Inserisci un URL con almeno un trattino.": "Enter a URL with at least one hyphen.",
+  "Seleziona almeno una stanza.": "Select at least one room.",
+  "Apri stanza": "Open room",
+  "Qualità dell’aria": "Air quality",
+  "Umidità": "Humidity",
+  "Energia oggi": "Energy today",
+  "Energia del mese": "Energy this month",
+  "Consumi": "Consumption",
+  "Energia": "Energy",
+  "Centro batterie": "Battery center",
+  "Centro pulizia": "Cleaning center",
+  "Robot aspirapolvere": "Robot vacuum",
+  "Sicurezza": "Security",
+  "Centro sicurezza": "Security center",
+  "Sicurezza casa": "Home security",
+  "Tapparelle e tende": "Covers and blinds",
+  "Climatizzazione e riscaldamento": "Cooling and heating",
+  "Prese e interruttori": "Plugs and switches",
+  "Interruttori virtuali": "Virtual switches",
+  "Ventilazione": "Ventilation",
+  "Sensori binari": "Binary sensors",
+  "Telecamere": "Cameras",
+  "Allarmi": "Alarms",
+  "Serrature": "Locks",
+  "Pulsanti": "Buttons",
+  "Valori regolabili": "Adjustable values",
+  "Selettori": "Selectors",
+  "Soggiorno": "Living room",
+  "Cucina": "Kitchen",
+  "Camera da letto": "Bedroom",
+  "Cameretta": "Kids’ room",
+  "Studio": "Office",
+  "Corridoio": "Hallway",
+  "Garage": "Garage",
+  "Personalizzato": "Custom",
+  "La mia Smart Home": "My Smart Home",
+  "Nuova stanza": "New room",
+  "Nessuno": "None",
+  "Casa": "Home",
+  "Stanze": "Rooms",
+  "Funzioni": "Features",
+  "Riepilogo": "Review",
+  "Caricamento delle stanze e delle entità…": "Loading rooms and entities…",
+  "Indietro": "Back",
+  "Continua": "Continue",
+  "Inserisci il nome e un URL valido con almeno un trattino.": "Enter a name and a valid URL with at least one hyphen.",
+  "Seleziona almeno una stanza e assegnale un nome.": "Select at least one room and give it a name.",
+  "Configura la tua dashboard personalizzata partendo dalle entità del tuo Home Assistant.": "Build your personalized dashboard from your Home Assistant entities.",
+  "Nome della casa": "Home name",
+  "Verifica della dashboard corrente…": "Checking the current dashboard…",
+  "Destinazione": "Destination",
+  "Utilizza questa dashboard": "Use this dashboard",
+  "Crea una nuova dashboard": "Create a new dashboard",
+  "URL della nuova dashboard": "New dashboard URL",
+  "Dashboard corrente: /": "Current dashboard: /",
+  "Meteo (facoltativo)": "Weather (optional)",
+  "Layout": "Layout",
+  "Bilanciato · tablet e desktop": "Balanced · tablet and desktop",
+  "Ampio · una colonna": "Wide · single column",
+  "Effetto Glass": "Glass effect",
+  "Colore icona della Home": "Home icon color",
+  "Icona Home (MDI)": "Home icon (MDI)",
+  "Aspetto della Smart Home": "Smart Home appearance",
+  "Per sostituire direttamente la procedura guidata, aggiungila come unica card in una dashboard vuota. Da qui puoi creare una nuova dashboard.": "To replace the setup wizard directly, add it as the only card on an empty dashboard. From here you can create a new dashboard.",
+  "Aggiungi le stanze manualmente.": "Add rooms manually.",
+  "Scegli quali stanze includere, poi tocca una stanza per configurare i suoi dispositivi.": "Choose which rooms to include, then tap a room to configure its devices.",
+  "Stanze della casa": "Rooms in your home",
+  "+ Aggiungi": "+ Add",
+  "Includi ": "Include ",
+  "Seleziona almeno una stanza per configurarla.": "Select at least one room to configure it.",
+  "Nome stanza": "Room name",
+  "Profilo grafico": "Visual profile",
+  "Temperatura": "Temperature",
+  "Icona stanza (MDI)": "Room icon (MDI)",
+  "Colore icona": "Icon color",
+  "Colore sfondo": "Background color",
+  "Ripristina colori del profilo": "Reset profile colors",
+  "Aspetto stanza": "Room appearance",
+  "Cerca nome o ID entità": "Search name or entity ID",
+  "Cerca dispositivi": "Search devices",
+  "Categoria dispositivi": "Device category",
+  "Tutte le categorie": "All categories",
+  "Nessun dispositivo selezionato corrisponde ai filtri. Disattiva “Solo selezionati” per cercarne altri.": "No selected devices match the filters. Turn off “Selected only” to find more.",
+  "Nessuna entità trovata.": "No entities found.",
+  "Solo selezionati": "Selected only",
+  "Anche altre aree": "Include other areas",
+  "Scegli i centri da aggiungere alla Home. Puoi configurarli anche in seguito.": "Choose the centers to add to Home. You can configure them later.",
+  "Planimetria": "Floor plan",
+  "Costo oggi": "Cost today",
+  "Costo mese": "Cost this month",
+  "Energia oggi (kWh)": "Energy today (kWh)",
+  "Energia mese (kWh)": "Energy this month (kWh)",
+  "Robot": "Robot",
+  "Allarme": "Alarm",
+  "La procedura guidata verrà sostituita dalle pagine della Smart Home in questa dashboard.": "The setup wizard will be replaced by your Smart Home pages in this dashboard.",
+  "Verrà creata una nuova dashboard.": "A new dashboard will be created.",
+  "Completa configurazione": "Finish setup",
+  "Crea nuova dashboard": "Create dashboard",
+  "Per creare la dashboard è necessario un utente amministratore.": "An administrator account is required to create a dashboard.",
+  "Copia configurazione": "Copy configuration",
+  "Configurazione copiata. Incollala nell’editor grezzo della dashboard di destinazione.": "Configuration copied. Paste it into the raw configuration editor of the destination dashboard.",
+  "Seleziona e copia il testo nel campo sottostante.": "Select and copy the text in the field below.",
+  "Mostra configurazione": "Show configuration",
+  "Completare la configurazione e sostituire la card di configurazione guidata?": "Finish setup and replace the setup wizard card?",
+  "Salvataggio della dashboard…": "Saving dashboard…",
+  "La dashboard contiene altre card o pagine. Scegli “Crea una nuova dashboard” per conservarle.": "The dashboard contains other cards or views. Choose “Create a new dashboard” to keep them.",
+  "Dashboard configurata.": "Dashboard configured.",
+  "Salvataggio non riuscito. La configurazione è disponibile da copiare.": "Save failed. You can copy the configuration.",
+  "Creazione della dashboard…": "Creating dashboard…",
+  "URL già utilizzato. Torna al primo passaggio e scegli un altro URL.": "URL already in use. Return to the first step and choose another URL.",
+  "Dashboard creata, ma il salvataggio non è riuscito. Usa “Copia configurazione” e incolla il contenuto nella nuova dashboard. ": "Dashboard created, but saving failed. Use “Copy configuration” and paste it into the new dashboard. ",
+  "Dashboard creata. Puoi aprirla dalla barra laterale.": "Dashboard created. Open it from the sidebar.",
+  "Apri ": "Open ",
+  "Creazione non riuscita. Puoi usare la configurazione da copiare.": "Creation failed. You can copy the configuration instead.",
+  "Configura AR Glass Dashboard": "Set up AR Glass Dashboard",
+  "{selected} di {total} selezionate": "{selected} of {total} selected",
+  "{n} dispositivi": "{n} devices",
+  "{n} selezionati": "{n} selected",
+  "{n} entità visualizzate": "{n} entities shown",
+  "{n} sottopagine": "{n} subviews"
+};
+  const languageOf=h=>String(h?.locale?.language||h?.language||globalThis.navigator?.language||'en').toLowerCase().startsWith('it')?'it':'en';
+  const translate=(language,key,vars={})=>{const value=language==='it'?key:(translations[key]||key);return value.replace(/\{(\w+)\}/g,(_,k)=>String(vars[k]??''));};
+  const TAG='ar-glass-universal-setup';
+  const prefix='custom:ar-glass-universal-';
+  const profiles={
+    living:['mdi:sofa','#fbbf24'], cucina:['mdi:stove','#fb923c'],
+    camera:['mdi:bed-double','#c4b5fd'], cameretta:['mdi:bed-single','#f9a8d4'],
+    studio:['mdi:desk','#7dd3fc'], corridoio:['mdi:door-open','#6ee7b7'],
+    garage:['mdi:garage','#a5b4fc'], custom:['mdi:home-outline','#7dd3fc']
+  };
+  const profileSurfaces={living:'#3c3020',cucina:'#392a22',camera:'#302743',cameretta:'#39273a',studio:'#20394a',corridoio:'#203b36',garage:'#263047',custom:'#172a3d'};
+  const color=(value,fallback)=>/^#[a-f0-9]{6}$/i.test(value||'')?value:fallback;
+  const glassOptions=[['soft','Leggero'],['classic','Classico'],['strong','Intenso']];
+  const profileOf=name=>{
+    const n=name.toLowerCase();
+    return /soggiorno|living|salone/.test(n)?'living':/cucina|kitchen/.test(n)?'cucina':
+      /cameretta|kids.? room|children.?s room|nursery/.test(n)?'cameretta':/camera|bedroom/.test(n)?'camera':
+      /studio|office/.test(n)?'studio':/ingresso|corridoio|hall/.test(n)?'corridoio':
+      /garage/.test(n)?'garage':'custom';
+  };
+  const domain=id=>String(id||'').split('.')[0];
+  const validId=id=>typeof id==='string'&&/^[a-z0-9_]+\.[a-z0-9_]+$/.test(id);
+  const slug=name=>String(name).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  const grid=(cards,span=1)=>({type:'grid',column_span:span,cards});
+  const view=(title,path,sections,subview=true)=>({title,path,type:'sections',max_columns:2,dense_section_placement:false,...(subview?{subview:true}:{}),sections});
+  const overview=(name,icon,extra={})=>({type:prefix+'overview',name,icon,mode:'metric',grid_options:{columns:6,rows:'auto'},...extra});
+  function deviceCard(id,room,states,t){
+    const d=domain(id),a=states[id]?.attributes||{};
+    const suffix={light:'light',switch:'switch',input_boolean:'switch',cover:'cover',media_player:'media',sensor:'sensor',binary_sensor:'sensor',vacuum:'robot'}[d];
+    let group={light:t('Illuminazione'),switch:t('Dispositivi'),input_boolean:t('Dispositivi'),cover:t('Tapparelle'),media_player:t('Multimedia'),sensor:t('Sensori'),binary_sensor:t('Sensori'),vacuum:t('Pulizia'),climate:'Comfort',fan:'Comfort'}[d]||t('Altri dispositivi');
+    if(d==='climate'){
+      const card={type:prefix+(a.hvac_modes?.some(m=>['cool','dry','fan_only'].includes(m))?'daikin':'thermostat'),entity:id,grid_options:{columns:'full',rows:'auto'}};
+      if(room.temperature)card.room_sensor=room.temperature;
+      return [group,card];
+    }
+    if(!suffix)return [group,{type:'tile',entity:id,grid_options:{columns:6,rows:'auto'},tap_action:{action:'more-info'}}];
+    const size=['light','cover','robot'].includes(suffix)?'full':6;
+    const card={type:prefix+suffix,entity:id,grid_options:{columns:size,rows:'auto'}};
+    if(suffix==='sensor')card.profile='generic';
+    if(suffix==='switch')card.confirm=true;
+    return [group,card];
+  }
+  function buildConfig(model,states={}){
+    const t=key=>translate(model.language==='en'?'en':'it',key);
+    const root=model.path;
+    const wideCards=model.layout==='wide';
+    const glass=glassOptions.some(([key])=>key===model.glass)?model.glass:'classic';
+    const homeAccent=color(model.homeAccent,'#7dd3fc');
+    if(!/^[a-z0-9]+(?:-[a-z0-9]+)+$/.test(root))throw Error(t('Inserisci un URL con almeno un trattino.'));
+    const selected=model.rooms.filter(r=>r.selected&&r.name.trim());
+    if(!selected.length)throw Error(t('Seleziona almeno una stanza.'));
+    const names=new Set(['home','aria','energia','batterie','pulizia','sicurezza','configurazione']);
+    const pages=[],roomCards=[],metrics=[],extras=[];
+    for(const room of selected){
+      const base=slug(room.name)||'stanza';
+      let path=base,n=2;
+      while(names.has(path))path=base+'-'+n++;
+      names.add(path);
+      const p=profiles[room.profile]||profiles.custom;
+      const ids=[...new Set((room.entities||[]).filter(validId))];
+      const firstLight=ids.find(id=>domain(id)==='light');
+      const climate=ids.find(id=>domain(id)==='climate');
+      const icon=room.icon||p[0],accent=color(room.accent,p[1]);
+      const surface=color(room.surface,profileSurfaces[room.profile]||profileSurfaces.custom);
+      const compact={type:prefix+'room',profile:room.profile||'custom',name:room.name.trim(),icon,accent,surface,glass,detail:t('Apri stanza'),
+        navigation_path:'/'+root+'/'+path,controls:ids,grid_options:{columns:wideCards?'full':6,rows:'auto'}};
+      if(room.temperature)compact.temperature_entity=room.temperature;
+      if(room.humidity)compact.humidity_entity=room.humidity;
+      if(firstLight)compact.light_entity=firstLight;
+      if(climate)compact.climate_entity=climate;
+      roomCards.push(compact);
+      const header=overview(room.name.trim(),icon,{mode:'room_header',accent,surface,glass,grid_options:{columns:'full',rows:'auto'}});
+      if(room.temperature)header.entity=room.temperature;
+      const groups=new Map();
+      for(const id of [...new Set([...ids,room.humidity].filter(validId))]){
+        const [group,card]=deviceCard(id,room,states,t);
+        if(!groups.has(group))groups.set(group,[]);
+        groups.get(group).push(card);
+      }
+      pages.push(view(room.name.trim(),path,[grid([header],2),...[...groups].map(([heading,cards])=>grid([{type:'heading',heading},...cards])),...(!groups.size?[grid([{type:'heading',heading:t('Dispositivi')}])]:[])]));
+    }
+    const f=model.features;
+    if(f.air){
+      if(model.air)metrics.push(overview(t("Qualità dell’aria"),'mdi:air-filter',{entity:model.air,accent:'#34d399',navigation_path:'/'+root+'/aria'}));
+      if(model.humidity)metrics.push(overview(t('Umidità'),'mdi:water-percent',{entity:model.humidity}));
+      const card={type:prefix+'sensor',profile:'air',...Object.fromEntries([['air_entity',model.air],['humidity_entity',model.humidity],['pm_entity',model.pm],['tvoc_entity',model.tvoc]].filter(([,id])=>validId(id)))};
+      if(metrics.length===0)metrics.push(overview(t("Qualità dell’aria"),'mdi:air-filter',{navigation_path:'/'+root+'/aria'}));
+      pages.push(view(t("Qualità dell’aria"),'aria',[grid([card])]));
+    }
+    if(f.energy){
+      for(const [name,id,icon] of [[t('Energia oggi'),model.energyDay,'mdi:flash'],[t('Energia del mese'),model.energyMonth,'mdi:chart-line']]){
+        metrics.push(overview(name,icon,{...(validId(id)?{entity:id}:{}),accent:'#34d399',navigation_path:'/'+root+'/energia'}));
+      }
+      const card={type:prefix+'appliance',profile:'custom',name:t('Consumi'),hide_week:true,hide_year:true};
+      for(const [key,id] of [['giorno_eur',model.energyDay],['mese_eur',model.energyMonth],['giorno_kwh',model.energyDayKwh],['mese_kwh',model.energyMonthKwh]])if(validId(id))card[key]=id;
+      pages.push(view(t('Energia'),'energia',[grid([card])]));
+    }
+    if(f.floorplan)extras.push({type:prefix+'floorplan',image:'',markers:[]});
+    if(f.battery){
+      extras.push({type:prefix+'battery',profile:'all',display:'summary',auto_detect:true,navigation_path:'/'+root+'/batterie',grid_options:{columns:6,rows:'auto'}});
+      pages.push({title:t('Centro batterie'),path:'batterie',subview:true,type:'panel',cards:[{type:prefix+'battery',profile:'all',display:'detail',auto_detect:true,warning:50,critical:20}]});
+    }
+    if(f.robot){
+      const fields=validId(model.robot)?{entity:model.robot}:{};
+      extras.push(overview(t('Centro pulizia'),'mdi:robot-vacuum-variant',{...fields,navigation_path:'/'+root+'/pulizia',accent:'#5eead4'}));
+      pages.push(view(t('Centro pulizia'),'pulizia',[grid([{type:prefix+'vacuum',name:t('Robot aspirapolvere'),...fields,ecovacs_zones:false}])]));
+    }
+    if(f.security){
+      extras.push(overview(t('Sicurezza'),'mdi:shield-home',{...(validId(model.alarm)?{entity:model.alarm}:{}),navigation_path:'/'+root+'/sicurezza'}));
+      pages.push({title:t('Centro sicurezza'),path:'sicurezza',subview:true,type:'panel',cards:[{type:prefix+'security-wide',name:t('Sicurezza casa'),...(validId(model.alarm)?{ring:model.alarm}:{}),blink_snapshot:false}]});
+    }
+    const header=overview(model.name.trim()||'Smart Home',model.homeIcon||'mdi:home-automation',{mode:'header',accent:homeAccent,glass,...(validId(model.weather)?{entity:model.weather}:{}),grid_options:{columns:'full',rows:'auto'}});
+    const sections=[grid([header],2),...(metrics.length?[grid(metrics,2)]:[]),...(extras.length?[grid(extras)]:[]),grid(roomCards,extras.length?1:2)];
+    const result={views:[view('Home','home',sections,false),...pages]};
+    for(const page of result.views){
+      if(page.type!=='sections')continue;
+      if(wideCards)page.max_columns=1;
+      for(const section of page.sections||[]){
+        if(wideCards)section.column_span=1;
+        for(const card of section.cards||[]){
+          if(card.type===prefix+'overview'||card.type===prefix+'room')card.glass=glass;
+          if(wideCards&&card.grid_options)card.grid_options.columns='full';
+        }
+      }
+    }
+    return result;
+  }
+
+  const create=(tag,text)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e;};
+  function wizardOnly(config){
+    const views=config?.views;
+    if(!Array.isArray(views)||views.length!==1)return false;
+    const v=views[0];
+    if(v.badges?.length||v.header?.card||v.footer?.card)return false;
+    const cards=[...(v.cards||[]),...(v.sections||[]).flatMap(section=>section.cards||[])];
+    // A Sections dashboard can contain an automatically generated section heading.
+    const content=cards.filter(card=>card.type!=='heading');
+    return content.length===1&&content[0].type===prefix+'setup';
+  }
+  const controls=new Set(['light','cover','climate','switch','fan','media_player','vacuum','input_boolean']);
+  const categories={
+    light:'Illuminazione',cover:'Tapparelle e tende',climate:'Climatizzazione e riscaldamento',
+    switch:'Prese e interruttori',input_boolean:'Interruttori virtuali',fan:'Ventilazione',
+    media_player:'Multimedia',vacuum:'Pulizia',sensor:'Sensori',binary_sensor:'Sensori binari',
+    camera:'Telecamere',alarm_control_panel:'Allarmi',lock:'Serrature',button:'Pulsanti',
+    number:'Valori regolabili',select:'Selettori'
+  };
+  const profileNames={living:'Soggiorno',cucina:'Cucina',camera:'Camera da letto',cameretta:'Cameretta',
+    studio:'Studio',corridoio:'Corridoio',garage:'Garage',custom:'Personalizzato'};
+  class Setup extends HTMLElement {
+    static getStubConfig(){return {};}
+    static getConfigForm(){return {schema:[]};}
+    static buildConfig(model,states){return buildConfig(model,states);}
+    static wizardOnly(config){return wizardOnly(config);}
+    static getGridOptions(){return {columns:12,rows:'auto',min_columns:6};}
+    constructor(){
+      super();this.attachShadow({mode:'open'});
+      this.step=0;
+      this.model={name:'La mia Smart Home',path:'ar-glass-casa',destination:'new',layout:'balanced',glass:'classic',homeAccent:'#7dd3fc',rooms:[],features:{air:false,energy:false,floorplan:false,battery:true,robot:false,security:false}};
+      this.catalog=new Map();this.areaIndex=new Map();this.roomFilters=new Map();
+      this.shadowRoot.innerHTML=`<style>
+      :host{display:block;min-width:0;color:#f1f5f9}*{box-sizing:border-box}ha-card{background:linear-gradient(145deg,#293e55,#17283c 85%);color:#f1f5f9;border:1px solid #dbeafe35;border-radius:22px;padding:18px;backdrop-filter:blur(8px);box-shadow:0 6px 20px #0003}
+      h2,h3,p{margin:0 0 10px}h2{font-size:22px}h3{font-size:16px}p,.muted{font-size:13px;color:#b4c3d6;line-height:1.5}.steps{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.step{flex:1;min-width:90px;padding:9px 6px;border-radius:12px;background:#ffffff0c;color:#b4c3d6;text-align:center;font-size:12px}.step.current{background:#7dd3fc27;color:#e7f7ff;border:1px solid #7dd3fc66}
+      .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}label.field{display:grid;gap:6px;font-size:13px;font-weight:600;min-width:0}input:not([type=checkbox]),select,textarea{font:inherit;width:100%;min-width:0;color:#f1f5f9;background:#111d2b;border:1px solid #ffffff30;border-radius:10px;padding:12px}select option{background:#17283c;color:white}input[type=color]{min-height:44px;padding:5px;cursor:pointer}input[type=checkbox]{width:20px;height:20px;accent-color:#60c6fa;flex-shrink:0}
+      button{font:inherit;border:1px solid #ffffff30;background:#ffffff0e;color:#f1f5f9;border-radius:12px;min-height:44px;padding:10px 15px;cursor:pointer}button.primary{background:#7dd3fc;color:#0c2538;border-color:#7dd3fc;font-weight:700}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #7dd3fc;outline-offset:2px}
+      .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;justify-content:space-between}.check{display:flex;gap:9px;align-items:center;padding:8px;min-height:40px;overflow-wrap:anywhere;font-size:13px}.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:6px}.status{margin-top:12px;white-space:pre-wrap;font-size:13px;color:#facc75}.summary{line-height:1.8;font-size:14px}.summary strong{color:#7dd3fc}textarea{height:180px;white-space:pre;font-family:monospace;font-size:11px}.spaced{margin-top:12px}a{color:#7dd3fc}.small{padding:6px 10px;font-size:13px} 
+      .room-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:16px 0 10px}.room-toolbar h3{margin:0}.room-toolbar .muted{margin-left:auto}
+      .room-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px}
+      .room-tile{display:flex;align-items:center;gap:2px;min-width:0;border:1px solid #ffffff20;border-radius:14px;background:#ffffff08;padding:6px;--room-accent:#7dd3fc}
+      .room-tile.active{border-color:var(--room-accent);background:#ffffff10;box-shadow:inset 0 0 0 1px var(--room-accent)}
+      .room-tile.excluded{opacity:.72}.room-open{flex:1;min-width:0;display:flex;align-items:center;text-align:left;gap:8px;border:none;background:transparent;padding:6px}.room-open ha-icon,.panel-head ha-icon{color:var(--room-accent,#7dd3fc);flex-shrink:0;--mdc-icon-size:23px}
+      .room-info{display:grid;gap:3px;min-width:0;overflow-wrap:anywhere}.room-info strong{font-size:14px}.room-info small{font-size:11px;color:#b4c3d6}.room-include{display:grid;place-items:center;padding:6px;cursor:pointer}.room-include input{margin:0}
+      .room-panel{margin-top:14px;padding:14px;border:1px solid #ffffff25;border-radius:16px;background:#0f1c2c50;min-width:0}.panel-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}.panel-head h3{margin:0;font-size:18px;flex:1;min-width:0;overflow-wrap:anywhere}.selection-count{font-size:12px;color:#7dd3fc;font-weight:650;border-radius:99px;background:#7dd3fc15;padding:6px 9px;white-space:nowrap}
+      .room-panel .fields{margin-bottom:18px}.room-panel>.small{margin:0 0 18px}.device-filters{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:8px}.device-toggles{display:flex;flex-wrap:wrap;gap:4px 14px}.device-toggles .check{padding-left:0}
+      .device-groups{display:grid;gap:12px;max-height:420px;overflow:auto;padding-right:4px;overscroll-behavior:contain;scrollbar-width:thin}.device-group-title{display:flex;justify-content:space-between;align-items:center;color:#b4c3d6;font-size:12px;margin:2px 0 6px;padding:0 2px}.device-group-title strong{font-weight:650}
+      .device-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:6px}.device-option{display:flex;gap:9px;align-items:center;padding:9px;min-height:56px;min-width:0;background:#ffffff09;border:1px solid #ffffff15;border-radius:11px;cursor:pointer}.device-option.picked{border-color:#7dd3fc55;background:#7dd3fc12}.device-option input{margin:0}.device-label{display:grid;gap:3px;min-width:0;overflow-wrap:anywhere}.device-label strong{font-size:13px;font-weight:600}.device-label small{font-size:10px;color:#b4c3d6}.empty-devices{padding:12px;font-size:13px;color:#b4c3d6}
+      ha-card{container-type:inline-size}@container(max-width:360px){.device-filters{grid-template-columns:1fr}.fields{grid-template-columns:minmax(0,1fr)}.room-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr))}.room-panel{padding:10px}.room-toolbar .muted{margin-left:0}.device-groups{max-height:340px}}
+      </style><ha-card><h2>Configura AR Glass Dashboard</h2><div id="steps" class="steps"></div><main></main><div class="status" role="status"></div></ha-card>`;
+    }
+    setConfig(){this.render();}
+    set hass(h){
+      const language=languageOf(h);
+      const changed=this.model.language!==language;
+      this.h=h;
+      if(changed){
+        const previous=this.model.language||'it';
+        if(this.model.name===translate(previous,'La mia Smart Home')&&!this.nameTouched)this.model.name=translate(language,'La mia Smart Home');
+        this.model.language=language;
+        if(this.initialized&&!this.busy)this.render();
+      }
+      if(!this.initialized){this.initialized=true;this.render();this.discover();this.discoverDestination();}
+    }
+    t(key,vars){return translate(this.model.language||'it',key,vars);}
+    getGridOptions(){return Setup.getGridOptions();}
+    connectedCallback(){this.render();}
+    element(q){return this.shadowRoot.querySelector(q);}
+    status(text){this.element('.status').textContent=text;}
+    targetModel(){
+      return {...this.model,path:this.model.destination==='current'?this.currentPath:this.model.path};
+    }
+    async currentConfig(path){
+      const result=await this.h.callWS({type:'lovelace/config',url_path:path});
+      return result?.config||result;
+    }
+    async discoverDestination(){
+      this.destinationLoading=true;
+      try{
+        const path=location.pathname.split('/').filter(Boolean)[0];
+        if(!/^[a-z0-9]+(?:-[a-z0-9]+)+$/.test(path||'')||this.h?.user?.is_admin===false)return;
+        const dashboards=await this.h.callWS({type:'lovelace/dashboards/list'});
+        const dashboard=dashboards.find(d=>d.url_path===path&&(!d.mode||d.mode==='storage'));
+        if(!dashboard)return;
+        const config=await this.currentConfig(path);
+        if(!wizardOnly(config))return;
+        this.currentPath=path;
+        if(this.step===0&&!this.destinationTouched)this.model.destination='current';
+      }catch{/* Manual import or new dashboard remains available. */}
+      finally{this.destinationLoading=false;if(this.ready&&this.step===0)this.render();}
+    }
+    async discover(){
+      const h=this.h;
+      try{
+        const [areas,entities,devices]=await Promise.all([
+          h.callWS({type:'config/area_registry/list'}),
+          h.callWS({type:'config/entity_registry/list'}),
+          h.callWS({type:'config/device_registry/list'})
+        ]);
+        const dev=new Map(devices.map(d=>[d.id,d.area_id]));
+        this.catalog=new Map(entities.map(e=>[e.entity_id,e]));
+        this.areaIndex=new Map(entities.map(e=>[e.entity_id,e.area_id||dev.get(e.device_id)||'']));
+        for(const area of areas){
+          const eligible=this.ids().filter(id=>this.areaIndex.get(id)===area.area_id);
+          const suggested=eligible.filter(id=>controls.has(domain(id)));
+          this.model.rooms.push({id:area.area_id,name:area.name,profile:profileOf(area.name),icon:area.icon||'',selected:suggested.length>0,entities:suggested,
+            temperature:this.suggestTemperature(eligible),
+            humidity:eligible.find(id=>this.h.states[id]?.attributes?.device_class==='humidity')||''});
+        }
+      }catch{this.discoveryFailed=true;}
+      this.ready=true;
+      if(!this.model.rooms.length)this.addRoom(this.t('Soggiorno'));
+      this.render();
+    }
+    suggestTemperature(ids){
+      const ambient=ids.filter(id=>this.h.states[id]?.attributes?.device_class==='temperature'&&
+        !/fridge|freezer|refrigerator|frigorifer|congelat|freez|forno|oven|compressor|cpu|ssd|battery|batteria/i.test(this.display(id)+' '+id));
+      return ambient.length===1?ambient[0]:'';
+    }
+    ids(){
+      return Object.keys(this.h?.states||{}).filter(id=>validId(id)&&!this.catalog.get(id)?.hidden_by&&!this.catalog.get(id)?.disabled_by).sort((a,b)=>this.display(a).localeCompare(this.display(b),this.model.language||'it'));
+    }
+    display(id){return this.h?.states?.[id]?.attributes?.friendly_name||id;}
+    addRoom(name=this.t('Nuova stanza')){
+      this.manualCount=(this.manualCount||0)+1;
+      this.model.rooms.push({id:'manual-'+this.manualCount,name,profile:profileOf(name),selected:true,entities:[],temperature:'',humidity:''});
+    }
+    field(label,value,change,options){
+      const wrap=create('label');wrap.className='field';wrap.append(create('span',label));
+      const input=create(options?'select':'input');
+      if(options)for(const [v,t] of options){const opt=create('option',t);opt.value=v;input.append(opt);}
+      input.value=value||'';
+      input.addEventListener(options?'change':'input',()=>change(input.value));
+      wrap.append(input);return wrap;
+    }
+    colorField(label,value,change){
+      const field=this.field(label,value,change);
+      field.querySelector('input').type='color';
+      return field;
+    }
+    entityField(label,value,change,predicate){
+      return this.field(label,value,change,[['',this.t('Nessuno')],...this.ids().filter(predicate).map(id=>[id,this.display(id)+' ('+id+')'])]);
+    }
+    check(label,checked,change){
+      const wrap=create('label');wrap.className='check';
+      const input=create('input');input.type='checkbox';input.checked=!!checked;input.onchange=()=>change(input.checked);
+      wrap.append(input,create('span',label));return wrap;
+    }
+    button(text,fn,primary=false){const b=create('button',text);b.type='button';b.className=primary?'primary':'';b.onclick=fn;return b;}
+    render(){
+      if(!this.shadowRoot)return;
+      this.element('h2').textContent=this.t('Configura AR Glass Dashboard');
+      const main=this.element('main'),steps=this.element('#steps');main.replaceChildren();steps.replaceChildren();
+      [this.t('Casa'),this.t('Stanze'),this.t('Funzioni'),this.t('Riepilogo')].forEach((s,i)=>{const n=create('div',s);n.className='step'+(i===this.step?' current':'');steps.append(n);});
+      if(!this.ready){main.append(create('p',this.t('Caricamento delle stanze e delle entità…')));return;}
+      if(this.step===0)this.renderHome(main);
+      if(this.step===1)this.renderRooms(main);
+      if(this.step===2)this.renderFeatures(main);
+      if(this.step===3)this.renderReview(main);
+      const actions=create('div');actions.className='actions';
+      if(this.step>0)actions.append(this.button(this.t('Indietro'),()=>{if(this.busy)return;this.step--;this.status('');this.render();}));
+      if(this.step<3)actions.append(this.button(this.t('Continua'),()=>{
+        if(this.step===0&&(!this.model.name.trim()||!/^([a-z0-9]+-)+[a-z0-9]+$/.test(this.targetModel().path))){this.status(this.t('Inserisci il nome e un URL valido con almeno un trattino.'));return;}
+        if(this.step===1&&!this.model.rooms.some(r=>r.selected&&r.name.trim())){this.status(this.t('Seleziona almeno una stanza e assegnale un nome.'));return;}
+        this.step++;this.status('');this.render();
+      },true));
+      main.append(actions);
+    }
+    renderHome(main){
+      main.append(create('p',this.t('Configura la tua dashboard personalizzata partendo dalle entità del tuo Home Assistant.')));
+      const fields=create('div');fields.className='fields';
+      fields.append(this.field(this.t('Nome della casa'),this.model.name,v=>{this.nameTouched=true;this.model.name=v;}));
+      if(this.destinationLoading)main.append(create('p',this.t('Verifica della dashboard corrente…')));
+      if(this.currentPath){
+        fields.append(this.field(this.t('Destinazione'),this.model.destination,value=>{
+          this.destinationTouched=true;this.model.destination=value;this.render();
+        },[['current',this.t('Utilizza questa dashboard')],['new',this.t('Crea una nuova dashboard')]]));
+      }
+      if(this.model.destination==='new'){
+        fields.append(this.field(this.t('URL della nuova dashboard'),this.model.path,v=>this.model.path=v));
+      }else{
+        fields.append(create('p',this.t('Dashboard corrente: /')+this.currentPath));
+      }
+      fields.append(this.entityField(this.t('Meteo (facoltativo)'),this.model.weather,v=>this.model.weather=v,id=>domain(id)==='weather'));
+      main.append(fields);
+      const design=create('div');design.className='fields spaced';
+      design.append(this.field(this.t('Layout'),this.model.layout,v=>this.model.layout=v,[['balanced',this.t('Bilanciato · tablet e desktop')],['wide',this.t('Ampio · una colonna')]]),
+        this.field(this.t('Effetto Glass'),this.model.glass,v=>this.model.glass=v,glassOptions.map(([key,label])=>[key,this.t(label)])),
+        this.colorField(this.t('Colore icona della Home'),this.model.homeAccent,v=>this.model.homeAccent=v),
+        this.field(this.t('Icona Home (MDI)'),this.model.homeIcon||'mdi:home-automation',v=>this.model.homeIcon=v));
+      main.append(create('h3',this.t('Aspetto della Smart Home')),design);
+      if(!this.currentPath&&!this.destinationLoading)main.append(create('p',this.t('Per sostituire direttamente la procedura guidata, aggiungila come unica card in una dashboard vuota. Da qui puoi creare una nuova dashboard.')));
+
+    }
+    renderRooms(main){
+      main.append(create('p',this.discoveryFailed?this.t('Aggiungi le stanze manualmente.'):this.t('Scegli quali stanze includere, poi tocca una stanza per configurare i suoi dispositivi.')));
+      const rooms=this.model.rooms;
+      const selected=rooms.filter(room=>room.selected);
+      const active=selected.find(room=>room.id===this.activeRoomId)||selected[0];
+      this.activeRoomId=active?.id;
+      const toolbar=create('div');toolbar.className='room-toolbar';
+      const heading=create('h3',this.t('Stanze della casa'));
+      const total=create('span',this.t('{selected} di {total} selezionate',{selected:selected.length,total:rooms.length}));total.className='muted';
+      toolbar.append(heading,total);
+      const add=this.button(this.t('+ Aggiungi'),()=>{
+        this.addRoom();this.activeRoomId=rooms[rooms.length-1].id;this.render();
+      });
+      add.className='small';toolbar.append(add);
+      main.append(toolbar);
+      const roomGrid=create('div');roomGrid.className='room-grid';
+      let activeTitle,activeCount,activeIcon;
+      for(const room of rooms){
+        const tile=create('div');tile.className='room-tile';
+        tile.classList.toggle('active',room===active);
+        tile.classList.toggle('excluded',!room.selected);
+        const profile=profiles[room.profile]||profiles.custom;
+        tile.style.setProperty('--room-accent',color(room.accent,profile[1]));
+        const open=this.button('',()=>{this.activeRoomId=room.id;this.render();});
+        open.className='room-open';open.disabled=!room.selected;
+        open.setAttribute('aria-pressed',String(room===active));
+        const icon=create('ha-icon');icon.setAttribute('icon',room.icon||profile[0]);
+        const info=create('span');info.className='room-info';
+        const title=create('strong',room.name||this.t('Nuova stanza'));
+        const count=create('small',this.t('{n} dispositivi',{n:room.entities.length}));
+        info.append(title,count);open.append(icon,info);
+        const include=this.check('',room.selected,v=>{
+          room.selected=v;
+          if(v)this.activeRoomId=room.id;
+          this.render();
+        });
+        include.className='room-include';
+        include.querySelector('input').setAttribute('aria-label',this.t('Includi ')+room.name);
+        tile.append(open,include);roomGrid.append(tile);
+        if(room===active){activeTitle=title;activeCount=count;activeIcon=icon;}
+      }
+      main.append(roomGrid);
+      if(!active){main.append(create('p',this.t('Seleziona almeno una stanza per configurarla.')));return;}
+
+      const panel=create('section');panel.className='room-panel';
+      const panelHead=create('div');panelHead.className='panel-head';
+      const panelIcon=create('ha-icon');panelIcon.setAttribute('icon',active.icon||(profiles[active.profile]||profiles.custom)[0]);
+      const panelTitle=create('h3',active.name||this.t('Nuova stanza'));
+      const count=create('span',this.t('{n} selezionati',{n:active.entities.length}));count.className='selection-count';
+      panelHead.style.setProperty('--room-accent',color(active.accent,(profiles[active.profile]||profiles.custom)[1]));panelHead.append(panelIcon,panelTitle,count);panel.append(panelHead);
+      const fields=create('div');fields.className='fields';
+      fields.append(this.field(this.t('Nome stanza'),active.name,v=>{
+        active.name=v;activeTitle.textContent=v||this.t('Nuova stanza');panelTitle.textContent=v||this.t('Nuova stanza');
+      }),this.field(this.t('Profilo grafico'),active.profile,v=>{
+        active.profile=v;
+        const nextIcon=active.icon||profiles[v][0];
+        activeIcon.setAttribute('icon',nextIcon);panelIcon.setAttribute('icon',nextIcon);
+        activeIcon.closest('.room-tile').style.setProperty('--room-accent',color(active.accent,profiles[v][1]));
+        panelHead.style.setProperty('--room-accent',color(active.accent,profiles[v][1]));
+      },Object.keys(profiles).map(k=>[k,this.t(profileNames[k])])),
+      this.entityField(this.t('Temperatura'),active.temperature,v=>active.temperature=v,id=>this.h.states[id]?.attributes?.device_class==='temperature'),
+      this.entityField(this.t('Umidità'),active.humidity,v=>active.humidity=v,id=>this.h.states[id]?.attributes?.device_class==='humidity'));
+      const appearance=create('div');appearance.className='fields';
+      const updateIcon=v=>{
+        active.icon=v;const icon=v||profiles[active.profile][0];
+        activeIcon.setAttribute('icon',icon);panelIcon.setAttribute('icon',icon);
+      };
+      const updateAccent=v=>{
+        active.accent=v;activeIcon.closest('.room-tile').style.setProperty('--room-accent',v);
+        panelHead.style.setProperty('--room-accent',v);
+      };
+      appearance.append(this.field(this.t('Icona stanza (MDI)'),active.icon||profiles[active.profile][0],updateIcon),
+        this.colorField(this.t('Colore icona'),color(active.accent,profiles[active.profile][1]),updateAccent),
+        this.colorField(this.t('Colore sfondo'),color(active.surface,profileSurfaces[active.profile]),v=>active.surface=v));
+      const reset=this.button(this.t('Ripristina colori del profilo'),()=>{
+        delete active.accent;delete active.surface;active.icon='';this.render();
+      });reset.className='small';
+      panel.append(fields,create('h3',this.t('Aspetto stanza')),appearance,reset,create('h3',this.t('Dispositivi')));
+
+      if(!this.roomFilters.has(active.id))this.roomFilters.set(active.id,{
+        all:!this.areaIndex.size||active.id.startsWith('manual-'),
+        selectedOnly:active.entities.length>0,query:'',category:''
+      });
+      const state=this.roomFilters.get(active.id);
+      const filter=create('input');filter.type='search';filter.placeholder=this.t('Cerca nome o ID entità');filter.setAttribute('aria-label',this.t('Cerca dispositivi'));filter.value=state.query;
+      const category=create('select');category.setAttribute('aria-label',this.t('Categoria dispositivi'));
+      const options=[['',this.t('Tutte le categorie')],...Object.entries(categories).map(([key,label])=>[key,this.t(label)]),['other',this.t('Altri dispositivi')]];
+      for(const [value,label] of options){const opt=create('option',label);opt.value=value;category.append(opt);}
+      category.value=state.category;
+      const filters=create('div');filters.className='device-filters';filters.append(filter,category);
+      const toggles=create('div');toggles.className='device-toggles';
+      const list=create('div');list.className='device-groups';
+      const results=create('p','');results.className='muted';
+      const draw=()=>{
+        list.replaceChildren();
+        const q=state.query.toLowerCase().trim();
+        const choices=this.ids().filter(id=>
+          (state.all||this.areaIndex.get(id)===active.id||active.entities.includes(id))&&
+          (!state.selectedOnly||active.entities.includes(id))&&
+          (!state.category||(state.category==='other'?!categories[domain(id)]:domain(id)===state.category))&&
+          (!q||(this.display(id)+' '+id).toLowerCase().includes(q)));
+        results.textContent=this.t('{n} entità visualizzate',{n:choices.length});
+        const grouped=new Map();
+        for(const id of choices){
+          const group=this.t(categories[domain(id)]||'Altri dispositivi');
+          if(!grouped.has(group))grouped.set(group,[]);
+          grouped.get(group).push(id);
+        }
+        for(const [group,ids] of grouped){
+          const section=create('section');section.className='device-group';
+          const header=create('div');header.className='device-group-title';header.append(create('strong',group),create('span',String(ids.length)));
+          const items=create('div');items.className='device-grid';
+          for(const id of ids){
+            const row=this.check('',active.entities.includes(id),checked=>{
+              active.entities=checked?[...new Set([...active.entities,id])]:active.entities.filter(e=>e!==id);
+              count.textContent=this.t('{n} selezionati',{n:active.entities.length});
+              activeCount.textContent=this.t('{n} dispositivi',{n:active.entities.length});
+              row.classList.toggle('picked',checked);
+              if(state.selectedOnly&&!checked)draw();
+            });
+            row.className='device-option';row.classList.toggle('picked',active.entities.includes(id));
+            const name=row.querySelector('span');name.className='device-label';
+            name.append(create('strong',this.display(id)),create('small',id));
+            items.append(row);
+          }
+          section.append(header,items);list.append(section);
+        }
+        if(!choices.length){
+          const empty=create('div',state.selectedOnly?this.t('Nessun dispositivo selezionato corrisponde ai filtri. Disattiva “Solo selezionati” per cercarne altri.'):this.t('Nessuna entità trovata.'));empty.className='empty-devices';list.append(empty);
+        }
+      };
+      filter.oninput=()=>{state.query=filter.value;draw();};
+      category.onchange=()=>{state.category=category.value;draw();};
+      toggles.append(this.check(this.t('Solo selezionati'),state.selectedOnly,v=>{state.selectedOnly=v;draw();}),
+        this.check(this.t('Anche altre aree'),state.all,v=>{state.all=v;draw();}));
+      panel.append(filters,toggles,results,list);main.append(panel);draw();
+    }
+    renderFeatures(main){
+      const f=this.model.features;
+      main.append(create('p',this.t('Scegli i centri da aggiungere alla Home. Puoi configurarli anche in seguito.')));
+      const checks=create('div');checks.className='features';
+      for(const [key,label] of [['air',this.t('Qualità dell’aria')],['energy',this.t('Energia')],['floorplan',this.t('Planimetria')],['battery',this.t('Centro batterie')],['robot',this.t('Robot aspirapolvere')],['security',this.t('Sicurezza')]]){
+        checks.append(this.check(label,f[key],v=>{f[key]=v;this.render();}));
+      }
+      main.append(checks);
+      const fields=create('div');fields.className='fields spaced';
+      const sensor=id=>domain(id)==='sensor';
+      if(f.air)for(const [k,label] of [['air',this.t('Qualità dell’aria')],['humidity',this.t('Umidità')],['pm','PM2.5'],['tvoc','TVOC']])fields.append(this.entityField(label,this.model[k],v=>this.model[k]=v,sensor));
+      if(f.energy)for(const [k,label] of [['energyDay',this.t('Costo oggi')],['energyMonth',this.t('Costo mese')],['energyDayKwh',this.t('Energia oggi (kWh)')],['energyMonthKwh',this.t('Energia mese (kWh)')]])fields.append(this.entityField(label,this.model[k],v=>this.model[k]=v,sensor));
+      if(f.robot)fields.append(this.entityField(this.t('Robot'),this.model.robot,v=>this.model.robot=v,id=>domain(id)==='vacuum'));
+      if(f.security)fields.append(this.entityField(this.t('Allarme'),this.model.alarm,v=>this.model.alarm=v,id=>domain(id)==='alarm_control_panel'));
+      main.append(fields);
+    }
+    renderReview(main){
+      let cfg;
+      try{cfg=buildConfig(this.targetModel(),this.h?.states||{});}catch(e){main.append(create('p',e.message));return;}
+      const summary=create('div');summary.className='summary';
+      summary.append(create('h3',this.model.name),create('p','URL: /'+this.targetModel().path),create('p',this.t('{n} sottopagine',{n:cfg.views.length-1})));
+      for(const room of this.model.rooms.filter(r=>r.selected&&r.name.trim()))summary.append(create('div',room.name+' · '+this.t('{n} dispositivi',{n:room.entities.length})));
+      const useCurrent=this.model.destination==='current';
+      main.append(summary,create('p',useCurrent?this.t('La procedura guidata verrà sostituita dalle pagine della Smart Home in questa dashboard.'):this.t('Verrà creata una nuova dashboard.')));
+      const b=this.button(useCurrent?this.t('Completa configurazione'):this.t('Crea nuova dashboard'),()=>useCurrent?this.replaceWizard(cfg,b):this.createDashboard(cfg,b),true);b.disabled=!!this.busy||this.h?.user?.is_admin===false;
+      if(this.h?.user?.is_admin===false)main.append(create('p',this.t('Per creare la dashboard è necessario un utente amministratore.')));
+      const tools=create('div');tools.className='actions';
+      const json=JSON.stringify(cfg,null,2);
+      const copy=this.button(this.t('Copia configurazione'),async()=>{try{await navigator.clipboard.writeText(json);this.status(this.t('Configurazione copiata. Incollala nell’editor grezzo della dashboard di destinazione.'));}catch{this.status(this.t('Seleziona e copia il testo nel campo sottostante.'));area.hidden=false;area.select();}});
+      const show=this.button(this.t('Mostra configurazione'),()=>{area.hidden=!area.hidden;});
+      const area=create('textarea');area.value=json;area.readOnly=true;area.hidden=true;
+      tools.append(b,copy,show);main.append(tools,area);
+    }
+    async replaceWizard(config,button){
+      if(this.busy||!this.currentPath)return;
+      const path=this.currentPath;
+      if(!window.confirm(this.t('Completare la configurazione e sostituire la card di configurazione guidata?')))return;
+      this.busy=true;button.disabled=true;
+      this.status(this.t('Salvataggio della dashboard…'));
+      try{
+        const before=await this.currentConfig(path);
+        if(!wizardOnly(before))throw Error(this.t('La dashboard contiene altre card o pagine. Scegli “Crea una nuova dashboard” per conservarle.'));
+        await this.h.callWS({type:'lovelace/config/save',url_path:path,config});
+        this.status(this.t('Dashboard configurata.'));
+        location.assign('/'+path+'/home');
+      }catch(e){this.status(e.message||this.t('Salvataggio non riuscito. La configurazione è disponibile da copiare.'));}
+      finally{this.busy=false;button.disabled=false;}
+    }
+    async createDashboard(config,button){
+      if(this.busy)return;
+      this.busy=true;button.disabled=true;const path=this.model.path,title=this.model.name.trim();
+      this.status(this.t('Creazione della dashboard…'));
+      try{
+        const list=await this.h.callWS({type:'lovelace/dashboards/list'});
+        if(list.some(d=>d.url_path===path))throw Error(this.t('URL già utilizzato. Torna al primo passaggio e scegli un altro URL.'));
+        await this.h.callWS({type:'lovelace/dashboards/create',url_path:path,title,icon:'mdi:home-automation',show_in_sidebar:true,require_admin:false,mode:'storage'});
+        try{await this.h.callWS({type:'lovelace/config/save',url_path:path,config});}
+        catch(e){throw Error(this.t('Dashboard creata, ma il salvataggio non è riuscito. Usa “Copia configurazione” e incolla il contenuto nella nuova dashboard. ')+(e.message||''));}
+        this.status(this.t('Dashboard creata. Puoi aprirla dalla barra laterale.'));
+        const link=create('a',this.t('Apri ')+title);link.href='/'+path+'/home';link.className='spaced';this.element('main').append(link);
+      }catch(e){this.status(e.message||this.t('Creazione non riuscita. Puoi usare la configurazione da copiare.'));}
+      finally{this.busy=false;button.disabled=false;}
+    }
+  }
+  if(!customElements.get(TAG))customElements.define(TAG,Setup);
+  (window.customCards||=[]).push({type:TAG,get name(){return "AR Glass Dashboard · "+tr(null,"Configurazione guidata");},get description(){return tr(null,"Crea la tua dashboard con stanze e dispositivi.");}});
+})();
+(() => {
+const tr=globalThis.ARGlassI18n.t;
+
+  const TAG = 'ar-glass-universal-switch';
+  const valid = id => typeof id === 'string' && /^(switch|input_boolean)\.[a-z0-9_]+$/.test(id);
+  class ARGlassSwitch extends HTMLElement {
+    constructor() {
+      super();
+      this.attachShadow({mode:'open'});
+      this.shadowRoot.innerHTML = `
+        <style>
+          :host {display:block; height:100%; min-width:0; color:#f1f5f9;}
+          ha-card {box-sizing:border-box; width:100%; height:100%; min-height:82px;
+            padding:12px; display:flex; align-items:center; gap:10px;
+            background:linear-gradient(145deg,#293d51e8,#182638e8);
+            border:1px solid #dbeafe35; border-radius:20px;
+            box-shadow:0 4px 14px #0003,inset 0 1px 0 #ffffff12;
+            backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); color:#f1f5f9;}
+          ha-card.on {background:linear-gradient(145deg,#29594fe8,#17313be8);}
+          ha-card.offline {opacity:.78;}
+          .symbol {display:grid; place-items:center; flex:0 0 32px; width:32px; height:32px;
+            background:#ffffff0d; border-radius:12px; color:#93b5cf;}
+          .on .symbol {color:#6ee7b7; background:#6ee7b71a;}
+          ha-icon {--mdc-icon-size:24px; width:24px; height:24px;}
+          .text {flex:1; min-width:0;}
+          .name {font-size:14px; font-weight:650; line-height:1.25; overflow-wrap:anywhere;}
+          .status {font-size:12px; color:#bacbdb; margin-top:4px; line-height:1.3; overflow-wrap:anywhere;}
+          .on .status {color:#a7f3d0;}
+          .toggle {appearance:none; box-sizing:border-box; border:1px solid #ffffff25;
+            background:#53667b; border-radius:999px; width:46px; height:28px; padding:3px;
+            display:flex; align-items:center; justify-content:flex-start; flex:0 0 46px; cursor:pointer;}
+          .toggle.on {background:#16a34a; justify-content:flex-end;}
+          .knob {width:20px; height:20px; border-radius:50%; background:#fff; box-shadow:0 2px 6px #0004;}
+          .toggle:disabled {opacity:.55; cursor:default;}
+          .toggle:focus-visible {outline:2px solid #7dd3fc; outline-offset:3px;}
+          @media(max-width:420px) {ha-card{gap:7px;padding:10px;}.symbol{flex-basis:26px;width:26px;}.name{font-size:13px;}}
+        </style>
+        <ha-card><div class="symbol"><ha-icon></ha-icon></div><div class="text"><div class="name"></div><div class="status" aria-live="polite"></div></div><button class="toggle" type="button" role="switch" aria-checked="false"><span class="knob"></span></button></ha-card>`;
+      this._card = this.shadowRoot.querySelector('ha-card');
+      this._button = this.shadowRoot.querySelector('button');
+      this._button.addEventListener('click', e => { e.stopPropagation(); this._toggle(); });
+    }
+    setConfig(config) {
+      if (config.entity && !valid(config.entity)) throw new Error(tr(this,"Seleziona un interruttore o un input booleano."));
+      this._config = {...config}; this._error = ''; this._render();
+    }
+    set hass(hass) { this._hass = hass;;globalThis.ARGlassI18n.sync(this); this._render(); }
+    set preview(value) { this._preview = !!value; this._render(); }
+    get preview() { return this._preview; }
+    getCardSize() { return 2; }
+    getGridOptions() { return {columns:6, rows:2, min_columns:6, max_columns:12, min_rows:2, max_rows:3}; }
+    static getStubConfig(hass, entities, fallback) {
+      const safe = id => valid(id) && !/server|network|rete/i.test(id);
+      const id = [...(entities || []), ...(fallback || [])].find(safe);
+      return {entity:id || '', confirm:false};
+    }
+    static getConfigForm() {
+      return {schema:[
+        {name:'entity', required:true, selector:{entity:{domain:['switch','input_boolean']}}},
+        {name:'name', selector:{text:{}}},
+        {name:'icon', selector:{icon:{}}},
+        {name:'confirm', selector:{boolean:{}}}
+      ], computeLabel: field => ({entity:tr(this,"Entità"),name:tr(this,"Nome visualizzato"),icon:tr(this,"Icona"),confirm:tr(this,"Richiedi conferma prima del comando")})[field.name],
+      computeHelper: field => field.name === 'confirm' ? tr(this,"Richiede una conferma prima di azionare il dispositivo.") : undefined};
+    }
+    _render() {
+      if (!this._config || !this._card) return;
+      const id = this._config.entity;
+      const s = this._hass?.states?.[id];
+      const on = s?.state === 'on', off = s?.state === 'off';
+      const available = on || off;
+      const name = this._config.name || s?.attributes?.friendly_name || id || tr(this,"Seleziona entità");
+      this._card.classList.toggle('on', on);
+      this._card.classList.toggle('offline', !available);
+      this.shadowRoot.querySelector('ha-icon').setAttribute('icon', this._config.icon || s?.attributes?.icon || 'mdi:power-socket-eu');
+      this.shadowRoot.querySelector('.name').textContent = name;
+      this.shadowRoot.querySelector('.status').textContent = this._error || (this._busy ? tr(this,"Comando in corso…") : !id ? tr(this,"Configura la scheda") : on ? tr(this,"Acceso") : off ? tr(this,"Spento") : tr(this,"Non disponibile"));
+      this._button.classList.toggle('on', on);
+      this._button.disabled = !available || !!this._busy || !!this._preview;
+      this._button.setAttribute('aria-checked', String(on));
+      this._button.setAttribute('aria-label', (on ? tr(this,"Spegni ") : tr(this,"Accendi ")) + name);
+    }
+    async _toggle() {
+      const id = this._config?.entity;
+      const state = this._hass?.states?.[id]?.state;
+      if (this._preview || this._busy || !valid(id) || !['on','off'].includes(state)) return;
+      const protectedDevice = /server/i.test(id);
+      if (protectedDevice || this._config.confirm) {
+        const warning = protectedDevice && state === 'on' ? tr(this,"Attenzione: potresti interrompere Home Assistant o la connessione del server. Arresta Debian correttamente prima di togliere corrente. Continuare?") : tr(this,"Confermi il comando?");
+        if (!window.confirm(warning)) return;
+      }
+      this._busy = true; this._error = ''; this._render();
+      try { await this._hass.callService(id.split('.')[0], state === 'on' ? 'turn_off' : 'turn_on', {entity_id:id}); }
+      catch (err) { this._error = tr(this,"Comando non riuscito"); console.warn('[AR Glass]', err); }
+      finally { this._busy = false; this._render(); }
+    }
+  }
+  if (!customElements.get(TAG)) customElements.define(TAG, ARGlassSwitch);
+  window.customCards = window.customCards || [];
+  if (!window.customCards.some(card => card.type === TAG)) window.customCards.push({type:TAG, get name(){return "AR Glass Dashboard · "+tr(null,"Presa e interruttore");}, get description(){return tr(null,"Interruttore Glass con editor visuale e conferma opzionale.");}, preview:false});
+})();
+(() => {
+  'use strict';
+const tr=globalThis.ARGlassI18n.t;
+
+  const TAG = 'ar-glass-universal-thermostat';
+  const numeric = v => v !== null && v !== undefined && String(v).trim() !== '' && Number.isFinite(Number(v));
+  const fmt = (n,scope) => numeric(n) ? Number(n).toLocaleString(globalThis.ARGlassI18n.locale(scope),{minimumFractionDigits:1,maximumFractionDigits:1}) : '—';
+  const clamp = (n,l,h) => Math.min(h,Math.max(l,n));
+  const tint = n => !numeric(n) ? '#94a3b8' : n<=16 ? '#60a5fa' : n<=19 ? '#67e8f9' : n<=21.5 ? '#facc75' : n<=24 ? '#fb923c' : '#f87171';
+  const near = (a,b) => numeric(a)&&numeric(b)&&Math.abs(Number(a)-Number(b))<0.01;
+  const climateId = id => typeof id==='string' && /^climate\.[a-z0-9_]+$/.test(id);
+  class ARGlassThermostat extends HTMLElement {
+    constructor(){
+      super(); this.attachShadow({mode:'open'});
+      this._draft=null; this._review=null; this._dragging=false; this._scale=null; this._pending=null; this._message=''; this._busy=false; this._serial=0;
+      this.shadowRoot.innerHTML=`
+        <style>
+          :host{display:block;min-width:0;color:#f1f5f9;--accent:#facc75;}
+          ha-card{box-sizing:border-box;width:100%;height:auto;min-width:0;padding:16px 16px 12px;border:1px solid #dbeafe30;border-radius:22px;background:linear-gradient(145deg,#293f56e8,#142336ee);box-shadow:0 6px 18px #0003,inset 0 1px 0 #ffffff12;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#f1f5f9;}
+          .head{display:flex;align-items:center;gap:8px;min-width:0;}
+          .head ha-icon{color:var(--accent);--mdc-icon-size:21px;flex:none;}
+          .name{font-weight:650;font-size:15px;flex:1;min-width:0;overflow-wrap:anywhere;}
+          .ambient{font-size:12px;color:#c5d5e5;text-align:right;white-space:nowrap;}
+          .dial{position:relative;width:min(100%,210px);aspect-ratio:1/1;margin:7px auto -6px;}
+          svg{display:block;width:100%;height:100%;overflow:visible;}
+          .progress{stroke:var(--accent);transition:stroke .14s,stroke-dasharray .12s;}
+          .dialtext{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;pointer-events:none;padding-bottom:7px;}
+          .target{font-size:clamp(29px,7vw,43px);font-weight:650;line-height:1.12;letter-spacing:-1.6px;font-variant-numeric:tabular-nums;}
+          .subtitle{font-size:11px;color:#d4deeb;}
+          .mode{font-size:10px;font-weight:650;letter-spacing:.7px;color:var(--accent);margin-top:5px;text-align:center;}
+          .range{display:block;appearance:none;-webkit-appearance:none;width:100%;height:38px;margin:0;background:transparent;cursor:pointer;touch-action:pan-y;box-sizing:border-box;accent-color:var(--accent);}
+          .range::-webkit-slider-runnable-track{height:8px;background:linear-gradient(90deg,#60a5fa,#67e8f9,#facc75,#fb923c,#f87171);border-radius:20px;}
+          .range::-moz-range-track{height:8px;background:linear-gradient(90deg,#60a5fa,#67e8f9,#facc75,#fb923c,#f87171);border-radius:20px;}
+          .range::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;background:var(--accent);border:3px solid #fff;width:26px;height:26px;border-radius:50%;margin-top:-9px;box-shadow:0 2px 8px #0007;}
+          .range::-moz-range-thumb{background:var(--accent);border:3px solid #fff;width:20px;height:20px;border-radius:50%;box-shadow:0 2px 8px #0007;}
+          .range:disabled{opacity:.42;cursor:default;}.range:focus-visible{outline:2px solid #7dd3fc;outline-offset:3px;border-radius:10px;}
+          .controls{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;gap:8px;align-items:center;margin-top:3px;}
+          .step{box-sizing:border-box;width:42px;height:42px;padding:0;display:grid;place-items:center;border:1px solid #dbeafe40;border-radius:50%;background:#ffffff12;color:#f1f5f9;font:500 27px/1 system-ui;cursor:pointer;touch-action:manipulation;}
+          .step:active{background:#ffffff28;}.step:disabled{opacity:.35;cursor:default;}.step:focus-visible{outline:2px solid #7dd3fc;outline-offset:2px;}
+          .review{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px;}.review[hidden]{display:none;}
+          .review button{border:1px solid #dbeafe40;border-radius:12px;background:#ffffff12;color:#f1f5f9;padding:9px 13px;font:600 12px system-ui;cursor:pointer;}.review .apply{background:#854d25;border-color:#fdba74;}.review button:disabled{opacity:.4;}
+          .limits{display:flex;justify-content:space-between;font-size:11px;color:#b9cadc;}
+          .status{min-height:30px;font-size:11px;line-height:1.4;margin-top:8px;color:#c5d5e5;text-align:center;overflow-wrap:anywhere;}.status.wait{color:#fcd38b;}.status.error{color:#fda4af;}
+        </style>
+        <ha-card>
+          <div class="head"><ha-icon icon="mdi:thermometer"></ha-icon><div class="name"></div><div class="ambient"></div></div>
+          <div class="dial"><svg viewBox="0 0 190 190" aria-hidden="true"><circle cx="95" cy="95" r="77" pathLength="100" transform="rotate(135 95 95)" stroke="#ffffff20" stroke-width="12" stroke-linecap="round" stroke-dasharray="75 100" fill="none"/><circle class="progress" cx="95" cy="95" r="77" pathLength="100" transform="rotate(135 95 95)" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 100" fill="none"/></svg><div class="dialtext"><div class="target">—</div><div class="subtitle" data-ar-text="Temperatura desiderata">Temperatura desiderata</div><div class="mode"></div></div></div>
+          <div class="controls"><button type="button" class="step minus" aria-label="Diminuisci temperatura" data-ar-aria-label="Diminuisci temperatura" disabled>−</button><input class="range" type="range" aria-label="Temperatura desiderata" data-ar-aria-label="Temperatura desiderata" disabled><button type="button" class="step plus" aria-label="Aumenta temperatura" data-ar-aria-label="Aumenta temperatura" disabled>+</button></div><div class="limits"><span class="min">—</span><span class="max">—</span></div><div class="status" role="status" aria-live="polite"></div><div class="review" hidden><button type="button" class="cancel" data-ar-text="Annulla">Annulla</button><button type="button" class="apply" data-ar-text="Conferma">Conferma</button></div>
+        </ha-card>`;
+      const q = s=>this.shadowRoot.querySelector(s);
+      this._els={name:q('.name'),ambient:q('.ambient'),target:q('.target'),mode:q('.mode'),progress:q('.progress'),range:q('.range'),minus:q('.minus'),plus:q('.plus'),min:q('.min'),max:q('.max'),status:q('.status'),review:q('.review'),apply:q('.apply'),cancel:q('.cancel')};
+      this._stepTimer=null;
+      for(const [button,direction] of [[this._els.minus,-1],[this._els.plus,1]]){
+        button.addEventListener('click',e=>{e.stopPropagation();this._nudge(direction);});
+      }
+      const r=this._els.range;
+      this._els.apply.addEventListener('click',e=>{e.stopPropagation();const v=this._review;this._review=null;if(numeric(v))this._commit(v,true);else this._render();});
+      this._els.cancel.addEventListener('click',e=>{e.stopPropagation();this._review=null;this._message='';this._render();});
+      r.addEventListener('input',e=>{
+        e.stopPropagation();if(r.disabled||!this._scale)return;
+        const tick=Number(r.value),scale=this._scale;
+        if(!Number.isInteger(tick)||tick<0||tick>scale.count)return;
+        this._cancelStep();this._review=null;this._dragging=true;
+        this._draft=Number((scale.lo+tick*scale.step).toFixed(3));this._message='';this._render();
+      });
+      r.addEventListener('change',e=>{
+        e.stopPropagation();if(!this._dragging)return;
+        const value=this._draft;this._dragging=false;this._draft=null;
+        if(!r.disabled&&numeric(value))this._commit(value);else this._render();
+      });
+      const cancelDrag=()=>{if(this._dragging){this._dragging=false;this._draft=null;this._render();}};
+      r.addEventListener('pointercancel',cancelDrag);r.addEventListener('blur',cancelDrag);
+    }
+    setConfig(c){
+      if(c.entity && !climateId(c.entity))throw new Error(tr(this,"Seleziona una termovalvola climate."));
+      if(c.room_sensor && !/^sensor\.[a-z0-9_]+$/.test(c.room_sensor))throw new Error(tr(this,"Seleziona un sensore di temperatura."));
+      if(this._config?.entity!==c.entity){this._cancelStep();this._review=null;this._dragging=false;this._scale=null;this._serial++;clearTimeout(this._timer);this._pending=null;this._draft=null;this._busy=false;this._message='';}
+      this._config={...c};this._render();
+    }
+    set hass(h){this._hass=h;;globalThis.ARGlassI18n.sync(this);this._render();}
+    set preview(v){this._preview=!!v;this._render();} get preview(){return this._preview;}
+    getCardSize(){return 5;}
+    getGridOptions(){return {columns:12,rows:'auto',min_columns:6,max_columns:12};}
+    static getStubConfig(hass,entities=[],fallback=[]){
+      const ids=[...(entities||[]),...(fallback||[]),...Object.keys(hass?.states||{})];
+      return {entity:ids.find(climateId)||'',name:tr(hass,"Riscaldamento")};
+    }
+    static getConfigForm(){return {schema:[
+      {name:'entity',required:true,selector:{entity:{domain:'climate'}}},
+      {name:'temperature_step',selector:{number:{min:0.1,max:5,step:0.1,mode:'box'}}},{name:'room_sensor',selector:{entity:{domain:'sensor',device_class:'temperature'}}},
+      {name:'name',selector:{text:{}}}
+    ],computeLabel:f=>({entity:tr(this,"Termovalvola"),room_sensor:tr(this,"Sensore temperatura ambiente"),name:tr(this,"Nome visualizzato")})[f.name],computeHelper:f=>f.name==='room_sensor'?tr(this,"Scegli un sensore ambiente indipendente dalla valvola."):undefined};}
+    _state(){
+      const e=this._hass?.states?.[this._config?.entity],a=e?.attributes||{};
+      const target=numeric(a.temperature)?Number(a.temperature):null;
+      const step=numeric(this._config?.temperature_step)&&Number(this._config.temperature_step)>0?Number(this._config.temperature_step):(numeric(a.target_temp_step)&&Number(a.target_temp_step)>0?Number(a.target_temp_step):0.5);
+      const lo=numeric(a.min_temp)?Number(a.min_temp):null, hi=numeric(a.max_temp)?Number(a.max_temp):null;
+      const ok=!!e&&!['unknown','unavailable'].includes(e.state)&&target!==null&&lo!==null&&hi!==null&&hi>lo&&step>0&&step<=hi-lo;
+      return {e,a,target,step,lo,hi,ok};
+    }
+    _cancelStep(){clearTimeout(this._stepTimer);this._stepTimer=null;}
+    _nudge(direction){
+      const s=this._state();if(this._preview||!s.ok||this._busy)return;
+      const current=this._draft??this._review??this._pending?.target??s.target;
+      const tick=clamp(Math.round((current-s.lo)/s.step)+direction,0,Math.floor((s.hi-s.lo)/s.step+1e-8));
+      const next=Number((s.lo+tick*s.step).toFixed(3));
+      if(near(next,current))return;
+      this._cancelStep();this._review=null;this._dragging=false;this._draft=next;this._message='';
+      this._stepTimer=setTimeout(()=>{this._stepTimer=null;const value=this._draft;this._draft=null;if(numeric(value))this._commit(value);else this._render();},350);
+      this._render();
+    }
+    _commit(value,approved=false){
+      const s=this._state();if(this._preview||!s.ok||this._busy){this._render();return;}
+      if(!numeric(value)||Number(value)<s.lo-0.001||Number(value)>s.hi+0.001){this._message=tr(this,"Valore non valido: nessun comando inviato.");this._render();return;}
+      const target=Number((s.lo+Math.round((Number(value)-s.lo)/s.step)*s.step).toFixed(3));
+      if(target<s.lo-0.001||target>s.hi+0.001||!near(target,value)){this._message=tr(this,"Incremento non valido: nessun comando inviato.");this._render();return;}
+      // Large changes and upward moves to maximum require an explicit separate click.
+      if(!approved&&(Math.abs(target-s.target)>2.001||(target>s.target&&target>=s.hi-0.01))){this._review=target;this._message='';this._render();return;}
+      this._review=null;
+      if(this._pending&&near(target,this._pending.target)){this._render();return;}
+      if(!this._pending&&near(target,s.target)){this._render();return;}
+      const token=++this._serial;
+      clearTimeout(this._timer);this._pending={target,token};this._message='';this._busy=true;this._render();
+      this._timer=setTimeout(()=>{if(this._pending?.token===token){this._pending=null;this._busy=false;this._serial++;this._message=tr(this,"Valore non confermato da Home Assistant. Riprova o verifica Yubii.");this._render();}},45000);
+      let request;
+      try{request=this._hass.callService('climate','set_temperature',{entity_id:this._config.entity,temperature:target});}
+      catch(err){request=Promise.reject(err);}
+      Promise.resolve(request).then(()=>{
+        if(this._serial!==token)return;this._busy=false;this._render();
+      }).catch(()=>{
+        if(this._serial!==token)return;this._busy=false;clearTimeout(this._timer);this._pending=null;this._message=tr(this,"Comando non riuscito. Riprova.");this._render();
+      });
+    }
+    _render(){
+      if(!this._config||!this._els)return;
+      const s=this._state(),el=this._els;
+      if(this._pending&&!this._busy&&s.ok&&near(s.target,this._pending.target)){
+        clearTimeout(this._timer);this._pending=null;this._message='';
+      }
+      const val=this._draft??this._review??this._pending?.target??s.target;
+      const color=tint(val);this.style.setProperty('--accent',color);
+      const ambient=this._hass?.states?.[this._config.room_sensor];
+      el.name.textContent=this._config.name||s.a.friendly_name||tr(this,"Riscaldamento");
+      el.ambient.textContent=tr(this,"Ambiente · ")+(numeric(ambient?.state)?fmt(ambient.state,this)+' °C':'—');
+      el.target.textContent=numeric(val)?fmt(val,this)+'°':'—';
+      el.mode.textContent=!s.ok?tr(this,"NON DISPONIBILE"):s.e.state==='off'?tr(this,"SPENTO"):s.a.hvac_action==='heating'?tr(this,"RISCALDAMENTO"):s.a.hvac_action==='idle'?tr(this,"IN ATTESA"):tr(this,"TERMOVALVOLA");
+      const f=s.ok&&numeric(val)?clamp((val-s.lo)/(s.hi-s.lo),0,1):0;
+      el.progress.setAttribute('stroke-dasharray',`${f*75} 100`);el.progress.style.visibility=f>0?'visible':'hidden';
+      const r=el.range;r.disabled=!s.ok||this._preview||this._busy;
+      if(s.ok&&!this._dragging){
+        const count=Math.floor((s.hi-s.lo)/s.step+1e-8);
+        const scale={lo:s.lo,hi:s.hi,step:s.step,count};
+        if(!this._scale||['lo','hi','step','count'].some(k=>this._scale[k]!==scale[k])){
+          r.min='0';r.max=String(count);r.step='1';this._scale=scale;
+        }
+        const tick=String(Math.round(clamp((val-s.lo)/s.step,0,count)));
+        if(r.value!==tick)r.value=tick;
+      }
+      if(s.ok)r.setAttribute('aria-valuetext',fmt(val,this)+tr(this," gradi Celsius"));
+      el.minus.disabled=r.disabled||(s.ok&&numeric(val)&&Number(val)<=s.lo);el.plus.disabled=r.disabled||(s.ok&&numeric(val)&&Number(val)>=s.hi);
+      el.min.textContent=s.ok?fmt(s.lo,this)+'°':'—';el.max.textContent=s.ok?fmt(s.hi,this)+'°':'—';
+      let msg='';let cls='status';
+      if(this._preview){msg=tr(this,"Anteprima · comandi disabilitati");}
+      else if(this._draft!==null){msg=(this._stepTimer!==null?tr(this,"Impostazione in corso · "):tr(this,"Rilascia per impostare · "))+fmt(s.target,this)+tr(this," °C attuali");cls+=' wait';}
+      else if(this._review!==null){msg=tr(this,"Variazione ampia o temperatura massima: conferma ")+fmt(this._review,this)+tr(this," °C. Nessun nuovo comando inviato.");cls+=' wait';}
+      else if(this._pending){msg=tr(this,"In attesa di conferma HA · ")+fmt(s.target,this)+tr(this," °C attuali");cls+=' wait';}
+      else if(this._message){msg=this._message;cls+=' error';}
+      else if(!s.ok){msg=tr(this,"Termovalvola o limiti non disponibili");cls+=' error';}
+      else{msg=tr(this,"Confermato da HA · passo ")+fmt(s.step,this)+' °C';}
+      el.review.hidden=this._review===null||this._preview;
+      el.apply.disabled=!s.ok||this._busy||this._preview;
+      el.apply.textContent=tr(this,"Conferma ")+fmt(this._review,this)+' °C';
+      el.status.className=cls;el.status.textContent=msg;
+    }
+    disconnectedCallback(){this._cancelStep();clearTimeout(this._timer);this._serial++;this._busy=false;this._pending=null;this._draft=null;this._review=null;this._dragging=false;}
+  }
+  if(!customElements.get(TAG))customElements.define(TAG,ARGlassThermostat);
+  window.customCards=window.customCards||[];
+  if(!window.customCards.some(c=>c.type===TAG))window.customCards.push({type:TAG,get name(){return "AR Glass Dashboard · "+tr(null,"Termostato circolare");},get description(){return tr(null,"Termovalvola con slider, pulsanti + e −, colori dinamici e sensore ambiente separato.");},preview:false});
+})();
+(() => {
+const tr=globalThis.ARGlassI18n.t;
+
+  const TAG = 'ar-glass-universal-vacuum';
+  if (customElements.get(TAG)) return;
+
+  const defaults = {
+    name: 'Robot',
+    entity: '',
+    battery: '',
+    water: '',
+    map: '',
+    filter: '',
+    side_brush: '',
+    main_brush: '',
+    total_jobs: '',
+    total_area: '',
+    last_area: '',
+    last_duration: ''
+  };
+
+  /* AR_VACUUM_110 */
+  const labels = {
+    vacuum: 'Solo aspirazione',
+    mop: 'Solo lavaggio',
+    vacuum_and_mop: 'Aspirazione e lavaggio',
+    mop_after_vacuum: 'Lavaggio dopo aspirazione',
+    docked: 'In base',
+    cleaning: 'Pulizia in corso',
+    returning: 'Rientro alla base',
+    paused: 'In pausa',
+    idle: 'In attesa',
+    error: 'Errore',
+    unavailable: 'Non disponibile',
+    unknown: 'Sconosciuto',
+    quiet: 'Silenziosa',
+    normal: 'Normale',
+    max: 'Max',
+    max_plus: 'Max+',
+    low: 'Bassa',
+    medium: 'Media',
+    high: 'Alta',
+    ultrahigh: 'Extra'
+  };
+
+  const escape = v => String(v ?? '').replace(
+    /[&<>"']/g,
+    c => ({
+      '&':'&amp;', '<':'&lt;', '>':'&gt;',
+      '"':'&quot;', "'":'&#39;'
+    }[c])
+  );
+
+  class ARGlassVacuum extends HTMLElement {
+
+    constructor() {
+      super();
+      this.attachShadow({mode:'open'});
+      this.area = 'auto';
+      this.selected = new Set();
+      this.expanded = false;
+      this.busy = false;
+      this.message = '';
+    }
+
+    static getStubConfig() {
+      return {...defaults};
+    }
+
+    static getConfigForm() {
+      const field = (name, domain) => ({
+        name,
+        selector: {entity:{filter:[{domain}]}}
+      });
+
+      return {
+        schema: [
+          {name:'name', selector:{text:{}}},
+          {name:'ecovacs_zones', selector:{boolean:{}}},
+          field('entity','vacuum'),
+          field('battery','sensor'),
+          field('water','select'),
+          field('work_mode','select'),
+          field('clean_count','number'),
+          field('mop_interval','number'),
+          field('advanced','switch'),
+          field('preference','switch'),
+          field('map','image'),
+          field('filter','sensor'),
+          field('side_brush','sensor'),
+          field('main_brush','sensor'),
+          field('total_jobs','sensor'),
+          field('total_area','sensor'),
+          field('last_area','sensor'),
+          field('last_duration','sensor')
+        ],
+        computeLabel: s => ({
+          name:tr(this,"Nome"),ecovacs_zones:tr(this,"Zone Ecovacs (avanzato)"),clean_count:tr(this,"Numero di passaggi"),mop_interval:tr(this,"Intervallo lavaggio mop (min)"),advanced:tr(this,"Modalità avanzata"),preference:tr(this,"Preferenze pulizia"),
+          entity:tr(this,"Robot aspirapolvere"),
+          battery:tr(this,"Batteria"),
+          water:tr(this,"Quantita acqua"),
+          work_mode:tr(this,"Modalita di pulizia (opzionale)"),
+          map:tr(this,"Mappa"),
+          filter:tr(this,"Filtro"),
+          side_brush:tr(this,"Spazzola laterale"),
+          main_brush:tr(this,"Spazzola principale"),
+          total_jobs:tr(this,"Pulizie totali"),
+          total_area:tr(this,"Superficie totale"),
+          last_area:tr(this,"Ultima superficie"),
+          last_duration:tr(this,"Ultima durata")
+        }[s.name] || s.name)
+      };
+    }
+
+    setConfig(config) {
+      this.c = {...config};
+      if (!this.c.ecovacs_zones) this.area = "auto";
+      this.selected.clear();
+      this.signature = null;
+      this.render();
+    }
+
+    set hass(hass) {
+      this.h = hass;;globalThis.ARGlassI18n.sync(this);
+      if (!this.c) return;
+
+      const signature = this._arLocale+JSON.stringify(
+        Object.values(this.c)
+          .filter(v => typeof v === 'string')
+          .map(v => hass.states[v])
+      );
+
+      if (this.zoneDragging) return;
+
+      if (signature !== this.signature) {
+        this.signature = signature;
+        this.render();
+      }
+    }
+
+    getCardSize() {
+      return 6;
+    }
+
+    getGridOptions() {
+      return {
+        columns:12,
+        min_columns:6,
+        rows:'auto'
+      };
+    }
+
+    state(key) {
+      return this.h?.states?.[this.c?.[key]];
+    }
+
+    value(key) {
+      const s = this.state(key);
+      if (!s || ['unknown','unavailable'].includes(s.state))
+        return tr(this,"N/D");
+      return s.state;
+    }
+
+    async service(domain, action, data) {
+      if (this.busy) return;
+      this.busy = true;
+      this.message = '';
+      this.render();
+
+      try {
+        await this.h.callService(domain,action,data);
+        this.message = tr(this,"Comando inviato");
+      } catch (e) {
+        this.message = tr(this,"Errore: ") +
+          (e.message || String(e));
+      } finally {
+        this.busy = false;
+        this.render();
+      }
+    }
+
+    vacuum(action,data={}) {
+      return this.service('vacuum',action,{
+        entity_id:this.c.entity,
+        ...data
+      });
+    }
+
+
+    /* AR_VACUUM_120 */
+
+    async readZoneMap() {
+      const m = this.state('map');
+      const url = m?.attributes?.entity_picture;
+
+      if (!url) throw new Error(tr(this,"Mappa non disponibile"));
+
+      const response = await fetch(url, {
+        cache: 'no-store'
+      });
+
+      if (!response.ok)
+        throw new Error(tr(this,"Mappa HTTP ") + response.status);
+
+      const text = await response.text();
+
+      const svg = new DOMParser()
+        .parseFromString(text, 'image/svg+xml')
+        .documentElement;
+
+      if (svg.localName !== 'svg')
+        throw new Error(tr(this,"Formato mappa non valido"));
+
+      const box = (svg.getAttribute('viewBox') || '')
+        .trim().split(/[\s,]+/).map(Number);
+
+      if (box.length !== 4 ||
+          !box.every(Number.isFinite) ||
+          box[2] <= 0 || box[3] <= 0)
+        throw new Error(tr(this,"Calibrazione non disponibile"));
+
+      return {
+        box,
+        text,
+        name: m.attributes.map_name || ''
+      };
+    }
+
+    async loadZone() {
+      if (this.zoneLoading) return;
+
+      this.zoneLoading = true;
+      this.zoneRect = null;
+      this.message = '';
+      this.render();
+
+      try {
+        const map = await this.readZoneMap();
+
+        if (this.zoneMap?.url)
+          URL.revokeObjectURL(this.zoneMap.url);
+
+        map.url = URL.createObjectURL(
+          new Blob([map.text], {
+            type: 'image/svg+xml'
+          })
+        );
+
+        this.zoneMap = map;
+
+      } catch(e) {
+        this.zoneMap = null;
+        this.message = e.message;
+      } finally {
+        this.zoneLoading = false;
+        this.render();
+      }
+    }
+
+    zoneCoordinates() {
+      if (!this.zoneRect) return null;
+
+      const [x1,y1,x2,y2] = this.zoneRect;
+
+      if (Math.abs(x2-x1) < 2 ||
+          Math.abs(y2-y1) < 2)
+        return null;
+
+      return [
+        Math.round(Math.min(x1,x2)*50),
+        Math.round(Math.min(y1,y2)*-50),
+        Math.round(Math.max(x1,x2)*50),
+        Math.round(Math.max(y1,y2)*-50)
+      ];
+    }
+
+    zoneMarkup() {
+      if (this.zoneLoading)
+        return "<p>"+tr(this,"Caricamento mappa...")+"</p>";
+
+      if (!this.zoneMap)
+        return "<button id=\"zone-refresh\">"+tr(this,"Carica mappa")+"</button>";
+
+      const [x,y,w,h] = this.zoneMap.box;
+
+      return `
+        <div class="zone-wrap">
+          <svg id="zone-svg"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="${x} ${y} ${w} ${h}"
+            style="display:block;width:100%;
+              max-height:560px;touch-action:none;
+              cursor:crosshair;user-select:none">
+
+            <image
+              href="${escape(this.zoneMap.url)}"
+              x="${x}" y="${y}"
+              width="${w}" height="${h}"
+              preserveAspectRatio="none"
+              pointer-events="none">
+            </image>
+
+            <rect x="${x}" y="${y}"
+              width="${w}" height="${h}"
+              fill="transparent"
+              pointer-events="all">
+            </rect>
+
+            <rect id="zone-rect"
+              fill="#2dd4bf"
+              fill-opacity=".38"
+              stroke="#5eead4"
+              stroke-width="2"
+              stroke-dasharray="6 3"
+              vector-effect="non-scaling-stroke"
+              pointer-events="none">
+            </rect>
+          </svg>
+        </div>
+
+        <small>${tr(this,"Trascina sulla mappa per disegnare la zona.")}</small>
+
+        ${this.zoneRect ? `
+          <div style="padding:10px;margin-top:8px;
+            border-radius:12px;
+            background:rgba(45,212,191,.12);
+            color:#5eead4">
+
+            Zona selezionata:
+            ${Math.round(Math.abs(
+              this.zoneRect[2]-this.zoneRect[0]
+            )*5)} ×
+            ${Math.round(Math.abs(
+              this.zoneRect[3]-this.zoneRect[1]
+            )*5)} cm
+          </div>
+        ` : ''}
+
+        <div class="grid">
+          <button id="zone-clear">
+            <ha-icon icon="mdi:delete-outline"></ha-icon>${tr(this,"Cancella zona")}</button>
+
+          <button id="zone-refresh">
+            <ha-icon icon="mdi:refresh"></ha-icon>${tr(this,"Aggiorna mappa")}</button>
+        </div>
+      `;
+    }
+
+    bindZone(root) {
+      const refresh = root.querySelector('#zone-refresh');
+      const clear = root.querySelector('#zone-clear');
+      const svg = root.querySelector('#zone-svg');
+      const rect = root.querySelector('#zone-rect');
+
+      if (refresh) refresh.onclick = () => this.loadZone();
+
+      if (clear) clear.onclick = () => {
+        this.zoneRect = null;
+        this.render();
+      };
+
+      if (!svg || !rect) return;
+
+      const draw = () => {
+        if (!this.zoneRect) {
+          rect.setAttribute('width', 0);
+          rect.setAttribute('height', 0);
+          return;
+        }
+
+        const [x1,y1,x2,y2] = this.zoneRect;
+
+        rect.setAttribute('x', Math.min(x1,x2));
+        rect.setAttribute('y', Math.min(y1,y2));
+        rect.setAttribute('width', Math.abs(x2-x1));
+        rect.setAttribute('height', Math.abs(y2-y1));
+      };
+
+      const point = e => {
+        const matrix = svg.getScreenCTM();
+        if (!matrix) return null;
+
+        const p = new DOMPoint(
+          e.clientX, e.clientY
+        ).matrixTransform(matrix.inverse());
+
+        const [x,y,w,h] = this.zoneMap.box;
+
+        return [
+          Math.max(x,Math.min(x+w,p.x)),
+          Math.max(y,Math.min(y+h,p.y))
+        ];
+      };
+
+      draw();
+
+      svg.onpointerdown = e => {
+        if (this.busy || this.zoneChecking ||
+            !e.isPrimary || e.button !== 0) return;
+
+        const p = point(e);
+        if (!p) return;
+
+        e.preventDefault();
+
+        svg.setPointerCapture(e.pointerId);
+        this.zoneDragging = true;
+        this.zoneRect = [...p,...p];
+        draw();
+      };
+
+      svg.onpointermove = e => {
+        if (!this.zoneDragging || !e.isPrimary)
+          return;
+
+        const p = point(e);
+        if (!p) return;
+
+        this.zoneRect[2] = p[0];
+        this.zoneRect[3] = p[1];
+        draw();
+      };
+
+      svg.onpointerup = e => {
+        if (!this.zoneDragging || !e.isPrimary)
+          return;
+
+        const p = point(e);
+
+        if (p) {
+          this.zoneRect[2] = p[0];
+          this.zoneRect[3] = p[1];
+        }
+
+        this.zoneDragging = false;
+
+        if (!this.zoneCoordinates())
+          this.zoneRect = null;
+
+        this.render();
+      };
+
+      svg.onpointercancel = () => {
+        this.zoneDragging = false;
+        this.zoneRect = null;
+        this.render();
+      };
+    }
+
+    async startZone() {
+      if (!this.c?.ecovacs_zones) return;
+      const coordinates = this.zoneCoordinates();
+
+      if (!coordinates || this.busy ||
+          this.zoneChecking || !this.zoneMap) return;
+
+      this.zoneChecking = true;
+      this.render();
+
+      try {
+        const latest = await this.readZoneMap();
+
+        if (latest.name !== this.zoneMap.name ||
+            JSON.stringify(latest.box) !==
+            JSON.stringify(this.zoneMap.box)) {
+          this.zoneRect = null;
+          throw new Error(
+            tr(this,"Mappa cambiata. Aggiornala e seleziona nuovamente la zona.")
+          );
+        }
+
+        if (this.area !== 'zone') return;
+
+        const robot = this.state('entity');
+
+        if (!robot ||
+            ['unknown','unavailable'].includes(robot.state))
+          throw new Error(tr(this,"Robot non disponibile"));
+
+        const cleanings = Math.max(1,
+          Math.round(Number(this.value('clean_count')) || 1));
+
+        if (!window.confirm(
+          tr(this,"Avviare il robot nella zona selezionata?")
+        )) return;
+
+        await this.vacuum('send_command',{
+          command:'custom_area',
+          params:{
+            coordinates,
+            cleanings
+          }
+        });
+
+      } catch(e) {
+        this.message = e.message;
+      } finally {
+        this.zoneChecking = false;
+        this.render();
+      }
+    }
+
+    start() {
+      if (this.area !== 'auto' && !this.c.ecovacs_zones) return;
+      if (this.area === 'zone') {
+        return this.startZone();
+      }
+
+      if (this.area === 'auto') {
+        return this.vacuum('start');
+      }
+
+      const rooms = this.state('entity')
+        ?.attributes?.rooms || {};
+
+      const valid = Object.values(rooms).map(String);
+      const ids = [...this.selected]
+        .filter(id => valid.includes(id));
+
+      if (!ids.length) return;
+
+      return this.vacuum('send_command',{
+        command:'spot_area',
+        params:{
+          rooms:ids.join(','),
+          cleanings:Math.max(1,
+          Number(this.value('clean_count')) || 1)
+        }
+      });
+    }
+
+    render() {
+      if (!this.c || !this.h) return;
+
+      const v = this.state('entity');
+
+      if (!v) {
+        this.shadowRoot.innerHTML =
+          "<ha-card style=\"padding:16px\">"+tr(this,"Robot non configurato")+"</ha-card>";
+        return;
+      }
+
+      const a = v.attributes || {};
+      const rooms = Object.entries(a.rooms || {});
+      const features = Number(a.supported_features || 0);
+      const available = !['unknown','unavailable'].includes(v.state);
+      const disabled = this.busy || !available;
+      const has = flag => Boolean(features & flag);
+
+      const roomNames = {
+        soggiorno:'Living Room',
+        camera_dei_bambini:tr(this,"Cameretta"),
+        camera_da_letto:tr(this,"Camera da letto")
+      };
+
+      const roomButtons = rooms.map(([name,id]) => `
+        <button data-room="${escape(id)}"
+          class="${this.selected.has(String(id))?'active':''}">
+          ${escape(roomNames[name] ||
+            name.replaceAll('_',' ').replace(/^./,s=>s.toUpperCase()))}
+        </button>
+      `).join('');
+
+      const options = (values,current) =>
+        values.map(x => `
+          <option value="${escape(x)}"
+            ${x===current?'selected':''}>
+            ${escape(labels[x]?tr(this,labels[x]):x)}
+          </option>
+        `).join('');
+
+      const selector = (key,title) => {
+        const s = this.state(key);
+        if (!s || !s.attributes.options ||
+            ['unknown','unavailable'].includes(s.state))
+          return '';
+
+        return `
+          <label>${title}</label>
+          <select data-select="${key}" ${disabled?'disabled':''}>
+            ${options(s.attributes.options,s.state)}
+          </select>
+        `;
+      };
+
+      const numberControl = (key,title) => {
+        const s = this.state(key);
+        if (!s || !Number.isFinite(Number(s.state)))
+          return '';
+
+        return `
+          <label>${title}</label>
+          <input type="number"
+            data-number="${key}"
+            min="${escape(s.attributes.min)}"
+            max="${escape(s.attributes.max)}"
+            step="${escape(s.attributes.step || 1)}"
+            value="${escape(s.state)}"
+            ${disabled?'disabled':''}>
+        `;
+      };
+
+      const switchControl = (key,title) => {
+        const s = this.state(key);
+        if (!s || !['on','off'].includes(s.state))
+          return '';
+
+        return `
+          <button data-switch="${key}"
+            class="${s.state==='on'?'active':''}"
+            ${disabled?'disabled':''}>
+            ${title} · ${s.state==='on'?'ON':'OFF'}
+          </button>
+        `;
+      };
+
+      const modeEntity = this.state('work_mode');
+
+      const modeButtons = modeEntity &&
+        ['unknown','unavailable'].includes(modeEntity.state) === false
+        ? (modeEntity.attributes.options || []).map(x => `
+          <button data-mode="${escape(x)}"
+            class="${x===modeEntity.state?'active':''}"
+            ${disabled?'disabled':''}>
+            <ha-icon icon="${
+              x==='vacuum'?'mdi:fan':
+              x==='mop'?'mdi:water':
+              x==='mop_after_vacuum'?'mdi:swap-horizontal':
+              'mdi:water-sync'
+            }"></ha-icon>
+            ${escape(labels[x]?tr(this,labels[x]):x)}
+          </button>
+        `).join('') : '';
+
+      const consumable = (key,title) => {
+        const raw = this.value(key);
+        const val = Number(raw);
+
+        if (!Number.isFinite(val)) return `
+          <div class="line"><span>${title}</span>${tr(this,"N/D")}</div>`;
+
+        return `
+          <div class="line">
+            <span>${title}</span>
+            <strong>${val.toFixed(1)}%</strong>
+          </div>
+          <div class="track">
+            <div style="width:${Math.max(0,Math.min(100,val))}%;
+              background:${val<30?'#ffcd79':'#83dfb1'}">
+            </div>
+          </div>
+        `;
+      };
+
+      const map = this.state('map')
+        ?.attributes?.entity_picture;
+
+      const stat = (key,title,unit='') => `
+        <div class="stat">
+          <small>${title}</small>
+          <strong>${escape(this.value(key))} ${unit}</strong>
+        </div>`;
+
+      const button = (action,title,icon,flag) =>
+        has(flag) ? `
+          <button data-action="${action}"
+            ${disabled?'disabled':''}>
+            <ha-icon icon="${icon}"></ha-icon>
+            ${title}
+          </button>` : '';
+
+      const validSelected = rooms.some(
+        ([,id])=>this.selected.has(String(id))
+      );
+
+      const startDisabled = disabled ||
+        (this.area==='zone'
+          ? !has(256) ||
+            !this.zoneCoordinates() ||
+            this.zoneLoading ||
+            this.zoneChecking
+          : this.area==='rooms'
+            ? !has(256) || !validSelected
+            : !has(8192));
+
+      this.shadowRoot.innerHTML = `
+        <style>
+          :host{display:block;min-width:0}
+          ha-card{
+            padding:16px;
+            border-radius:20px;
+            background:linear-gradient(145deg,
+              rgba(57,114,163,.38),
+              rgba(28,57,86,.85));
+            border:1px solid rgba(170,210,240,.3);
+            color:var(--primary-text-color);
+            box-sizing:border-box;
+            backdrop-filter:blur(16px);
+          }
+          .head,.line{
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            gap:10px;
+          }
+          .title{font-size:19px;font-weight:700}
+          small{opacity:.75;font-size:12px}
+          .state{color:#8ce5b5;font-size:13px;margin-top:4px}
+          .battery{color:#8ce5b5;font-weight:700}
+          .grid{
+            display:grid;
+            grid-template-columns:repeat(2,minmax(0,1fr));
+            gap:8px;
+            margin-top:10px;
+          }
+          .area-grid{
+            grid-template-columns:repeat(3,minmax(0,1fr));
+          }
+          .zone-wrap{
+            margin:12px 0;
+            border:1px solid rgba(148,185,220,.25);
+            border-radius:16px;
+            padding:10px;
+            background:rgba(0,0,0,.18);
+            overflow:hidden;
+          }
+          .controls{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(66px,1fr));
+            gap:7px;
+            margin-top:14px;
+          }
+          button,select,input{
+            color:inherit;
+            font:inherit;
+            font-size:12px;
+            background:rgba(255,255,255,.07);
+            border:1px solid rgba(190,220,245,.22);
+            border-radius:12px;
+            padding:10px;
+            min-height:40px;
+            box-sizing:border-box;
+          }
+          button{cursor:pointer;overflow-wrap:anywhere}
+          button.active{
+            background:rgba(100,220,170,.15);
+            border-color:#83dfb1;
+          }
+          button:disabled{opacity:.4;cursor:default}
+          button ha-icon{display:block;margin:0 auto 5px}
+          select,input{width:100%;margin-top:5px}
+          select option{background:#20384d;color:white}
+          label{display:block;font-size:12px;margin-top:13px}
+          .start{background:rgba(60,190,130,.22)}
+          .detail{
+            margin-top:14px;
+            border-top:1px solid rgba(255,255,255,.15);
+            padding-top:12px;
+          }
+          summary{cursor:pointer;text-align:center;padding:8px}
+          .track{
+            background:rgba(255,255,255,.12);
+            height:6px;border-radius:8px;
+            overflow:hidden;margin:5px 0 12px;
+          }
+          .track div{height:100%;border-radius:8px}
+          .stat{
+            background:rgba(255,255,255,.05);
+            border-radius:12px;padding:10px;
+          }
+          .stat strong{display:block;margin-top:6px}
+          img{width:100%;border-radius:12px;margin:12px 0}
+          .message{font-size:12px;margin-top:10px}
+        </style>
+
+        <ha-card>
+          <div class="head">
+            <ha-icon icon="mdi:robot-vacuum"
+              style="--mdc-icon-size:38px;color:#b9dcff">
+            </ha-icon>
+
+            <div style="flex:1">
+              <div class="title">${escape(this.c.name ||
+                a.friendly_name || 'Robot')}</div>
+              <small>AR Glass Dashboard · ${tr(this,"Centro pulizia")}</small>
+              <div class="state">
+                ${escape(labels[v.state]?tr(this,labels[v.state]):v.state)}
+              </div>
+            </div>
+
+            <div class="battery">
+              <ha-icon icon="mdi:battery"></ha-icon>
+              ${escape(this.value('battery'))}%
+            </div>
+          </div>
+
+          <label>${tr(this,"Area di pulizia")}</label>
+          <div class="grid area-grid">
+            <button data-area="auto"
+              class="${this.area==='auto'?'active':''}">${tr(this,"Automatica")}</button>
+            <button data-area="rooms" ${this.c.ecovacs_zones?"":"hidden"}
+              class="${this.area==='rooms'?'active':''}">${tr(this,"Stanze")}</button>
+
+            <button data-area="zone" ${this.c.ecovacs_zones?"":"hidden"}
+              class="${this.area==='zone'?'active':''}">${tr(this,"Zone")}</button>
+          </div>
+
+          ${this.area==='zone'
+            ? this.zoneMarkup() : ''}
+
+          ${this.area==='rooms' ? `
+            <div class="grid">${roomButtons}</div>
+            <small>${this.selected.size} ${tr(this,'stanze selezionate')}</small>
+          `:''}
+
+          ${modeButtons ? `
+            <label>${tr(this,"Modalità di pulizia")}</label>
+            <div class="grid">${modeButtons}</div>
+          ` : ''}
+
+          ${numberControl('clean_count',tr(this,"Numero di passaggi"))}
+          ${numberControl('mop_interval',tr(this,"Intervallo lavaggio mop (min)"))}
+
+          <details class="detail">
+            <summary>${tr(this,"Impostazioni avanzate")}</summary>
+            <div class="grid">
+              ${switchControl('advanced',tr(this,"Modalità avanzata"))}
+              ${switchControl('preference',tr(this,"Preferenze pulizia"))}
+            </div>
+          </details>
+
+          ${has(32) && a.fan_speed_list?.length ? `
+            <label>${tr(this,"Potenza aspirazione")}</label>
+            <select id="fan" ${disabled?'disabled':''}>
+              ${options(a.fan_speed_list,a.fan_speed)}
+            </select>
+          `:''}
+
+          ${selector('water',tr(this,"Quantita acqua"))}
+
+          <div class="controls">
+            <button id="start" class="start"
+              ${startDisabled?'disabled':''}>
+              <ha-icon icon="mdi:play"></ha-icon>${tr(this,"Avvia")}</button>
+            ${button('pause',tr(this,"Pausa"),'mdi:pause',4)}
+            ${button('stop','Stop','mdi:stop',8)}
+            ${button('return_to_base',tr(this,"Rientra"),'mdi:home',16)}
+          </div>
+
+          ${this.message ? `
+            <div class="message" role="status">
+              ${escape(this.message)}
+            </div>`:''}
+
+          <details class="detail" ${this.expanded?'open':''}>
+            <summary>${tr(this,"Mappa e manutenzione")}</summary>
+
+            ${map?`<img src="${escape(map)}"
+              alt="${tr(this,'Mappa abitazione')}">`:''}
+
+            <h4>${tr(this,"Consumabili")}</h4>
+            ${consumable('filter',tr(this,"Filtro"))}
+            ${consumable('side_brush',tr(this,"Spazzola laterale"))}
+            ${consumable('main_brush',tr(this,"Spazzola principale"))}
+
+            <h4>${tr(this,"Statistiche")}</h4>
+            <div class="grid">
+              ${stat('total_jobs',tr(this,"Pulizie totali"))}
+              ${stat('total_area',tr(this,"Superficie totale"),'m²')}
+              ${stat('last_area',tr(this,"Ultima pulizia"),'m²')}
+              ${stat('last_duration',tr(this,"Ultima durata"),'min')}
+            </div>
+          </details>
+        </ha-card>`;
+
+      const root = this.shadowRoot;
+
+      root.querySelectorAll('[data-area]').forEach(b=>{
+        b.onclick=()=>{
+          this.area=b.dataset.area;
+
+          if (this.area==='zone') {
+            this.loadZone();
+          } else {
+            this.render();
+          }
+        };
+      });
+
+      root.querySelectorAll('[data-room]').forEach(b=>{
+        b.onclick=()=>{
+          const id=b.dataset.room;
+          if(this.selected.has(id)) this.selected.delete(id);
+          else this.selected.add(id);
+          this.render();
+        };
+      });
+
+      root.querySelector('#start').onclick=()=>this.start();
+
+      if (this.area==='zone') this.bindZone(root);
+
+      root.querySelectorAll('[data-action]').forEach(b=>{
+        b.onclick=()=>this.vacuum(b.dataset.action);
+      });
+
+      const fan=root.querySelector('#fan');
+      if(fan) fan.onchange=()=>this.vacuum('set_fan_speed',{
+        fan_speed:fan.value
+      });
+
+      root.querySelectorAll('[data-select]').forEach(s=>{
+        s.onchange=()=>this.service('select','select_option',{
+          entity_id:this.c[s.dataset.select],
+          option:s.value
+        });
+      });
+
+      root.querySelectorAll('[data-mode]').forEach(b=>{
+        b.onclick=()=>this.service('select','select_option',{
+          entity_id:this.c.work_mode,
+          option:b.dataset.mode
+        });
+      });
+
+      root.querySelectorAll('[data-number]').forEach(n=>{
+        n.onchange=()=>{
+          if (!n.checkValidity() || n.value==='') return;
+          const value=Number(n.value);
+          if (!Number.isFinite(value)) return;
+
+          this.service('number','set_value',{
+            entity_id:this.c[n.dataset.number],
+            value
+          });
+        };
+      });
+
+      root.querySelectorAll('[data-switch]').forEach(b=>{
+        b.onclick=()=>{
+          const key=b.dataset.switch;
+          const action=this.state(key)?.state==='on'
+            ? 'turn_off':'turn_on';
+
+          this.service('switch',action,{
+            entity_id:this.c[key]
+          });
+        };
+      });
+
+      const details=root.querySelector('details:last-child');
+      details.ontoggle=()=>{
+        if(details.isConnected) this.expanded=details.open;
+      };
+    }
+  }
+
+  customElements.define(TAG,ARGlassVacuum);
+
+  window.customCards=window.customCards||[];
+  window.customCards.push({
+    type:TAG,
+    get name(){return "AR Glass Dashboard · "+tr(null,"Aspirapolvere");},
+    get description(){return tr(null,"Robot, stanze, mappa e manutenzione");},
+    preview:false
+  });
+
+  console.info('AR Glass Vacuum 1.2.1 loaded');
+})();
+
+/* AR_VACUUM_121 */

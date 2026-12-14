@@ -1,0 +1,16 @@
+name: Check bundle
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tools/build.cjs
+      - run: git diff --exit-code -- ar-glass-dashboard.js
+      - run: node --check ar-glass-dashboard.js
+      - run: node tools/test-localization-node.cjs
