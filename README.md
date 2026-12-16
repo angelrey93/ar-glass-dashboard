@@ -14,6 +14,22 @@ A glass-style, customizable dashboard and card collection for Home Assistant.
 [English](#english) · [Italiano](#italiano)
 </div>
 
+## Dashboard previews / Anteprime della dashboard
+
+Illustrative mockups based on the dashboard's visual design, with fictional entities and values — not screenshots from a live installation.
+Anteprime illustrative basate sul design della dashboard, con entità e valori fittizi — non schermate di un impianto reale.
+
+### Tablet · Home
+
+<img src="assets/previews/tablet-home.webp" alt="AR Glass Dashboard tablet preview: home overview, energy metrics, room cards and example floor plan" width="100%">
+
+### Smartphone · Home & room / Home e stanza
+
+<p align="center">
+  <img src="assets/previews/phone-home.webp" alt="Smartphone home overview" width="40%">
+  <img src="assets/previews/phone-room.webp" alt="Smartphone room controls: lighting and thermostat" width="40%">
+</p>
+
 ## English
 
 > **Public beta v0.5.2.** Automated simulated checks passed. The complete real-device and multi-household test is pending. Start with a separate test dashboard and non-critical devices. The project is independent and not affiliated with Home Assistant, its Marketplace or HACS.
