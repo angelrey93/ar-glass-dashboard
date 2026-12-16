@@ -2499,6 +2499,9 @@ const tr=globalThis.ARGlassI18n.t;
   "Ripristina colori del profilo": "Reset profile colors",
   "Aspetto stanza": "Room appearance",
   "Cerca nome o ID entità": "Search name or entity ID",
+  "La ricerca include tutta la casa. Le entità di altre aree o senza area richiedono una selezione manuale.": "Search covers the whole home. Entities in other areas or without an area must be selected manually.",
+  "Senza area": "No area assigned",
+  "Includi dispositivi senza area": "Include devices without an area",
   "Cerca dispositivi": "Search devices",
   "Categoria dispositivi": "Device category",
   "Tutte le categorie": "All categories",
@@ -2700,7 +2703,7 @@ const tr=globalThis.ARGlassI18n.t;
       super();this.attachShadow({mode:'open'});
       this.step=0;
       this.model={name:'La mia Smart Home',path:'ar-glass-casa',destination:'new',layout:'balanced',glass:'classic',homeAccent:'#7dd3fc',rooms:[],features:{air:false,energy:false,floorplan:false,battery:true,robot:false,security:false}};
-      this.catalog=new Map();this.areaIndex=new Map();this.roomFilters=new Map();
+      this.catalog=new Map();this.areaIndex=new Map();this.areaNames=new Map();this.deviceNames=new Map();this.roomFilters=new Map();
       this.shadowRoot.innerHTML=`<style>
       :host{display:block;min-width:0;color:#f1f5f9}*{box-sizing:border-box}ha-card{background:linear-gradient(145deg,#293e55,#17283c 85%);color:#f1f5f9;border:1px solid #dbeafe35;border-radius:22px;padding:18px;backdrop-filter:blur(8px);box-shadow:0 6px 20px #0003}
       h2,h3,p{margin:0 0 10px}h2{font-size:22px}h3{font-size:16px}p,.muted{font-size:13px;color:#b4c3d6;line-height:1.5}.steps{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.step{flex:1;min-width:90px;padding:9px 6px;border-radius:12px;background:#ffffff0c;color:#b4c3d6;text-align:center;font-size:12px}.step.current{background:#7dd3fc27;color:#e7f7ff;border:1px solid #7dd3fc66}
@@ -2769,6 +2772,8 @@ const tr=globalThis.ARGlassI18n.t;
           h.callWS({type:'config/device_registry/list'})
         ]);
         const dev=new Map(devices.map(d=>[d.id,d.area_id]));
+        this.areaNames=new Map(areas.map(a=>[a.area_id,a.name]));
+        this.deviceNames=new Map(devices.map(d=>[d.id,d.name_by_user||d.name||'']));
         this.catalog=new Map(entities.map(e=>[e.entity_id,e]));
         this.areaIndex=new Map(entities.map(e=>[e.entity_id,e.area_id||dev.get(e.device_id)||'']));
         for(const area of areas){
@@ -2792,6 +2797,19 @@ const tr=globalThis.ARGlassI18n.t;
       return Object.keys(this.h?.states||{}).filter(id=>validId(id)&&!this.catalog.get(id)?.hidden_by&&!this.catalog.get(id)?.disabled_by).sort((a,b)=>this.display(a).localeCompare(this.display(b),this.model.language||'it'));
     }
     display(id){return this.h?.states?.[id]?.attributes?.friendly_name||id;}
+    areaLabel(id){const area=this.areaIndex.get(id);return area?(this.areaNames.get(area)||area):this.t('Senza area');}
+    roomChoices(room,state){
+      const normalize=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[_.-]+/g,' ');
+      const terms=normalize(state.query).trim().split(/\s+/).filter(Boolean);
+      return this.ids().filter(id=>{
+        const selected=room.entities.includes(id),area=this.areaIndex.get(id),entry=this.catalog.get(id);
+        if(!(selected||state.all||area===room.id||terms.length||(state.unassigned&&!area)))return false;
+        if(state.selectedOnly&&!selected)return false;
+        if(state.category&&(state.category==='other'?categories[domain(id)]:domain(id)!==state.category))return false;
+        const haystack=normalize([this.display(id),id,entry?.name,entry?.original_name,this.deviceNames.get(entry?.device_id)].join(' '));
+        return terms.every(term=>haystack.includes(term));
+      });
+    }
     addRoom(name=this.t('Nuova stanza')){
       this.manualCount=(this.manualCount||0)+1;
       this.model.rooms.push({id:'manual-'+this.manualCount,name,profile:profileOf(name),selected:true,entities:[],temperature:'',humidity:''});
@@ -2944,7 +2962,7 @@ const tr=globalThis.ARGlassI18n.t;
 
       if(!this.roomFilters.has(active.id))this.roomFilters.set(active.id,{
         all:!this.areaIndex.size||active.id.startsWith('manual-'),
-        selectedOnly:active.entities.length>0,query:'',category:''
+        selectedOnly:false,unassigned:false,query:'',category:''
       });
       const state=this.roomFilters.get(active.id);
       const filter=create('input');filter.type='search';filter.placeholder=this.t('Cerca nome o ID entità');filter.setAttribute('aria-label',this.t('Cerca dispositivi'));filter.value=state.query;
@@ -2958,12 +2976,7 @@ const tr=globalThis.ARGlassI18n.t;
       const results=create('p','');results.className='muted';
       const draw=()=>{
         list.replaceChildren();
-        const q=state.query.toLowerCase().trim();
-        const choices=this.ids().filter(id=>
-          (state.all||this.areaIndex.get(id)===active.id||active.entities.includes(id))&&
-          (!state.selectedOnly||active.entities.includes(id))&&
-          (!state.category||(state.category==='other'?!categories[domain(id)]:domain(id)===state.category))&&
-          (!q||(this.display(id)+' '+id).toLowerCase().includes(q)));
+        const choices=this.roomChoices(active,state);
         results.textContent=this.t('{n} entità visualizzate',{n:choices.length});
         const grouped=new Map();
         for(const id of choices){
@@ -2985,7 +2998,7 @@ const tr=globalThis.ARGlassI18n.t;
             });
             row.className='device-option';row.classList.toggle('picked',active.entities.includes(id));
             const name=row.querySelector('span');name.className='device-label';
-            name.append(create('strong',this.display(id)),create('small',id));
+            name.append(create('strong',this.display(id)),create('small',id+' · '+this.areaLabel(id)));
             items.append(row);
           }
           section.append(header,items);list.append(section);
@@ -2997,8 +3010,9 @@ const tr=globalThis.ARGlassI18n.t;
       filter.oninput=()=>{state.query=filter.value;draw();};
       category.onchange=()=>{state.category=category.value;draw();};
       toggles.append(this.check(this.t('Solo selezionati'),state.selectedOnly,v=>{state.selectedOnly=v;draw();}),
-        this.check(this.t('Anche altre aree'),state.all,v=>{state.all=v;draw();}));
-      panel.append(filters,toggles,results,list);main.append(panel);draw();
+        this.check(this.t('Anche altre aree'),state.all,v=>{state.all=v;draw();}),
+        this.check(this.t('Includi dispositivi senza area'),state.unassigned,v=>{state.unassigned=v;draw();}));
+      panel.append(filters,create('p',this.t('La ricerca include tutta la casa. Le entità di altre aree o senza area richiedono una selezione manuale.')),toggles,results,list);main.append(panel);draw();
     }
     renderFeatures(main){
       const f=this.model.features;

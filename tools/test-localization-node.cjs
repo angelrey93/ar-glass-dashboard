@@ -53,6 +53,44 @@ const gather=e=>[e.textContent,...e.children.flatMap(gather)].join(' ');
    ui.step=step;ui.render();const main=gather(ui.element('main'));assert(main.length>10);
    if(step===1){assert(main.includes('Cucina personale'));assert(main.includes(locale.startsWith('it')?'1 selezionati':'1 selected'));}
   }
+  // Room discovery: assigned devices remain selected; global search can find missing entities.
+  const discovery=new Setup();
+  discovery.hass={locale:{language:locale},user:{is_admin:true},states:{
+    'sensor.frigo':{state:'5',attributes:{friendly_name:'Frigo'}},
+    'light.kitchen':{state:'off',attributes:{friendly_name:'Luce cucina'}},
+    'switch.oven':{state:'off',attributes:{friendly_name:'Forno'}},
+    'light.living':{state:'off',attributes:{friendly_name:'Lampada'}},
+    'switch.assigned':{state:'off',attributes:{friendly_name:'Presa cucina'}},
+    'light.hidden':{state:'off',attributes:{friendly_name:'Luce nascosta'}}
+  },callWS:async ({type})=>({
+    'config/area_registry/list':[{area_id:'kitchen',name:'Cucina'},{area_id:'living',name:'Soggiorno'}],
+    'config/entity_registry/list':[
+      {entity_id:'sensor.frigo',area_id:'kitchen'},
+      {entity_id:'light.kitchen'},
+      {entity_id:'switch.oven',device_id:'oven'},
+      {entity_id:'light.living',area_id:'living'},
+      {entity_id:'switch.assigned',device_id:'plug'},
+      {entity_id:'light.hidden',hidden_by:'user'}
+    ],
+    'config/device_registry/list':[{id:'oven',name:'Forno cucina'},{id:'plug',area_id:'kitchen'}],
+    'lovelace/dashboards/list':[]
+  })[type]||[]};
+  await new Promise(r=>setImmediate(r));
+  discovery.step=1;discovery.render();
+  const kitchen=discovery.model.rooms.find(r=>r.id==='kitchen');
+  const filter=discovery.roomFilters.get('kitchen');
+  assert.equal(filter.selectedOnly,false);
+  assert.deepEqual(Array.from(kitchen.entities),['switch.assigned']);
+  const choices=(overrides)=>Array.from(discovery.roomChoices(kitchen,{...filter,...overrides}));
+  assert(choices({}).includes('sensor.frigo'));assert(!choices({}).includes('light.kitchen'));
+  assert.deepEqual(choices({query:'luce cucina'}),['light.kitchen']);
+  assert.deepEqual(choices({query:'forno cucina'}),['switch.oven']);
+  assert.deepEqual(choices({query:'lampada'}),['light.living']);
+  assert(choices({unassigned:true}).includes('switch.oven'));
+  assert(!choices({unassigned:true}).includes('light.hidden'));
+  assert.deepEqual(choices({query:'forno',selectedOnly:true}),[]);
+  assert.deepEqual(choices({query:'forno',category:'light'}),[]);
+  assert.deepEqual(Array.from(kitchen.entities),['switch.assigned']);
   const cfg=Setup.buildConfig(ui.targetModel(),ui.h.states);
   assert.equal(cfg.views[1].title,'Cucina personale');
   assert.equal(cfg.views[1].path,'cucina-personale');
