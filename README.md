@@ -16,7 +16,7 @@ A glass-style, customizable dashboard and card collection for Home Assistant.
 
 ## English
 
-> **Public beta v0.5.1.** Automated simulated checks passed. The complete real-device and multi-household test is pending. Start with a separate test dashboard and non-critical devices. The project is independent and not affiliated with Home Assistant or HACS.
+> **Public beta v0.5.1.** Automated simulated checks passed. The complete real-device and multi-household test is pending. Start with a separate test dashboard and non-critical devices. The project is independent and not affiliated with Home Assistant, its Marketplace or HACS.
 
 ### Features
 
@@ -27,11 +27,26 @@ A glass-style, customizable dashboard and card collection for Home Assistant.
 - No account, subscription, private floor plan or hardcoded household entities required.
 - One JavaScript bundle, no Mushroom, Button Card, Card Mod, Layout Card, ApexCharts or Browser Mod required.
 
-### Install using HACS (custom repository)
+### Install using Home Assistant Marketplace (2026.11 and later)
+
+**Recommended for Home Assistant 2026.11 or newer.** HACS is now built into Home Assistant as Marketplace; do not install the old HACS integration on these versions.
+
+1. Sign in to Home Assistant as an administrator and go to **Settings → Marketplace**. Accept the notice if prompted.
+2. Select **Add from link** and enter `https://github.com/angelrey93/ar-glass-dashboard`.
+3. Connect your GitHub account if prompted, then confirm. Select **Dashboard** if the content type is not detected automatically.
+4. Open AR Glass Dashboard in the Marketplace list, select **Install**, review the offered version and confirm. Adding the link alone does not install the package.
+5. Reload the browser. The Marketplace installs the JavaScript file and registers its dashboard resource when resources are managed through the UI. For resources managed in YAML, follow the install dialog to add the module yourself.
+6. Follow [Guided setup](#guided-setup) to create your dashboard. Installation alone does not create a dashboard or change existing ones.
+
+This project is available as a custom repository, not yet listed in the default Marketplace catalog. GitHub sign-in is required for adding custom repositories, not for using AR Glass Dashboard itself. In the absence of a GitHub release, the Marketplace offers the default branch.
+
+[Official Marketplace guide](https://www.home-assistant.io/integrations/marketplace/#custom-repositories)
+
+### Install using HACS (Home Assistant versions before 2026.11)
 
 1. Open HACS, open the three-dot menu and choose **Custom repositories**.
 2. Add `https://github.com/angelrey93/ar-glass-dashboard` and select **Dashboard**.
-3. Download AR Glass Dashboard and reload Home Assistant in the browser.
+3. Open AR Glass Dashboard, download/install it and reload Home Assistant in the browser.
 4. Verify the JavaScript module resource is registered. HACS manages its resource path; do not register a second manual copy.
 5. Follow the guided setup below.
 
@@ -48,7 +63,7 @@ This is a custom repository, not a listing in the default HACS catalog. See the 
 ### Guided setup
 
 1. Create a separate, empty dashboard in Home Assistant.
-2. Edit it, add a card, and search for **AR Glass Dashboard · Guided setup**. Alternatively paste [setup-dashboard.yaml](setup-dashboard.yaml) into the raw dashboard editor.
+2. Edit it, add a card, and search for **AR Glass Dashboard · Guided setup**. If it is not listed, choose a manual card and enter `type: custom:ar-glass-universal-setup`. Alternatively paste [setup-dashboard.yaml](setup-dashboard.yaml) into the raw dashboard editor. If you are upgrading from Universal or a manual installation, keep only one active Universal/AR Glass Dashboard module resource; do not remove unrelated custom cards.
 3. Choose home name, weather entity (optional), appearance and layout.
 4. Select rooms, assign devices and choose which optional centers to include.
 5. Review the configuration and create the dashboard. An administrator is needed for automatic creation. If the wizard cannot save, copy its generated configuration to a new dashboard using the raw editor.
@@ -56,7 +71,7 @@ This is a custom repository, not a listing in the default HACS catalog. See the 
 
 ### Requirements and dependencies
 
-Only Home Assistant and the AR Glass Dashboard JavaScript module are required for the core dashboard. HACS is optional (recommended for installation). The basic cards do not require any additional custom-card libraries. Devices must already be integrated in Home Assistant. The optional audio intercom is the exception: it requires a compatible WebRTC Camera/go2rtc setup and the necessary browser permissions.
+Only Home Assistant and the AR Glass Dashboard JavaScript module are required for the core dashboard. Marketplace (Home Assistant 2026.11+) or HACS (older versions) is recommended for installation; manual installation remains available. The basic cards do not require any additional custom-card libraries. Devices must already be integrated in Home Assistant. The optional audio intercom is the exception: it requires a compatible WebRTC Camera/go2rtc setup and the necessary browser permissions.
 
 ### Privacy and user data
 
@@ -79,7 +94,7 @@ See [beta test checklist](docs/BETA-TEST.md), [changelog](CHANGELOG.md), and [se
 
 ## Italiano
 
-> **Beta pubblica v0.5.1.** I controlli automatici simulati sono riusciti. Il collaudo completo su dispositivi reali e abitazioni diverse è ancora da effettuare. Inizia con una dashboard di prova separata e dispositivi non critici. Progetto indipendente, non affiliato a Home Assistant o HACS.
+> **Beta pubblica v0.5.1.** I controlli automatici simulati sono riusciti. Il collaudo completo su dispositivi reali e abitazioni diverse è ancora da effettuare. Inizia con una dashboard di prova separata e dispositivi non critici. Progetto indipendente, non affiliato a Home Assistant, al suo Marketplace o a HACS.
 
 ### Funzioni
 
@@ -90,15 +105,30 @@ See [beta test checklist](docs/BETA-TEST.md), [changelog](CHANGELOG.md), and [se
 - Nessun account esterno, abbonamento, planimetria privata o entità fissa richiesta.
 - Un solo file JavaScript: non richiede Mushroom, Button Card, Card Mod, Layout Card, ApexCharts o Browser Mod.
 
-### Installazione tramite HACS (repository personalizzato)
+### Installazione tramite Marketplace (Home Assistant 2026.11 e successive)
+
+**Metodo consigliato per Home Assistant 2026.11 o successivo.** HACS è ora integrato in Home Assistant come Marketplace: non installare la vecchia integrazione HACS su queste versioni.
+
+1. Accedi a Home Assistant come amministratore e apri **Impostazioni → Marketplace**. Accetta l'avviso se richiesto.
+2. Seleziona **Aggiungi da link** e inserisci `https://github.com/angelrey93/ar-glass-dashboard`.
+3. Collega il tuo account GitHub se richiesto, quindi conferma. Se il tipo di contenuto non viene riconosciuto automaticamente, seleziona **Dashboard**.
+4. Apri AR Glass Dashboard dall'elenco del Marketplace, premi **Installa**, controlla la versione proposta e conferma. Aggiungere il link non significa aver installato il pacchetto.
+5. Ricarica il browser. Il Marketplace installa il file JavaScript e registra la risorsa della dashboard quando le risorse sono gestite dall'interfaccia. Se sono gestite tramite YAML, segui le indicazioni della finestra di installazione per aggiungere il modulo.
+6. Segui la [Configurazione guidata](#configurazione-guidata) per creare la dashboard. L'installazione da sola non crea una dashboard né modifica quelle esistenti.
+
+Il progetto è disponibile come repository personalizzato, non ancora nel catalogo predefinito del Marketplace. Il collegamento GitHub serve per aggiungere repository personalizzati, non per utilizzare AR Glass Dashboard. In assenza di una release GitHub, il Marketplace propone il ramo predefinito.
+
+[Guida ufficiale del Marketplace](https://www.home-assistant.io/integrations/marketplace/#custom-repositories)
+
+### Installazione tramite HACS (versioni di Home Assistant precedenti alla 2026.11)
 
 1. Apri HACS, menu con tre puntini, **Repository personalizzati**.
 2. Inserisci `https://github.com/angelrey93/ar-glass-dashboard` e seleziona **Dashboard**.
-3. Scarica AR Glass Dashboard e ricarica Home Assistant.
+3. Apri AR Glass Dashboard, scaricala/installala e ricarica Home Assistant.
 4. Verifica che la risorsa JavaScript sia registrata da HACS. Non aggiungere una seconda copia manuale.
 5. Segui la configurazione guidata.
 
-Il progetto è predisposto come repository personalizzato; non è ancora presente nel catalogo HACS predefinito. [Guida ufficiale](https://hacs.dev/docs/faq/custom_repositories/).
+Il progetto è predisposto come repository personalizzato; non è ancora presente nel catalogo HACS predefinito. [Guida ufficiale HACS](https://hacs.dev/docs/faq/custom_repositories/).
 
 ### Installazione manuale
 
@@ -111,7 +141,7 @@ Il progetto è predisposto come repository personalizzato; non è ancora present
 ### Configurazione guidata
 
 1. Crea una dashboard vuota separata.
-2. In modifica aggiungi una card e cerca **AR Glass Dashboard · Configurazione guidata**. In alternativa incolla [setup-dashboard.yaml](setup-dashboard.yaml) nell'editor grezzo della dashboard.
+2. In modifica aggiungi una card e cerca **AR Glass Dashboard · Configurazione guidata**. Se non compare, scegli una scheda manuale e inserisci `type: custom:ar-glass-universal-setup`. In alternativa incolla [setup-dashboard.yaml](setup-dashboard.yaml) nell'editor grezzo della dashboard. Se aggiorni da Universal o da un'installazione manuale, mantieni una sola risorsa attiva del modulo Universal/AR Glass Dashboard; non rimuovere le altre custom card.
 3. Imposta nome, meteo (facoltativo), aspetto e layout.
 4. Seleziona stanze, dispositivi e centri opzionali.
 5. Controlla il riepilogo e completa la creazione. La procedura automatica richiede un amministratore. Se il salvataggio fallisce, copia la configurazione proposta in una nuova dashboard.
@@ -119,7 +149,7 @@ Il progetto è predisposto come repository personalizzato; non è ancora present
 
 ### Requisiti e dipendenze
 
-Per la dashboard base servono soltanto Home Assistant e il modulo JavaScript di AR Glass Dashboard. HACS è facoltativo (consigliato per l'installazione). Non occorrono altre custom card. I dispositivi devono già essere integrati in Home Assistant. Fa eccezione il citofono audio facoltativo, che richiede WebRTC Camera/go2rtc compatibili e le relative autorizzazioni del browser.
+Per la dashboard base servono soltanto Home Assistant e il modulo JavaScript di AR Glass Dashboard. Si consiglia il Marketplace (Home Assistant 2026.11+) oppure HACS (versioni precedenti); resta disponibile l'installazione manuale. Non occorrono altre custom card. I dispositivi devono già essere integrati in Home Assistant. Fa eccezione il citofono audio facoltativo, che richiede WebRTC Camera/go2rtc compatibili e le relative autorizzazioni del browser.
 
 ### Privacy e dati utente
 
