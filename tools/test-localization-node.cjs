@@ -82,7 +82,7 @@ const gather=e=>[e.textContent,...e.children.flatMap(gather)].join(' ');
   assert.equal(filter.selectedOnly,false);
   assert.deepEqual(Array.from(kitchen.entities),['switch.assigned']);
   const choices=(overrides)=>Array.from(discovery.roomChoices(kitchen,{...filter,...overrides}));
-  assert(choices({}).includes('sensor.frigo'));assert(!choices({}).includes('light.kitchen'));
+  assert(!choices({}).includes('sensor.frigo'));assert(choices({technical:true}).includes('sensor.frigo'));assert(choices({query:'frigo'}).includes('sensor.frigo'));assert(!choices({}).includes('light.kitchen'));
   assert.deepEqual(choices({query:'luce cucina'}),['light.kitchen']);
   assert.deepEqual(choices({query:'forno cucina'}),['switch.oven']);
   assert.deepEqual(choices({query:'lampada'}),['light.living']);
@@ -91,6 +91,36 @@ const gather=e=>[e.textContent,...e.children.flatMap(gather)].join(' ');
   assert.deepEqual(choices({query:'forno',selectedOnly:true}),[]);
   assert.deepEqual(choices({query:'forno',category:'light'}),[]);
   assert.deepEqual(Array.from(kitchen.entities),['switch.assigned']);
+  // Guided energy discovery: units, period, search and multiple device selections.
+  Object.assign(discovery.h.states,{
+    'sensor.demo_total_day':{state:'3',attributes:{unit_of_measurement:'kWh'}},
+    'sensor.demo_fridge_day':{state:'1',attributes:{unit_of_measurement:'Wh'}},
+    'sensor.demo_oven_day':{state:'2',attributes:{unit_of_measurement:'kWh'}},
+    'sensor.demo_total_month':{state:'10',attributes:{unit_of_measurement:'kWh'}},
+    'sensor.demo_tv_month':{state:'3',attributes:{unit_of_measurement:'EUR'}},
+    'sensor.demo_watts':{state:'25',attributes:{unit_of_measurement:'W'}},
+    'sensor.demo_meter':{state:'400',attributes:{unit_of_measurement:'kWh',state_class:'total_increasing'}}
+  });
+  const ec=(period,kind,filter={},selected=[],device=false)=>Array.from(discovery.energyCandidates(period,kind,filter,selected,device),x=>x.id);
+  assert.deepEqual(ec('giorno','energy'),['sensor.demo_total_day']);
+  assert.deepEqual(ec('mese','cost',{},[],true),['sensor.demo_tv_month']);
+  assert.deepEqual(ec('giorno','both',{},[],true),['sensor.demo_fridge_day','sensor.demo_oven_day']);
+  assert.deepEqual(ec('giorno','energy',{query:'meter'}),['sensor.demo_meter']);
+  assert.deepEqual(ec('history','history'),['sensor.demo_meter']);
+  assert.deepEqual(ec('power','power',{all:true}),['sensor.demo_watts']);
+  assert.deepEqual(ec('giorno','energy',{query:'oven'},['sensor.demo_total_day']),['sensor.demo_total_day','sensor.demo_oven_day']);
+  assert.equal(discovery.model.energyDayKwh,undefined);
+  discovery.model.features.energy=true;discovery.step=2;discovery.render();
+  assert(gather(discovery.element('main')).includes(locale.startsWith('it')?'Configura i sensori energetici':'Configure energy sensors'));
+  discovery.model.energyDayKwh='sensor.demo_total_day';
+  assert(!ec('giorno','both',{all:true},[],true).includes('sensor.demo_total_day'));
+  discovery.model.energyDeviceDay=['sensor.demo_fridge_day','sensor.demo_oven_day','sensor.demo_fridge_day','light.demo'];
+  discovery.model.energyDeviceMonth=['sensor.demo_tv_month'];
+  const dc=Setup.buildConfig(discovery.targetModel(),discovery.h.states);
+  const energyCard=dc.views.find(v=>v.path==='energia').sections.flatMap(s=>s.cards).find(c=>c.type==='custom:ar-glass-universal-energy');
+  assert.deepEqual(Array.from(energyCard.device_giorno_entities),['sensor.demo_fridge_day','sensor.demo_oven_day']);
+  assert.deepEqual(Array.from(energyCard.device_mese_entities),['sensor.demo_tv_month']);
+  assert.equal(energyCard.giorno_kwh,'sensor.demo_total_day');
   const cfg=Setup.buildConfig(ui.targetModel(),ui.h.states);
   assert.equal(cfg.views[1].title,'Cucina personale');
   assert.equal(cfg.views[1].path,'cucina-personale');

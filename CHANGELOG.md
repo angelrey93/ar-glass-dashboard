@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.6.1 — guided discovery / riconoscimento guidato (public beta)
+- Room discovery prioritizes useful controls and ambient sensors, hides diagnostic/configuration entities by default, groups by physical device and keeps global search, categories and advanced visibility.
+- Energy wizard: period tabs, unit-compatible candidates, search by device/name/area, suggested totals and multiple explicitly selected per-device sensors for each period and power. No automatic energy assignments or derived totals.
+- Added simulated discovery, filtering and generated-configuration coverage in Italian and English.
+
 ## v0.6.0 — energy center / centro energia (public beta)
 - Dedicated read-only, responsive Glass energy center with day/month summary, day/week/month/year selection, optional instantaneous power and per-device energy/cost/power groups.
 - Optional Recorder interval statistics from a configured cumulative energy meter, with missing values and errors shown explicitly; no invented consumption or estimated cost.

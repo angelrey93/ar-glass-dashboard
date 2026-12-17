@@ -32,7 +32,7 @@ Anteprime illustrative basate sul design della dashboard, con entità e valori f
 
 ## English
 
-> **Public beta v0.6.0.** Automated simulated checks passed. The complete real-device and multi-household test is pending. Start with a separate test dashboard and non-critical devices. The project is independent and not affiliated with Home Assistant, its Marketplace or HACS.
+> **Public beta v0.6.1.** Automated simulated checks passed. The complete real-device and multi-household test is pending. Start with a separate test dashboard and non-critical devices. The project is independent and not affiliated with Home Assistant, its Marketplace or HACS.
 
 ### Features
 
@@ -73,7 +73,7 @@ This is a custom repository, not a listing in the default HACS catalog. See the 
 1. Download `ar-glass-dashboard.js` from the repository.
 2. Copy it to `/config/www/ar-glass-dashboard/ar-glass-dashboard.js` on Home Assistant (create the directory if needed).
 3. Open **Settings → Dashboards → Resources** (enable advanced mode in your profile if necessary).
-4. Add `/local/ar-glass-dashboard/ar-glass-dashboard.js?v=0.6.0` as a **JavaScript module**. Reload the browser.
+4. Add `/local/ar-glass-dashboard/ar-glass-dashboard.js?v=0.6.1` as a **JavaScript module**. Reload the browser.
 5. Update an older Universal installation by replacing its existing resource rather than loading both bundles. Existing card IDs remain compatible.
 
 ### Guided setup
@@ -102,7 +102,7 @@ Only Home Assistant and the AR Glass Dashboard JavaScript module are required fo
 ### Compatibility and safety
 
 - Requires Home Assistant with Sections dashboards and Lovelace resources. No minimum version is claimed until real installations are tested.
-- The dedicated energy center accepts existing period energy/cost sensors, optional total power and a cumulative energy meter for Recorder statistics. Per-device sensors are selected explicitly in the card editor. See [Energy center configuration and migration](docs/ENERGY.md). Floor plan images are provided by you; upload them to your own `www` directory.
+- The dedicated energy center accepts existing period energy/cost sensors, optional total power and a cumulative energy meter for Recorder statistics. The wizard filters by period and unit, suggests candidates and supports multiple per-device sensors; selections can also be edited later. See [Energy center configuration and migration](docs/ENERGY.md). Floor plan images are provided by you; upload them to your own `www` directory.
 - Intercom audio requires a compatible configured WebRTC/go2rtc integration with browser permissions and HTTPS. Vendor-specific features need compatible entities; test basic controls first.
 - Security actions need compatible alarm entities. PIN entry is delegated to Home Assistant; do not use the beta as the sole security interface.
 - Test heating, opening controls and appliance switches carefully. Test with monitoring only before enabling device commands. Back up the dashboard; never install on a primary control panel without validating first.
@@ -111,7 +111,7 @@ See [beta test checklist](docs/BETA-TEST.md), [changelog](CHANGELOG.md), and [se
 
 ## Italiano
 
-> **Beta pubblica v0.6.0.** I controlli automatici simulati sono riusciti. Il collaudo completo su dispositivi reali e abitazioni diverse è ancora da effettuare. Inizia con una dashboard di prova separata e dispositivi non critici. Progetto indipendente, non affiliato a Home Assistant, al suo Marketplace o a HACS.
+> **Beta pubblica v0.6.1.** I controlli automatici simulati sono riusciti. Il collaudo completo su dispositivi reali e abitazioni diverse è ancora da effettuare. Inizia con una dashboard di prova separata e dispositivi non critici. Progetto indipendente, non affiliato a Home Assistant, al suo Marketplace o a HACS.
 
 ### Funzioni
 
@@ -152,7 +152,7 @@ Il progetto è predisposto come repository personalizzato; non è ancora present
 1. Scarica `ar-glass-dashboard.js` dal repository.
 2. Copialo in `/config/www/ar-glass-dashboard/ar-glass-dashboard.js` (crea la cartella se mancante).
 3. In Home Assistant apri **Impostazioni → Dashboard → Risorse** (se necessario abilita la modalità avanzata nel profilo).
-4. Aggiungi `/local/ar-glass-dashboard/ar-glass-dashboard.js?v=0.6.0` come **Modulo JavaScript**. Ricarica il browser.
+4. Aggiungi `/local/ar-glass-dashboard/ar-glass-dashboard.js?v=0.6.1` come **Modulo JavaScript**. Ricarica il browser.
 5. Se possiedi una precedente installazione Universal, sostituisci la risorsa esistente. Gli ID tecnici delle card rimangono compatibili.
 
 ### Configurazione guidata
@@ -160,7 +160,7 @@ Il progetto è predisposto come repository personalizzato; non è ancora present
 1. Crea una dashboard vuota separata.
 2. In modifica aggiungi una card e cerca **AR Glass Dashboard · Configurazione guidata**. Se non compare, scegli una scheda manuale e inserisci `type: custom:ar-glass-universal-setup`. In alternativa incolla [setup-dashboard.yaml](setup-dashboard.yaml) nell'editor grezzo della dashboard. Se aggiorni da Universal o da un'installazione manuale, mantieni una sola risorsa attiva del modulo Universal/AR Glass Dashboard; non rimuovere le altre custom card.
 3. Imposta nome, meteo (facoltativo), aspetto e layout.
-4. Seleziona stanze, dispositivi e centri opzionali.
+4. Seleziona stanze, dispositivi e centri opzionali. Le entità sono raggruppate per dispositivo fisico; ricerca, categorie e opzione «Mostra entità avanzate» permettono di trovare anche quelle tecniche. In Energia scegli il periodo, i totali e più sensori per dispositivo.
 5. Controlla il riepilogo e completa la creazione. La procedura automatica richiede un amministratore. Se il salvataggio fallisce, copia la configurazione proposta in una nuova dashboard.
 6. Nella fase Stanze, cerca per nome del dispositivo o dell'entità in tutta la casa, anche senza area. Verifica l'area indicata; vengono preselezionati soltanto i comandi assegnati alla stanza.
 7. Tocca una stanza per aprirne la pagina e modifica le singole card per cambiare le entità.
@@ -181,7 +181,7 @@ Per la dashboard base servono soltanto Home Assistant e il modulo JavaScript di 
 ### Compatibilità e sicurezza
 
 - Richiede Home Assistant con dashboard a sezioni e risorse Lovelace. La versione minima non è ancora certificata.
-- Il nuovo centro energia usa sensori di consumo/costo per periodo, potenza totale facoltativa e un contatore cumulativo per le statistiche Recorder. I sensori dei singoli dispositivi si scelgono nell'editor. [Configurazione e migrazione del centro energia](docs/ENERGY.md). Le immagini della planimetria sono fornite dall'utente nella propria cartella `www`.
+- Il nuovo centro energia usa sensori di consumo/costo per periodo, potenza totale facoltativa e un contatore cumulativo per le statistiche Recorder. Il wizard filtra per periodo e unità, suggerisce i sensori e permette la selezione multipla per dispositivo; le scelte si possono modificare anche nell’editor. [Configurazione e migrazione del centro energia](docs/ENERGY.md). Le immagini della planimetria sono fornite dall'utente nella propria cartella `www`.
 - Citofono audio: integrazione WebRTC/go2rtc compatibile, HTTPS e permessi del browser. Le funzioni specifiche dei produttori richiedono entità compatibili; prima provare i controlli base.
 - PIN e disarmo restano gestiti dal pannello nativo di Home Assistant. Non usare la beta come unica interfaccia di sicurezza.
 - Prima verificare la sola visualizzazione e poi i comandi, soprattutto per riscaldamento, aperture e prese. Conservare un backup e non sostituire la dashboard operativa senza collaudo.

@@ -2642,6 +2642,28 @@ const tr=globalThis.ARGlassI18n.t;
   "Planimetria": "Floor plan",
   "Costo oggi": "Cost today",
   "Centro energia": "Energy center",
+  "Mostra entità avanzate": "Show advanced entities",
+  "Principali dispositivi e sensori ambientali. Cerca o apri le categorie per vedere anche le entità tecniche.": "Main devices and environmental sensors. Search or choose categories to find technical entities too.",
+  "Configura i sensori energetici": "Configure energy sensors",
+  "Totali della casa": "Home totals",
+  "Consumi dei singoli dispositivi": "Individual device consumption",
+  "Scegli un solo sensore totale per ogni unità. Seleziona più sensori per il dettaglio dei dispositivi.": "Choose one total sensor per unit. Select multiple sensors for device details.",
+  "I suggerimenti si basano su nome, periodo e unità: verifica sempre il significato prima di selezionare.": "Suggestions use name, period and unit; always verify the meaning before selecting.",
+  "Oggi": "Today",
+  "Settimana": "Week",
+  "Mese": "Month",
+  "Anno": "Year",
+  "Potenza": "Power",
+  "Storico": "History",
+  "Mostra tutti i sensori compatibili": "Show all compatible sensors",
+  "Sensori suggeriti": "Suggested sensors",
+  "Altri sensori compatibili": "Other compatible sensors",
+  "Nessun suggerimento. Cerca per nome o mostra tutti i sensori compatibili.": "No suggestions. Search by name or show all compatible sensors.",
+  "Risultati limitati ai primi 100; usa la ricerca per restringere l’elenco.": "Showing the first 100 results; use search to narrow the list.",
+  "Sensori per dispositivo: {n}": "Per-device sensors: {n}",
+  "Limite: 100 sensori per gruppo.": "Limit: 100 sensors per group.",
+  "Cerca sensore, dispositivo o area": "Search sensor, device or area",
+  "Seleziona un contatore cumulativo per Recorder; i valori giornalieri o mensili sono meno adatti.": "Select a cumulative meter for Recorder; daily or monthly values are less suitable.",
   "Potenza totale (W/kW)": "Total power (W/kW)",
   "Contatore cumulativo per lo storico (facoltativo)": "Cumulative meter for history (optional)",
   "Consumo settimana (kWh)": "Weekly energy (kWh)",
@@ -2775,6 +2797,7 @@ const tr=globalThis.ARGlassI18n.t;
       }
       const card={type:prefix+'energy',name:t('Centro energia'),grid_options:{columns:'full',rows:'auto'}};
       for(const [key,id] of [['giorno_eur',model.energyDay],['mese_eur',model.energyMonth],['giorno_kwh',model.energyDayKwh],['mese_kwh',model.energyMonthKwh],['settimana_kwh',model.energyWeekKwh],['settimana_eur',model.energyWeek],['anno_kwh',model.energyYearKwh],['anno_eur',model.energyYear],['power_entity',model.energyPower],['history_entity',model.energyHistory]])if(typeof id==='string'&&/^sensor\.[a-z0-9_]+$/.test(id))card[key]=id;
+      for(const [key,value] of [['device_giorno_entities',model.energyDeviceDay],['device_settimana_entities',model.energyDeviceWeek],['device_mese_entities',model.energyDeviceMonth],['device_anno_entities',model.energyDeviceYear],['device_power_entities',model.energyDevicePower]]){const ids=sensorList(value);if(ids.length)card[key]=ids;}
       pages.push(view(t('Energia'),'energia',[grid([card],2)]));
     }
     if(f.floorplan)extras.push({type:prefix+'floorplan',image:'',markers:[]});
@@ -2820,6 +2843,17 @@ const tr=globalThis.ARGlassI18n.t;
     return content.length===1&&content[0].type===prefix+'setup';
   }
   const controls=new Set(['light','cover','climate','switch','fan','media_player','vacuum','input_boolean']);
+  const energyModes=[
+    {key:'giorno',label:'Oggi',totals:[['energyDayKwh','Energia oggi (kWh)','energy'],['energyDay','Costo oggi','cost']],devices:'energyDeviceDay'},
+    {key:'settimana',label:'Settimana',totals:[['energyWeekKwh','Consumo settimana (kWh)','energy'],['energyWeek','Costo settimana (EUR)','cost']],devices:'energyDeviceWeek'},
+    {key:'mese',label:'Mese',totals:[['energyMonthKwh','Energia mese (kWh)','energy'],['energyMonth','Costo mese (EUR)','cost']],devices:'energyDeviceMonth'},
+    {key:'anno',label:'Anno',totals:[['energyYearKwh','Consumo anno (kWh)','energy'],['energyYear','Costo anno (EUR)','cost']],devices:'energyDeviceYear'},
+    {key:'power',label:'Potenza',totals:[['energyPower','Potenza totale (W/kW)','power']],devices:'energyDevicePower'},
+    {key:'history',label:'Storico',totals:[['energyHistory','Contatore cumulativo per lo storico (facoltativo)','history']]}
+  ];
+  const normalize=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+  const periodPatterns={giorno:/\b(?:giorno|giornalier[oa]|oggi|daily|day|today)\b/,settimana:/\b(?:settimana|settimanale|weekly|week)\b/,mese:/\b(?:mese|mensile|monthly|month)\b/,anno:/\b(?:anno|annuale|yearly|year|annual)\b/};
+  const sensorList=v=>Array.isArray(v)?[...new Set(v.filter(x=>typeof x==='string'&&/^sensor\.[a-z0-9_]+$/.test(x)))].slice(0,100):[];
   const categories={
     light:'Illuminazione',cover:'Tapparelle e tende',climate:'Climatizzazione e riscaldamento',
     switch:'Prese e interruttori',input_boolean:'Interruttori virtuali',fan:'Ventilazione',
@@ -2839,7 +2873,7 @@ const tr=globalThis.ARGlassI18n.t;
       super();this.attachShadow({mode:'open'});
       this.step=0;
       this.model={name:'La mia Smart Home',path:'ar-glass-casa',destination:'new',layout:'balanced',glass:'classic',homeAccent:'#7dd3fc',rooms:[],features:{air:false,energy:false,floorplan:false,battery:true,robot:false,security:false}};
-      this.catalog=new Map();this.areaIndex=new Map();this.areaNames=new Map();this.deviceNames=new Map();this.roomFilters=new Map();
+      this.catalog=new Map();this.areaIndex=new Map();this.areaNames=new Map();this.deviceNames=new Map();this.roomFilters=new Map();this.energyTab='giorno';this.energyFilters=new Map();
       this.shadowRoot.innerHTML=`<style>
       :host{display:block;min-width:0;color:#f1f5f9}*{box-sizing:border-box}ha-card{background:linear-gradient(145deg,#293e55,#17283c 85%);color:#f1f5f9;border:1px solid #dbeafe35;border-radius:22px;padding:18px;backdrop-filter:blur(8px);box-shadow:0 6px 20px #0003}
       h2,h3,p{margin:0 0 10px}h2{font-size:22px}h3{font-size:16px}p,.muted{font-size:13px;color:#b4c3d6;line-height:1.5}.steps{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.step{flex:1;min-width:90px;padding:9px 6px;border-radius:12px;background:#ffffff0c;color:#b4c3d6;text-align:center;font-size:12px}.step.current{background:#7dd3fc27;color:#e7f7ff;border:1px solid #7dd3fc66}
@@ -2914,10 +2948,10 @@ const tr=globalThis.ARGlassI18n.t;
         this.areaIndex=new Map(entities.map(e=>[e.entity_id,e.area_id||dev.get(e.device_id)||'']));
         for(const area of areas){
           const eligible=this.ids().filter(id=>this.areaIndex.get(id)===area.area_id);
-          const suggested=eligible.filter(id=>controls.has(domain(id)));
+          const suggested=eligible.filter(id=>controls.has(domain(id))&&this.roomRecommended(id));
           this.model.rooms.push({id:area.area_id,name:area.name,profile:profileOf(area.name),icon:area.icon||'',selected:suggested.length>0,entities:suggested,
             temperature:this.suggestTemperature(eligible),
-            humidity:eligible.find(id=>this.h.states[id]?.attributes?.device_class==='humidity')||''});
+            humidity:eligible.filter(id=>this.roomRecommended(id)&&this.h.states[id]?.attributes?.device_class==='humidity').length===1?eligible.find(id=>this.roomRecommended(id)&&this.h.states[id]?.attributes?.device_class==='humidity'):''});
         }
       }catch{this.discoveryFailed=true;}
       this.ready=true;
@@ -2925,7 +2959,7 @@ const tr=globalThis.ARGlassI18n.t;
       this.render();
     }
     suggestTemperature(ids){
-      const ambient=ids.filter(id=>this.h.states[id]?.attributes?.device_class==='temperature'&&
+      const ambient=ids.filter(id=>this.roomRecommended(id)&&this.h.states[id]?.attributes?.device_class==='temperature'&&
         !/fridge|freezer|refrigerator|frigorifer|congelat|freez|forno|oven|compressor|cpu|ssd|battery|batteria/i.test(this.display(id)+' '+id));
       return ambient.length===1?ambient[0]:'';
     }
@@ -2934,16 +2968,25 @@ const tr=globalThis.ARGlassI18n.t;
     }
     display(id){return this.h?.states?.[id]?.attributes?.friendly_name||id;}
     areaLabel(id){const area=this.areaIndex.get(id);return area?(this.areaNames.get(area)||area):this.t('Senza area');}
+    searchText(id,area=true){
+      const e=this.catalog.get(id);return normalize([this.display(id),id,e?.name,e?.original_name,this.deviceNames.get(e?.device_id),...(area?[this.areaLabel(id)]:[])].join(' '));
+    }
+    roomRecommended(id){
+      const d=domain(id),e=this.catalog.get(id),a=this.h?.states?.[id]?.attributes||{};
+      if(e?.entity_category==='diagnostic'||e?.entity_category==='config')return false;
+      if(controls.has(d)||['camera','alarm_control_panel','lock'].includes(d))return true;
+      if(d==='sensor')return ['temperature','humidity','illuminance','pm25','pm10','carbon_dioxide','volatile_organic_compounds','aqi'].includes(a.device_class)&&!/fridge|freezer|refrigerator|frigorifer|congelat|forno|oven|compressor|cpu|ssd|battery|batteria/i.test(this.display(id)+' '+id);
+      return d==='binary_sensor'&&['door','window','opening','motion','occupancy','presence','smoke','moisture','gas'].includes(a.device_class);
+    }
     roomChoices(room,state){
-      const normalize=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[_.-]+/g,' ');
-      const terms=normalize(state.query).trim().split(/\s+/).filter(Boolean);
+      const terms=normalize(state.query).split(/\s+/).filter(Boolean);
       return this.ids().filter(id=>{
-        const selected=room.entities.includes(id),area=this.areaIndex.get(id),entry=this.catalog.get(id);
+        const selected=room.entities.includes(id),area=this.areaIndex.get(id);
         if(!(selected||state.all||area===room.id||terms.length||(state.unassigned&&!area)))return false;
         if(state.selectedOnly&&!selected)return false;
         if(state.category&&(state.category==='other'?categories[domain(id)]:domain(id)!==state.category))return false;
-        const haystack=normalize([this.display(id),id,entry?.name,entry?.original_name,this.deviceNames.get(entry?.device_id)].join(' '));
-        return terms.every(term=>haystack.includes(term));
+        if(!selected&&!state.technical&&!state.category&&!terms.length&&!this.roomRecommended(id))return false;
+        return terms.every(term=>this.searchText(id).includes(term));
       });
     }
     addRoom(name=this.t('Nuova stanza')){
@@ -3098,7 +3141,7 @@ const tr=globalThis.ARGlassI18n.t;
 
       if(!this.roomFilters.has(active.id))this.roomFilters.set(active.id,{
         all:!this.areaIndex.size||active.id.startsWith('manual-'),
-        selectedOnly:false,unassigned:false,query:'',category:''
+        selectedOnly:false,unassigned:false,technical:false,query:'',category:''
       });
       const state=this.roomFilters.get(active.id);
       const filter=create('input');filter.type='search';filter.placeholder=this.t('Cerca nome o ID entità');filter.setAttribute('aria-label',this.t('Cerca dispositivi'));filter.value=state.query;
@@ -3116,13 +3159,15 @@ const tr=globalThis.ARGlassI18n.t;
         results.textContent=this.t('{n} entità visualizzate',{n:choices.length});
         const grouped=new Map();
         for(const id of choices){
-          const group=this.t(categories[domain(id)]||'Altri dispositivi');
-          if(!grouped.has(group))grouped.set(group,[]);
-          grouped.get(group).push(id);
+          const device=this.catalog.get(id)?.device_id,deviceName=this.deviceNames.get(device);
+          const title=deviceName||this.t(categories[domain(id)]||'Altri dispositivi');
+          const key=deviceName?'device:'+device:'category:'+domain(id);
+          if(!grouped.has(key))grouped.set(key,{title,ids:[]});
+          grouped.get(key).ids.push(id);
         }
-        for(const [group,ids] of grouped){
+        for(const {title,ids} of grouped.values()){
           const section=create('section');section.className='device-group';
-          const header=create('div');header.className='device-group-title';header.append(create('strong',group),create('span',String(ids.length)));
+          const header=create('div');header.className='device-group-title';header.append(create('strong',title),create('span',String(ids.length)));
           const items=create('div');items.className='device-grid';
           for(const id of ids){
             const row=this.check('',active.entities.includes(id),checked=>{
@@ -3147,8 +3192,93 @@ const tr=globalThis.ARGlassI18n.t;
       category.onchange=()=>{state.category=category.value;draw();};
       toggles.append(this.check(this.t('Solo selezionati'),state.selectedOnly,v=>{state.selectedOnly=v;draw();}),
         this.check(this.t('Anche altre aree'),state.all,v=>{state.all=v;draw();}),
-        this.check(this.t('Includi dispositivi senza area'),state.unassigned,v=>{state.unassigned=v;draw();}));
-      panel.append(filters,create('p',this.t('La ricerca include tutta la casa. Le entità di altre aree o senza area richiedono una selezione manuale.')),toggles,results,list);main.append(panel);draw();
+        this.check(this.t('Includi dispositivi senza area'),state.unassigned,v=>{state.unassigned=v;draw();}),
+        this.check(this.t('Mostra entità avanzate'),state.technical,v=>{state.technical=v;draw();}));
+      panel.append(filters,create('p',this.t('Principali dispositivi e sensori ambientali. Cerca o apri le categorie per vedere anche le entità tecniche.')),create('p',this.t('La ricerca include tutta la casa. Le entità di altre aree o senza area richiedono una selezione manuale.')),toggles,results,list);main.append(panel);draw();
+    }
+    energyCandidates(mode,kind,state={},selected=[],device=false){
+      const terms=normalize(state.query).split(/\s+/).filter(Boolean);
+      const knownTotals=new Set(energyModes.flatMap(m=>m.totals.map(([key])=>this.model[key])).filter(Boolean));
+      const picked=new Set(selected);
+      const output=[];
+      for(const id of this.ids()){
+        if(domain(id)!=='sensor')continue;
+        const a=this.h?.states?.[id]?.attributes||{},unit=String(a.unit_of_measurement||'').trim();
+        const isEnergy=['Wh','kWh','MWh'].includes(unit),isCost=['EUR','€'].includes(unit),isPower=['W','kW'].includes(unit);
+        const compatible=kind==='energy'?isEnergy:kind==='cost'?isCost:kind==='power'?isPower:kind==='history'?isEnergy&&['total','total_increasing'].includes(a.state_class):isEnergy||isCost;
+        if(!compatible&&!picked.has(id))continue;
+        if(device&&knownTotals.has(id)&&!picked.has(id))continue;
+        const e=this.catalog.get(id),name=normalize([id,this.display(id),e?.name,e?.original_name].join(' '));
+        const total=/\b(?:totale|total|household|whole home|entire home|casa|domestic[oa])\b/.test(name);
+        const period=periodPatterns[mode],matched=period?.test(name);
+        const suggested=compatible&&(kind==='history'?!Object.values(periodPatterns).some(p=>p.test(name)):mode==='power'?(device?!total:total):matched&&(device?!total:total));
+        if(!picked.has(id)&&(!state.all&&!terms.length&&!suggested||!terms.every(term=>this.searchText(id).includes(term))))continue;
+        output.push({id,unit,suggested:!!suggested});
+      }
+      for(const id of picked)if(!output.some(x=>x.id===id))output.push({id,unit:this.h?.states?.[id]?.attributes?.unit_of_measurement||'',suggested:false});
+      return output.sort((a,b)=>Number(picked.has(b.id))-Number(picked.has(a.id))||Number(b.suggested)-Number(a.suggested)||this.display(a.id).localeCompare(this.display(b.id),this.model.language||'it'));
+    }
+    renderEnergy(main){
+      const panel=create('div');panel.className='room-panel spaced';
+      panel.append(create('h3',this.t('Configura i sensori energetici')),create('p',this.t('Scegli un solo sensore totale per ogni unità. Seleziona più sensori per il dettaglio dei dispositivi.')),create('p',this.t('I suggerimenti si basano su nome, periodo e unità: verifica sempre il significato prima di selezionare.')));
+      const tabs=create('div');tabs.className='energy-tabs fields';
+      tabs.style.gridTemplateColumns='repeat(auto-fit,minmax(min(100%,95px),1fr))';
+      for(const m of energyModes){const b=this.button(this.t(m.label),()=>{this.energyTab=m.key;this.render();},this.energyTab===m.key);b.setAttribute('aria-pressed',String(this.energyTab===m.key));tabs.append(b);}
+      panel.append(tabs);
+      const mode=energyModes.find(m=>m.key===this.energyTab)||energyModes[0];
+      if(!this.energyFilters.has(mode.key))this.energyFilters.set(mode.key,{query:'',all:false});
+      const filters=this.energyFilters.get(mode.key);
+      const body=create('div');body.className='spaced';
+      const labelFor=x=>[this.display(x.id),[this.h?.states?.[x.id]?.state,x.unit].filter(Boolean).join(' '),this.areaLabel(x.id),x.id].filter(Boolean).join(' · ');
+      const draw=()=>{
+        body.replaceChildren();
+        const fields=create('div');fields.className='fields';
+        body.append(create('h3',this.t('Totali della casa')));
+        let noTotals=false,tooMany=false;
+        for(const [key,label,kind] of mode.totals){
+          const current=this.model[key]||'';
+          const candidates=this.energyCandidates(mode.key,kind,filters,current?[current]:[]);
+          if(!candidates.length)noTotals=true;if(candidates.length>100)tooMany=true;
+          fields.append(this.field(this.t(label),current,v=>{this.model[key]=v;draw();},[['',this.t('Nessuno')],...candidates.slice(0,100).map(x=>[x.id,labelFor(x)])]));
+        }
+        body.append(fields);
+        if(noTotals)body.append(create('p',this.t('Nessun suggerimento. Cerca per nome o mostra tutti i sensori compatibili.')));
+        if(tooMany)body.append(create('p',this.t('Risultati limitati ai primi 100; usa la ricerca per restringere l’elenco.')));
+        if(mode.key==='history')body.append(create('p',this.t('Seleziona un contatore cumulativo per Recorder; i valori giornalieri o mensili sono meno adatti.')));
+        if(!mode.devices)return;
+        body.append(create('h3',this.t('Consumi dei singoli dispositivi')));
+        const selected=sensorList(this.model[mode.devices]);
+        const candidates=this.energyCandidates(mode.key,mode.key==='power'?'power':'both',filters,selected,true);
+        const count=create('p',this.t('Sensori per dispositivo: {n}',{n:selected.length}));
+        body.append(count);
+        if(!candidates.length){body.append(create('p',this.t('Nessun suggerimento. Cerca per nome o mostra tutti i sensori compatibili.')));return;}
+        const list=create('div');list.className='device-groups';
+        const limited=candidates.slice(0,100);
+        for(const group of [true,false]){
+          const rows=limited.filter(x=>x.suggested===group);
+          if(!rows.length)continue;
+          list.append(create('h3',this.t(group?'Sensori suggeriti':'Altri sensori compatibili')));
+          const grid=create('div');grid.className='device-grid';
+          for(const row of rows){
+            const wrap=create('label');wrap.className='device-option';
+            const check=create('input');check.type='checkbox';check.checked=selected.includes(row.id);wrap.classList.toggle('picked',check.checked);
+            const desc=create('span');desc.className='device-label';desc.append(create('strong',this.display(row.id)),create('small',[[this.h?.states?.[row.id]?.state,row.unit].filter(Boolean).join(' '),this.areaLabel(row.id),row.id].filter(Boolean).join(' · ')));
+            wrap.append(check,desc);grid.append(wrap);
+            check.onchange=()=>{
+              const entries=new Set(sensorList(this.model[mode.devices]));
+              if(check.checked&&entries.size>=100&&!entries.has(row.id)){check.checked=false;this.status(this.t('Limite: 100 sensori per gruppo.'));return;}
+              if(check.checked)entries.add(row.id);else entries.delete(row.id);
+              this.model[mode.devices]=[...entries];wrap.classList.toggle('picked',check.checked);count.textContent=this.t('Sensori per dispositivo: {n}',{n:entries.size});
+            };
+          }
+          list.append(grid);
+        }
+        body.append(list);
+        if(candidates.length>100)body.append(create('p',this.t('Risultati limitati ai primi 100; usa la ricerca per restringere l’elenco.')));
+      };
+      const search=this.field(this.t('Cerca sensore, dispositivo o area'),filters.query,v=>{filters.query=v;draw();});
+      panel.append(search,this.check(this.t('Mostra tutti i sensori compatibili'),filters.all,v=>{filters.all=v;draw();}),body);
+      main.append(panel);draw();
     }
     renderFeatures(main){
       const f=this.model.features;
@@ -3161,17 +3291,9 @@ const tr=globalThis.ARGlassI18n.t;
       const fields=create('div');fields.className='fields spaced';
       const sensor=id=>domain(id)==='sensor';
       if(f.air)for(const [k,label] of [['air',this.t('Qualità dell’aria')],['humidity',this.t('Umidità')],['pm','PM2.5'],['tvoc','TVOC']])fields.append(this.entityField(label,this.model[k],v=>this.model[k]=v,sensor));
-      if(f.energy){
-        const units=id=>this.h?.states?.[id]?.attributes?.unit_of_measurement;
-        const cost=id=>sensor(id)&&/^(EUR|€)$/i.test(units(id)||'');
-        const energy=id=>sensor(id)&&['Wh','kWh','MWh'].includes(units(id));
-        const power=id=>sensor(id)&&['W','kW'].includes(units(id));
-        const history=id=>energy(id)&&['total','total_increasing'].includes(this.h?.states?.[id]?.attributes?.state_class);
-        for(const [k,label,predicate] of [['energyDay','Costo oggi',cost],['energyMonth','Costo mese',cost],['energyDayKwh','Energia oggi (kWh)',energy],['energyMonthKwh','Energia mese (kWh)',energy],['energyWeekKwh','Consumo settimana (kWh)',energy],['energyWeek','Costo settimana (EUR)',cost],['energyYearKwh','Consumo anno (kWh)',energy],['energyYear','Costo anno (EUR)',cost],['energyPower','Potenza totale (W/kW)',power],['energyHistory','Contatore cumulativo per lo storico (facoltativo)',history]])fields.append(this.entityField(this.t(label),this.model[k],v=>this.model[k]=v,predicate));
-      }
       if(f.robot)fields.append(this.entityField(this.t('Robot'),this.model.robot,v=>this.model.robot=v,id=>domain(id)==='vacuum'));
       if(f.security)fields.append(this.entityField(this.t('Allarme'),this.model.alarm,v=>this.model.alarm=v,id=>domain(id)==='alarm_control_panel'));
-      main.append(fields);
+      main.append(fields);if(f.energy)this.renderEnergy(main);
     }
     renderReview(main){
       let cfg;

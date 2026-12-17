@@ -5,9 +5,9 @@
 Il nuovo centro energia è una scheda in sola lettura. Non sostituisce il pannello Energia nativo né crea sensori, tariffe o misuratori. Usa i valori registrati dalle integrazioni di Home Assistant.
 
 ### Configurazione
-- Nuova dashboard: nella procedura guidata abilita **Energia** e scegli i sensori per oggi, settimana, mese, anno, potenza totale e storico (facoltativi).
+- Nuova dashboard: nella procedura guidata abilita **Energia** e scegli una scheda per oggi, settimana, mese, anno, potenza o storico (facoltativi). I suggerimenti usano nome, periodo e unità di misura; usa la ricerca per nome, dispositivo o area oppure «Mostra tutti i sensori compatibili». Controlla sempre che il sensore rappresenti il periodo corretto: il wizard non sceglie automaticamente.
 - Dashboard esistente: apri la pagina Energia in modifica. Sostituisci solo la vecchia card riepilogativa degli elettrodomestici con **AR Glass Dashboard · Centro energia**. Non eliminare la dashboard. Conserva gli ID dei sensori già impostati e il percorso della pagina.
-- L'editor consente di scegliere anche i sensori per dispositivo, distinti per giorno, settimana, mese e anno. Il gruppo potenza per dispositivo è facoltativo. Seleziona un sensore per dispositivo e per unità, evitando doppioni o totali che includono gli stessi consumi.
+- Il wizard e l’editor consentono di scegliere più sensori per dispositivo, distinti per giorno, settimana, mese e anno. Il gruppo potenza per dispositivo è facoltativo. Seleziona un sensore per dispositivo e per unità, evitando doppioni o totali che includono gli stessi consumi.
 
 Esempio YAML (sostituisci gli ID dimostrativi con i tuoi sensori; rimuovi i campi non disponibili):
 
@@ -50,7 +50,7 @@ Per le dashboard Sections su tablet, configura la sezione del centro energia con
 
 The energy center is a read-only card, not a replacement for the native Energy dashboard. It does not create meters, calculate tariffs or change devices.
 
-New dashboards: enable Energy in the wizard and select the available period sensors, optional total power and cumulative history meter. Existing dashboards: edit the Energy page, replace only the old aggregate appliance card with `custom:ar-glass-universal-energy`, retaining existing sensor IDs and view path. The YAML example above uses fictional IDs; replace or omit them. The card editor also accepts explicitly selected per-device sensors for each period and optional power sensors.
+New dashboards: enable Energy in the wizard and use the period tabs. Suggestions use names, periods and units; search by name, device or area or show all compatible sensors. Verify the period and meaning of each sensor; no energy sensor is assigned automatically. Select one total per unit and multiple per-device sensors for each period, optional total power and cumulative history meter. Existing dashboards: edit the Energy page, replace only the old aggregate appliance card with `custom:ar-glass-universal-energy`, retaining existing sensor IDs and view path. The YAML example above uses fictional IDs; replace or omit them. The card editor also accepts explicitly selected per-device sensors for each period and optional power sensors.
 
 Energy units Wh/kWh/MWh are normalized to kWh; W/kW to W; cost requires EUR/€. Period totals are read directly from the selected sensors, never inferred from device rankings. Missing and incompatible values are not zero. Device bars compare values within each unit group, not shares of a whole.
 
