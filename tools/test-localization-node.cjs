@@ -22,7 +22,7 @@ const gather=e=>[e.textContent,...e.children.flatMap(gather)].join(' ');
  for(const [locale,title,heading,battery,weather,room] of [['it-IT','Configura AR Glass Dashboard','Illuminazione','Centro batterie','Parzialmente nuvoloso','Cucina'],['en-US','Set up AR Glass Dashboard','Lighting','Battery center','Partly cloudy','Kitchen'],['de-DE','Set up AR Glass Dashboard','Lighting','Battery center','Partly cloudy','Kitchen']]){
   ctx.navigator.language=locale;
   const names=ctx.window.customCards.map(c=>c.name);
-  assert.equal(names.length,17);
+  assert.equal(names.length,18);
   assert(names.every(n=>n.startsWith('AR Glass Dashboard · ')));
   assert(names.includes(locale.startsWith('it')?'AR Glass Dashboard · Illuminazione':'AR Glass Dashboard · Lighting'));
   const forms=[...tags.entries()].filter(([_,C])=>C.getConfigForm||C.getEditorForm);
@@ -97,12 +97,46 @@ const gather=e=>[e.textContent,...e.children.flatMap(gather)].join(' ');
   assert.equal(cfg.views[1].sections[1].cards[0].heading,heading);
   assert.equal(cfg.views[1].sections[1].cards[1].entity,'light.demo');
   assert.equal(cfg.views[2].title,battery);assert.equal(cfg.views[2].path,'batterie');
+
+  // Energy center: correct unit conversions, zeros, unavailable values and read-only Recorder queries.
+  const Energy=tags.get('ar-glass-universal-energy');
+  assert.equal(Energy.reading({state:'0',attributes:{unit_of_measurement:'kWh'}},'energy'),0);
+  assert.equal(Energy.reading({state:'1250',attributes:{unit_of_measurement:'Wh'}},'energy'),1.25);
+  assert.equal(Energy.reading({state:'1.2',attributes:{unit_of_measurement:'kW'}},'power'),1200);
+  assert.equal(Energy.reading({state:'3.2',attributes:{unit_of_measurement:'USD'}},'cost'),null);
+  assert.equal(Energy.reading({state:'unavailable',attributes:{unit_of_measurement:'EUR'}},'cost'),null);
+  const energy=new Energy();const calls=[];let callsService=0;
+  energy.setConfig({giorno_kwh:'sensor.day',giorno_eur:'sensor.cost',mese_kwh:'sensor.month',power_entity:'sensor.watts',history_entity:'sensor.meter',device_mese_entities:['sensor.month','sensor.month','sensor.invalid']});
+  energy.hass={locale:{language:locale},states:{
+    'sensor.day':{state:'0',attributes:{unit_of_measurement:'kWh'}},
+    'sensor.cost':{state:'1.25',attributes:{unit_of_measurement:'EUR'}},
+    'sensor.month':{state:'22',attributes:{unit_of_measurement:'kWh',friendly_name:'Frigo demo'}},
+    'sensor.watts':{state:'0.3',attributes:{unit_of_measurement:'kW'}},
+    'sensor.invalid':{state:'unavailable',attributes:{unit_of_measurement:'kWh'}},
+    'sensor.meter':{state:'150',attributes:{unit_of_measurement:'kWh',state_class:'total_increasing'}}
+  },callWS:async req=>{calls.push(req);return {'sensor.meter':[{start:Date.now()-86400000,change:0},{start:Date.now(),change:1.75},{start:Date.now()-172800000,change:null},{start:Date.now()-259200000,change:-2}]};},callService:async()=>{callsService++;}};
+  await new Promise(r=>setImmediate(r));
+  assert.equal(energy.$('title').textContent,locale.startsWith('it')?'Centro energia':'Energy center');
+  assert.equal(energy.$('powerValue').textContent,'300 W');
+  assert.equal(energy._points.filter(p=>p.value===0).length,1);
+  assert.equal(energy._points.filter(p=>p.value===null).length,2);
+  assert.equal(calls.length,1);assert.equal(calls[0].type,'recorder/statistics_during_period');assert.equal(calls[0].period,'day');
+  assert.equal(calls[0].units.energy,'kWh');assert.equal(calls[0].types[0],'change');
+  assert(gather(energy.$('devices')).includes('Frigo demo'));assert(gather(energy.$('devices')).includes('—'));
+  energy.hass=energy._hass;assert.equal(calls.length,1);
+  energy.period='giorno';await energy._load(true);assert.equal(calls.at(-1).period,'hour');
+  energy.hass={...energy._hass,callWS:async()=>{throw Error('offline');}};await energy._load(true);assert.equal(energy._status,'error');
+  assert.equal(callsService,0);
+  const energyCfg=Setup.buildConfig({...ui.targetModel(),features:{...ui.model.features,energy:true},energyDayKwh:'sensor.day',energyMonth:'sensor.cost',energyPower:'sensor.watts',energyHistory:'sensor.meter'},ui.h.states);
+  const center=energyCfg.views.find(v=>v.path==='energia').sections[0].cards[0];
+  assert.equal(center.type,'custom:ar-glass-universal-energy');assert.equal(center.giorno_kwh,'sensor.day');assert.equal(center.history_entity,'sensor.meter');assert.equal(center.power_entity,'sensor.watts');
+  assert.equal(center.grid_options.columns,'full');
   const overview=new (tags.get('ar-glass-universal-overview'))();
   overview.setConfig({mode:'header',entity:'weather.demo'});overview.hass={locale:{language:locale},states:{'weather.demo':{state:'partlycloudy',attributes:{temperature:5}}}};
   assert(overview.$('#weather-text').textContent.startsWith(weather));
   const roomCard=new (tags.get('ar-glass-universal-room'))();roomCard.setConfig({profile:'cucina'});roomCard.hass={locale:{language:locale},states:{}};
   assert.equal(roomCard.$('name').textContent,room);
   ui.nameTouched=true;ui.model.name='My custom home';ui.hass={...ui.h,locale:{language:'it'}};assert.equal(ui.model.name,'My custom home');
-  console.log('PASS',locale,'17 card metadata;',forms.length,'forms; switch, wizard, room and weather');
+  console.log('PASS',locale,'18 card metadata;',forms.length,'forms; switch, wizard, room and weather');
  }
 })().catch(e=>{console.error(e);process.exitCode=1});

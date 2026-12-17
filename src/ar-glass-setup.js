@@ -106,6 +106,13 @@ const tr=globalThis.ARGlassI18n.t;
   "Scegli i centri da aggiungere alla Home. Puoi configurarli anche in seguito.": "Choose the centers to add to Home. You can configure them later.",
   "Planimetria": "Floor plan",
   "Costo oggi": "Cost today",
+  "Centro energia": "Energy center",
+  "Potenza totale (W/kW)": "Total power (W/kW)",
+  "Contatore cumulativo per lo storico (facoltativo)": "Cumulative meter for history (optional)",
+  "Consumo settimana (kWh)": "Weekly energy (kWh)",
+  "Costo settimana (EUR)": "Weekly cost (EUR)",
+  "Consumo anno (kWh)": "Yearly energy (kWh)",
+  "Costo anno (EUR)": "Yearly cost (EUR)",
   "Costo mese": "Cost this month",
   "Energia oggi (kWh)": "Energy today (kWh)",
   "Energia mese (kWh)": "Energy this month (kWh)",
@@ -228,12 +235,12 @@ const tr=globalThis.ARGlassI18n.t;
       pages.push(view(t("Qualità dell’aria"),'aria',[grid([card])]));
     }
     if(f.energy){
-      for(const [name,id,icon] of [[t('Energia oggi'),model.energyDay,'mdi:flash'],[t('Energia del mese'),model.energyMonth,'mdi:chart-line']]){
+      for(const [name,id,icon] of [[t('Energia oggi'),model.energyDay||model.energyDayKwh,'mdi:flash'],[t('Energia del mese'),model.energyMonth||model.energyMonthKwh,'mdi:chart-line']]){
         metrics.push(overview(name,icon,{...(validId(id)?{entity:id}:{}),accent:'#34d399',navigation_path:'/'+root+'/energia'}));
       }
-      const card={type:prefix+'appliance',profile:'custom',name:t('Consumi'),hide_week:true,hide_year:true};
-      for(const [key,id] of [['giorno_eur',model.energyDay],['mese_eur',model.energyMonth],['giorno_kwh',model.energyDayKwh],['mese_kwh',model.energyMonthKwh]])if(validId(id))card[key]=id;
-      pages.push(view(t('Energia'),'energia',[grid([card])]));
+      const card={type:prefix+'energy',name:t('Centro energia'),grid_options:{columns:'full',rows:'auto'}};
+      for(const [key,id] of [['giorno_eur',model.energyDay],['mese_eur',model.energyMonth],['giorno_kwh',model.energyDayKwh],['mese_kwh',model.energyMonthKwh],['settimana_kwh',model.energyWeekKwh],['settimana_eur',model.energyWeek],['anno_kwh',model.energyYearKwh],['anno_eur',model.energyYear],['power_entity',model.energyPower],['history_entity',model.energyHistory]])if(typeof id==='string'&&/^sensor\.[a-z0-9_]+$/.test(id))card[key]=id;
+      pages.push(view(t('Energia'),'energia',[grid([card],2)]));
     }
     if(f.floorplan)extras.push({type:prefix+'floorplan',image:'',markers:[]});
     if(f.battery){
@@ -619,7 +626,14 @@ const tr=globalThis.ARGlassI18n.t;
       const fields=create('div');fields.className='fields spaced';
       const sensor=id=>domain(id)==='sensor';
       if(f.air)for(const [k,label] of [['air',this.t('Qualità dell’aria')],['humidity',this.t('Umidità')],['pm','PM2.5'],['tvoc','TVOC']])fields.append(this.entityField(label,this.model[k],v=>this.model[k]=v,sensor));
-      if(f.energy)for(const [k,label] of [['energyDay',this.t('Costo oggi')],['energyMonth',this.t('Costo mese')],['energyDayKwh',this.t('Energia oggi (kWh)')],['energyMonthKwh',this.t('Energia mese (kWh)')]])fields.append(this.entityField(label,this.model[k],v=>this.model[k]=v,sensor));
+      if(f.energy){
+        const units=id=>this.h?.states?.[id]?.attributes?.unit_of_measurement;
+        const cost=id=>sensor(id)&&/^(EUR|€)$/i.test(units(id)||'');
+        const energy=id=>sensor(id)&&['Wh','kWh','MWh'].includes(units(id));
+        const power=id=>sensor(id)&&['W','kW'].includes(units(id));
+        const history=id=>energy(id)&&['total','total_increasing'].includes(this.h?.states?.[id]?.attributes?.state_class);
+        for(const [k,label,predicate] of [['energyDay','Costo oggi',cost],['energyMonth','Costo mese',cost],['energyDayKwh','Energia oggi (kWh)',energy],['energyMonthKwh','Energia mese (kWh)',energy],['energyWeekKwh','Consumo settimana (kWh)',energy],['energyWeek','Costo settimana (EUR)',cost],['energyYearKwh','Consumo anno (kWh)',energy],['energyYear','Costo anno (EUR)',cost],['energyPower','Potenza totale (W/kW)',power],['energyHistory','Contatore cumulativo per lo storico (facoltativo)',history]])fields.append(this.entityField(this.t(label),this.model[k],v=>this.model[k]=v,predicate));
+      }
       if(f.robot)fields.append(this.entityField(this.t('Robot'),this.model.robot,v=>this.model.robot=v,id=>domain(id)==='vacuum'));
       if(f.security)fields.append(this.entityField(this.t('Allarme'),this.model.alarm,v=>this.model.alarm=v,id=>domain(id)==='alarm_control_panel'));
       main.append(fields);

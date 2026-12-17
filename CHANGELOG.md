@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.6.0 — energy center / centro energia (public beta)
+- Dedicated read-only, responsive Glass energy center with day/month summary, day/week/month/year selection, optional instantaneous power and per-device energy/cost/power groups.
+- Optional Recorder interval statistics from a configured cumulative energy meter, with missing values and errors shown explicitly; no invented consumption or estimated cost.
+- Guided setup generates the new energy card, with unit-filtered energy, cost, power and history selections. Existing appliances and dashboards are unchanged; see [migration instructions](docs/ENERGY.md).
+- Node regression tests cover unit conversions, zero vs missing values, Recorder requests and errors, and wizard generation. Optional browser checks cover phone and tablet widths. Real Home Assistant validation remains pending.
+
 ## v0.5.2 — public beta / beta pubblica
 - Room setup now shows all matching entities in the assigned area, not just preselected controls.
 - Search spans the whole home by entity or device name, including entities without an assigned area; area labels and a dedicated unassigned filter make manual selection easier.

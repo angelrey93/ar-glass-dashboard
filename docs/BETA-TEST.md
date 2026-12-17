@@ -9,6 +9,7 @@ Keep a backup; use a separate dashboard. / Conserva un backup; usa una dashboard
 | Wizard / Procedura guidata | Areas detected, manual selection works, new dashboard created, existing dashboards untouched / Aree, selezione, creazione senza modificare dashboard esistenti |
 | Rooms / Stanze | Each tile opens correct subview; selected entities match / Pagina ed entità corrette |
 | Language / Lingua | IT, EN, fallback; custom names preserved / Nomi personalizzati conservati |
+| Energy center / Centro energia | Correct kWh, W and EUR units; zero vs unavailable; Recorder data, error and empty states; day/week/month/year device selection / Unità corrette, zero distinto da assente, storico e sensori per periodo |
 | Phone and tablet / Telefono e tablet | No overflow, overlapping controls or unreadable text / Nessuna sovrapposizione |
 | Read-only first / Sola lettura | Temperature, humidity, power, battery and offline states correct / Valori e stati corretti |
 | Non-critical device / Dispositivo non critico | Verify service outcome against native HA controls / Verificare esito con controlli nativi |

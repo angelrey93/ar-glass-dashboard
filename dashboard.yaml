@@ -124,10 +124,13 @@ views:
   max_columns: 2
   sections:
   - type: grid
+    column_span: 2
     cards:
-    - type: custom:ar-glass-universal-appliance
-      profile: custom
-      name: Consumi
+    - type: custom:ar-glass-universal-energy
+      name: Centro energia
+      grid_options:
+        columns: full
+        rows: auto
 - title: Centro batterie
   path: batterie
   subview: true

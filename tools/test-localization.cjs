@@ -42,6 +42,19 @@ const path=require('node:path');
   },locale);
   assert.match(await page.locator('ar-glass-universal-overview').locator('#weather-text').innerText(),locale.startsWith('it')?/Parzialmente nuvoloso/:/Partly cloudy/);
   assert.equal(await page.locator('ar-glass-universal-room').locator('#name').innerText(),locale.startsWith('it')?'Cucina':'Kitchen');
+  // Real browser layout check at phone and tablet widths (optional Playwright test).
+  await page.evaluate(locale=>{
+   const e=document.createElement('ar-glass-universal-energy');document.body.append(e);
+   e.setConfig({giorno_kwh:'sensor.demo_day',power_entity:'sensor.demo_w',history_entity:'sensor.demo_meter',device_mese_entities:['sensor.demo_day']});
+   e.hass={locale:{language:locale},states:{'sensor.demo_day':{state:'2.5',attributes:{unit_of_measurement:'kWh',friendly_name:'Device demo'}},'sensor.demo_w':{state:'350',attributes:{unit_of_measurement:'W'}},'sensor.demo_meter':{state:'200',attributes:{unit_of_measurement:'kWh',state_class:'total_increasing'}}},callWS:async()=>({'sensor.demo_meter':[{start:Date.now(),change:2.5}]})};
+  },locale);
+  for(const width of [390,1100]){
+   await page.setViewportSize({width,height:900});
+   await page.locator('ar-glass-universal-energy').waitFor();
+   const layout=await page.locator('ar-glass-universal-energy').evaluate(e=>({width:e.clientWidth,scroll:e.shadowRoot.querySelector('ha-card').scrollWidth,card:e.shadowRoot.querySelector('ha-card').clientWidth,columns:getComputedStyle(e.shadowRoot.querySelector('.summary')).gridTemplateColumns.split(' ').length}));
+   assert(layout.scroll<=layout.card+2,'Energy center horizontal overflow');
+   assert.equal(layout.columns,width===390?2:4);
+  }
   assert.deepEqual(errors,[]);
   console.log('PASS',locale);
   await page.close();

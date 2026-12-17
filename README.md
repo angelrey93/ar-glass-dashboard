@@ -32,14 +32,14 @@ Anteprime illustrative basate sul design della dashboard, con entità e valori f
 
 ## English
 
-> **Public beta v0.5.2.** Automated simulated checks passed. The complete real-device and multi-household test is pending. Start with a separate test dashboard and non-critical devices. The project is independent and not affiliated with Home Assistant, its Marketplace or HACS.
+> **Public beta v0.6.0.** Automated simulated checks passed. The complete real-device and multi-household test is pending. Start with a separate test dashboard and non-critical devices. The project is independent and not affiliated with Home Assistant, its Marketplace or HACS.
 
 ### Features
 
 - Guided setup discovers Home Assistant areas and suggests entities, then creates a personalized dashboard with individual room pages.
 - Responsive glass cards, configurable names, icons, colors, layouts and visual color pickers.
 - Automatic Italian or English from the Home Assistant profile (other languages fall back to English).
-- 17 catalog cards: overview, room, setup, light, switch, climate, thermostat, cover, media, appliance/energy, sensors/air, batteries, floor plan, security, intercom, robot and vacuum.
+- 18 catalog cards: overview, room, setup, light, switch, climate, thermostat, cover, media, appliance, energy center, sensors/air, batteries, floor plan, security, intercom, robot and vacuum.
 - No account, subscription, private floor plan or hardcoded household entities required.
 - One JavaScript bundle, no Mushroom, Button Card, Card Mod, Layout Card, ApexCharts or Browser Mod required.
 
@@ -73,7 +73,7 @@ This is a custom repository, not a listing in the default HACS catalog. See the 
 1. Download `ar-glass-dashboard.js` from the repository.
 2. Copy it to `/config/www/ar-glass-dashboard/ar-glass-dashboard.js` on Home Assistant (create the directory if needed).
 3. Open **Settings → Dashboards → Resources** (enable advanced mode in your profile if necessary).
-4. Add `/local/ar-glass-dashboard/ar-glass-dashboard.js?v=0.5.2` as a **JavaScript module**. Reload the browser.
+4. Add `/local/ar-glass-dashboard/ar-glass-dashboard.js?v=0.6.0` as a **JavaScript module**. Reload the browser.
 5. Update an older Universal installation by replacing its existing resource rather than loading both bundles. Existing card IDs remain compatible.
 
 ### Guided setup
@@ -102,7 +102,7 @@ Only Home Assistant and the AR Glass Dashboard JavaScript module are required fo
 ### Compatibility and safety
 
 - Requires Home Assistant with Sections dashboards and Lovelace resources. No minimum version is claimed until real installations are tested.
-- Energy cost cards require existing kWh and cost sensors. Floor plan images are provided by you; upload them to your own `www` directory.
+- The dedicated energy center accepts existing period energy/cost sensors, optional total power and a cumulative energy meter for Recorder statistics. Per-device sensors are selected explicitly in the card editor. See [Energy center configuration and migration](docs/ENERGY.md). Floor plan images are provided by you; upload them to your own `www` directory.
 - Intercom audio requires a compatible configured WebRTC/go2rtc integration with browser permissions and HTTPS. Vendor-specific features need compatible entities; test basic controls first.
 - Security actions need compatible alarm entities. PIN entry is delegated to Home Assistant; do not use the beta as the sole security interface.
 - Test heating, opening controls and appliance switches carefully. Test with monitoring only before enabling device commands. Back up the dashboard; never install on a primary control panel without validating first.
@@ -111,14 +111,14 @@ See [beta test checklist](docs/BETA-TEST.md), [changelog](CHANGELOG.md), and [se
 
 ## Italiano
 
-> **Beta pubblica v0.5.2.** I controlli automatici simulati sono riusciti. Il collaudo completo su dispositivi reali e abitazioni diverse è ancora da effettuare. Inizia con una dashboard di prova separata e dispositivi non critici. Progetto indipendente, non affiliato a Home Assistant, al suo Marketplace o a HACS.
+> **Beta pubblica v0.6.0.** I controlli automatici simulati sono riusciti. Il collaudo completo su dispositivi reali e abitazioni diverse è ancora da effettuare. Inizia con una dashboard di prova separata e dispositivi non critici. Progetto indipendente, non affiliato a Home Assistant, al suo Marketplace o a HACS.
 
 ### Funzioni
 
 - Configurazione guidata con rilevamento delle aree, proposta dei dispositivi e creazione di pagine dedicate alle stanze.
 - Interfaccia Glass responsive, nomi, icone, colori, layout e selettori cromatici configurabili.
 - Italiano e inglese automatici dal profilo Home Assistant; le altre lingue usano l'inglese.
-- 17 card nel catalogo: riepilogo, stanze, configurazione, illuminazione, interruttori, climatizzazione, termostato, tapparelle, multimedia, energia, sensori/aria, batterie, planimetria, sicurezza, citofono, robot e aspirapolvere.
+- 18 card nel catalogo: riepilogo, stanze, configurazione, illuminazione, interruttori, climatizzazione, termostato, tapparelle, multimedia, elettrodomestici, centro energia, sensori/aria, batterie, planimetria, sicurezza, citofono, robot e aspirapolvere.
 - Nessun account esterno, abbonamento, planimetria privata o entità fissa richiesta.
 - Un solo file JavaScript: non richiede Mushroom, Button Card, Card Mod, Layout Card, ApexCharts o Browser Mod.
 
@@ -152,7 +152,7 @@ Il progetto è predisposto come repository personalizzato; non è ancora present
 1. Scarica `ar-glass-dashboard.js` dal repository.
 2. Copialo in `/config/www/ar-glass-dashboard/ar-glass-dashboard.js` (crea la cartella se mancante).
 3. In Home Assistant apri **Impostazioni → Dashboard → Risorse** (se necessario abilita la modalità avanzata nel profilo).
-4. Aggiungi `/local/ar-glass-dashboard/ar-glass-dashboard.js?v=0.5.2` come **Modulo JavaScript**. Ricarica il browser.
+4. Aggiungi `/local/ar-glass-dashboard/ar-glass-dashboard.js?v=0.6.0` come **Modulo JavaScript**. Ricarica il browser.
 5. Se possiedi una precedente installazione Universal, sostituisci la risorsa esistente. Gli ID tecnici delle card rimangono compatibili.
 
 ### Configurazione guidata
@@ -181,7 +181,7 @@ Per la dashboard base servono soltanto Home Assistant e il modulo JavaScript di 
 ### Compatibilità e sicurezza
 
 - Richiede Home Assistant con dashboard a sezioni e risorse Lovelace. La versione minima non è ancora certificata.
-- I costi energetici richiedono sensori kWh ed euro già configurati. Le immagini della planimetria sono fornite dall'utente nella propria cartella `www`.
+- Il nuovo centro energia usa sensori di consumo/costo per periodo, potenza totale facoltativa e un contatore cumulativo per le statistiche Recorder. I sensori dei singoli dispositivi si scelgono nell'editor. [Configurazione e migrazione del centro energia](docs/ENERGY.md). Le immagini della planimetria sono fornite dall'utente nella propria cartella `www`.
 - Citofono audio: integrazione WebRTC/go2rtc compatibile, HTTPS e permessi del browser. Le funzioni specifiche dei produttori richiedono entità compatibili; prima provare i controlli base.
 - PIN e disarmo restano gestiti dal pannello nativo di Home Assistant. Non usare la beta come unica interfaccia di sicurezza.
 - Prima verificare la sola visualizzazione e poi i comandi, soprattutto per riscaldamento, aperture e prese. Conservare un backup e non sostituire la dashboard operativa senza collaudo.
