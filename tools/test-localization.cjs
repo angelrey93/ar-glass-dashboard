@@ -46,6 +46,16 @@ const path=require('node:path');
   },locale);
   assert.match(await page.locator('ar-glass-universal-overview').locator('#weather-text').innerText(),locale.startsWith('it')?/Parzialmente nuvoloso/:/Partly cloudy/);
   assert.equal(await page.locator('ar-glass-universal-room').locator('#name').innerText(),locale.startsWith('it')?'Cucina':'Kitchen');
+  await page.evaluate(locale=>{
+   const states={'sensor.cost':{state:'16.4537058824',attributes:{unit_of_measurement:'EUR'}},'sensor.air_quality':{state:'good',attributes:{friendly_name:'Qualità dell’aria',device_class:'enum'}},'sensor.battery':{state:'80',attributes:{device_class:'battery',unit_of_measurement:'%'}},'sensor.humidity':{state:'56',attributes:{device_class:'humidity',unit_of_measurement:'%'}}};
+   const money=document.createElement('ar-glass-universal-overview');money.id='money-metric';money.style.width='220px';document.body.append(money);money.setConfig({mode:'metric',name:'Energy',entity:'sensor.cost'});money.hass={locale:{language:locale},states};
+   const air=document.createElement('ar-glass-universal-overview');air.id='air-metric';document.body.append(air);air.setConfig({mode:'metric',icon:'mdi:air-filter',navigation_path:'/ar-test/aria'});air.hass={locale:{language:locale},states,callWS:async()=>({views:[{path:'aria',sections:[{cards:[{type:'custom:ar-glass-universal-sensor',profile:'air',air_entity:'sensor.air_quality'}]}]}]})};
+   const editor=document.createElement('ar-glass-air-sensor-editor');editor.id='air-editor';document.body.append(editor);editor.setConfig({profile:'air'});editor.hass={locale:{language:locale},states};
+  },locale);
+  await page.waitForFunction(()=>document.querySelector('#air-metric').shadowRoot.querySelector('.value').textContent!=='—');
+  assert.equal(await page.locator('#air-metric').locator('.value').innerText(),locale.startsWith('it')?'Buona':'Good');
+  assert.equal(await page.locator('#money-metric').locator('.value').innerText(),(16.4537058824).toLocaleString(locale,{style:'currency',currency:'EUR'}));
+  assert.equal(await page.locator('#air-editor').evaluate(e=>e.schema.find(f=>f.name==='humidity_entity').selector.select.options.length),2);
   // Real browser layout check at phone and tablet widths (optional Playwright test).
   await page.evaluate(locale=>{
    const e=document.createElement('ar-glass-universal-energy');document.body.append(e);

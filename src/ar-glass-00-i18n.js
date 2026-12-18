@@ -1,5 +1,6 @@
 (() => {
 const en={
+  "Discreta": "Fair",
   "Centro sicurezza": "Security center",
   "Centro pulizia": "Cleaning center",
   "Sottotitolo": "Subtitle",

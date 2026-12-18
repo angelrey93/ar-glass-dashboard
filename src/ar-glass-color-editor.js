@@ -35,9 +35,10 @@ const tr=globalThis.ARGlassI18n.t;
         this.commit(next);
       });
     }
-    setDefinition(definition, defaults) {
+    setDefinition(definition, defaults, resolveSchema) {
       this.definition = {...definition,schema:definition.schema.filter(field => !['accent','surface'].includes(field.name))};
       this.defaults = defaults;
+      this.resolveSchema=resolveSchema;
       this.form.schema = this.definition.schema;
       this.form.computeLabel = this.definition.computeLabel;
       this.form.computeHelper = this.definition.computeHelper;
@@ -62,7 +63,9 @@ const tr=globalThis.ARGlassI18n.t;
     setConfig(config) { this.config={...config};this.update(); }
     update() {
       if (!this.config || !this.definition) return;
-      const data = Object.fromEntries(this.definition.schema.filter(field => this.config[field.name]!==undefined).map(field => [field.name,this.config[field.name]]));
+      const schema=this.resolveSchema?this.resolveSchema(this.definition.schema,this.config):this.definition.schema;
+      const schemaSignature=JSON.stringify(schema);if(schemaSignature!==this.schemaSignature){this.schemaSignature=schemaSignature;this.form.schema=schema;}
+      const data = Object.fromEntries(schema.filter(field => this.config[field.name]!==undefined).map(field => [field.name,this.config[field.name]]));
       const signature = JSON.stringify(data);
       if (signature !== this.formSignature) {
         this.formSignature=signature;

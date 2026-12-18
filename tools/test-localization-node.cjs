@@ -176,6 +176,42 @@ const gather=e=>[e.textContent,...e.children.flatMap(gather)].join(' ');
   const overview=new (tags.get('ar-glass-universal-overview'))();
   overview.setConfig({mode:'header',entity:'weather.demo'});overview.hass={locale:{language:locale},states:{'weather.demo':{state:'partlycloudy',attributes:{temperature:5}}}};
   assert(overview.$('#weather-text').textContent.startsWith(weather));
+  // Monetary display uses locale currency and exactly two decimals; single weather is automatic.
+  const Overview=tags.get('ar-glass-universal-overview');
+  const money=new Overview();money.setConfig({mode:'metric',entity:'sensor.cost'});
+  money.hass={locale:{language:locale},states:{'sensor.cost':{state:'16.4537058824',attributes:{unit_of_measurement:'EUR'}}}};
+  assert.equal(money.$('.value').textContent,(16.4537058824).toLocaleString(locale,{style:'currency',currency:'EUR'}));
+  overview.setConfig({mode:'header'});assert(overview.$('#weather-text').textContent.startsWith(weather));
+  overview.setConfig({mode:'header',weather_auto:false});assert.equal(overview.$('.weather').hidden,true);
+  const originalCreate=ctx.document.createElement;ctx.document.createElement=name=>name==='ar-glass-universal-color-editor'?new (tags.get(name))():originalCreate(name);
+  const weatherEditor=Overview.getConfigElement();ctx.document.createElement=originalCreate;weatherEditor.setConfig({mode:'header'});assert.equal(weatherEditor.form.schema.find(f=>f.name==='entity').selector.entity.domain,'weather');
+  const airStates={
+    'sensor.air_quality':{state:'good',attributes:{friendly_name:'Qualità dell’aria',device_class:'enum'}},
+    'sensor.indoor_humidity':{state:'56',attributes:{device_class:'humidity',unit_of_measurement:'%'}},
+    'sensor.pm2_5':{state:'7',attributes:{device_class:'pm25',unit_of_measurement:'µg/m³'}},
+    'sensor.tvoc_level':{state:'low',attributes:{device_class:'enum'}},
+    'sensor.battery':{state:'90',attributes:{device_class:'battery',unit_of_measurement:'%'}},
+    'sensor.cost':{state:'16.4',attributes:{unit_of_measurement:'EUR'}}
+  };
+  for(const [key,id] of [['air','sensor.air_quality'],['humidity','sensor.indoor_humidity'],['pm','sensor.pm2_5'],['tvoc','sensor.tvoc_level']]){
+    assert.deepEqual(Array.from(ctx.ARGlassAir.candidates(airStates,key)),[id]);
+  }
+  const AirEditor=tags.get('ar-glass-air-sensor-editor'),editor=new AirEditor();
+  editor.setConfig({profile:'air'});editor.hass={states:airStates,locale:{language:locale}};
+  assert.equal(editor.schema.find(f=>f.name==='pm_entity').selector.select.options.length,2);
+  assert(!editor.schema.find(f=>f.name==='humidity_entity').selector.select.options.some(o=>o.value==='sensor.battery'));
+  // Old Home metric with no entity reads the configured air page, without writing config.
+  const airMetric=new Overview();let requests=0;
+  airMetric.setConfig({mode:'metric',icon:'mdi:air-filter',navigation_path:'/ar-test/aria'});
+  airMetric.hass={locale:{language:locale},states:airStates,callWS:async req=>{requests++;assert.equal(req.type,'lovelace/config');assert.equal(req.url_path,'ar-test');return {views:[{path:'aria',sections:[{cards:[{type:'custom:ar-glass-universal-sensor',profile:'air',air_entity:'sensor.air_quality'}]}]}]};}};
+  await new Promise(r=>setImmediate(r));
+  assert.equal(airMetric.$('.value').textContent,locale.startsWith('it')?'Buona':'Good');assert.equal(requests,1);
+  Object.assign(discovery.h.states,airStates);discovery.suggestFeature('air');
+  assert.equal(discovery.model.air,'sensor.air_quality');assert.equal(discovery.model.pm,'sensor.pm2_5');
+  const airCfg=Setup.buildConfig({...ui.targetModel(),features:{...ui.model.features,air:true},air:undefined,humidity:'sensor.indoor_humidity'},airStates);
+  const airHome=airCfg.views[0].sections.flatMap(s=>s.cards);
+  assert(airHome.some(c=>c.linked_field==='air_entity'&&c.navigation_path.endsWith('/aria')));
+  assert(airHome.some(c=>c.linked_field==='humidity_entity'));
   const roomCard=new (tags.get('ar-glass-universal-room'))();roomCard.setConfig({profile:'cucina'});roomCard.hass={locale:{language:locale},states:{}};
   assert.equal(roomCard.$('name').textContent,room);
   ui.nameTouched=true;ui.model.name='My custom home';ui.hass={...ui.h,locale:{language:'it'}};assert.equal(ui.model.name,'My custom home');

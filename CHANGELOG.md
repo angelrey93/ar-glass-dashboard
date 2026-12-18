@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.6.3 — air, weather and metric fixes (public beta)
+- Localized currency formatting with two decimal places and concise numeric metrics.
+- Filter air-quality, humidity, PM2.5 and TVOC candidates in setup and the card editor; retain existing selections and suggest unique candidates.
+- Home air metric follows the configured detail page via read-only Lovelace configuration; legacy generated air links are supported.
+- Weather selection available in quick setup and weather-only header editor; single-weather fallback for existing headers.
+- Regression tests for formatting, air filtering, linked overview and weather.
+
 ## v0.6.2 — quick setup / configurazione rapida (public beta)
 - Quick setup is the default: essential home options, detected room tiles with collapsible details and optional feature settings.
 - Full setup is available at every step without losing selections.

@@ -265,10 +265,9 @@ const tr=globalThis.ARGlassI18n.t;
     }
     const f=model.features;
     if(f.air){
-      if(model.air)metrics.push(overview(t("Qualità dell’aria"),'mdi:air-filter',{entity:model.air,accent:'#34d399',navigation_path:'/'+root+'/aria'}));
-      if(model.humidity)metrics.push(overview(t('Umidità'),'mdi:water-percent',{entity:model.humidity}));
+      metrics.push(overview(t("Qualità dell’aria"),'mdi:air-filter',{...(model.air?{entity:model.air}:{}),linked_field:'air_entity',accent:'#34d399',navigation_path:'/'+root+'/aria'}));
+      if(model.humidity)metrics.push(overview(t('Umidità'),'mdi:water-percent',{entity:model.humidity,linked_field:'humidity_entity',navigation_path:'/'+root+'/aria'}));
       const card={type:prefix+'sensor',profile:'air',...Object.fromEntries([['air_entity',model.air],['humidity_entity',model.humidity],['pm_entity',model.pm],['tvoc_entity',model.tvoc]].filter(([,id])=>validId(id)))};
-      if(metrics.length===0)metrics.push(overview(t("Qualità dell’aria"),'mdi:air-filter',{navigation_path:'/'+root+'/aria'}));
       pages.push(view(t("Qualità dell’aria"),'aria',[grid([card])]));
     }
     if(f.energy){
@@ -294,7 +293,7 @@ const tr=globalThis.ARGlassI18n.t;
       extras.push(overview(t('Sicurezza'),'mdi:shield-home',{...(validId(model.alarm)?{entity:model.alarm}:{}),navigation_path:'/'+root+'/sicurezza'}));
       pages.push({title:t('Centro sicurezza'),path:'sicurezza',subview:true,type:'panel',cards:[{type:prefix+'security-wide',name:t('Sicurezza casa'),...(validId(model.alarm)?{ring:model.alarm}:{}),blink_snapshot:false}]});
     }
-    const header=overview(model.name.trim()||'Smart Home',model.homeIcon||'mdi:home-automation',{mode:'header',accent:homeAccent,glass,...(validId(model.weather)?{entity:model.weather}:{}),grid_options:{columns:'full',rows:'auto'}});
+    const header=overview(model.name.trim()||'Smart Home',model.homeIcon||'mdi:home-automation',{mode:'header',accent:homeAccent,glass,...(validId(model.weather)?{entity:model.weather}:model.weather===''?{weather_auto:false}:{}),grid_options:{columns:'full',rows:'auto'}});
     const sections=[grid([header],2),...(metrics.length?[grid(metrics,2)]:[]),...(extras.length?[grid(extras)]:[]),grid(roomCards,extras.length?1:2)];
     const result={views:[view('Home','home',sections,false),...pages]};
     for(const page of result.views){
@@ -537,7 +536,7 @@ const tr=globalThis.ARGlassI18n.t;
       }else{
         fields.append(create('p',this.t('Dashboard corrente: /')+this.currentPath));
       }
-      if(!this.quick)fields.append(this.entityField(this.t('Meteo (facoltativo)'),this.model.weather,v=>this.model.weather=v,id=>domain(id)==='weather'));
+      fields.append(this.entityField(this.t('Meteo (facoltativo)'),this.model.weather,v=>this.model.weather=v,id=>domain(id)==='weather'));
       main.append(fields);if(this.quick)return;
       const design=create('div');design.className='fields spaced';
       design.append(this.field(this.t('Layout'),this.model.layout,v=>this.model.layout=v,[['balanced',this.t('Bilanciato · tablet e desktop')],['wide',this.t('Ampio · una colonna')]]),
@@ -771,6 +770,7 @@ const tr=globalThis.ARGlassI18n.t;
     }
     suggestFeature(key){
       const ids=this.ids(),unique=list=>list.length===1?list[0]:'';
+      if(key==='air')for(const field of ['air','humidity','pm','tvoc'])if(this.model[field]===undefined){const list=ids.filter(id=>globalThis.ARGlassAir.matches(id,this.h?.states?.[id],field));if(list.length===1)this.model[field]=list[0];}
       if(key==='robot'&&!this.model.robot)this.model.robot=unique(ids.filter(id=>domain(id)==='vacuum'));
       if(key==='security'&&!this.model.alarm)this.model.alarm=unique(ids.filter(id=>domain(id)==='alarm_control_panel'));
     }
@@ -793,9 +793,13 @@ const tr=globalThis.ARGlassI18n.t;
       main.append(create('p',this.t('Scegli i centri da aggiungere alla Home. Puoi configurarli anche in seguito.')));
       const checks=create('div');checks.className='features';
       for(const [key,label] of [['air',this.t('Qualità dell’aria')],['energy',this.t('Energia')],['floorplan',this.t('Planimetria')],['battery',this.t('Centro batterie')],['robot',this.t('Robot aspirapolvere')],['security',this.t('Sicurezza')]]){
-        checks.append(this.check(label,f[key],v=>{f[key]=v;if(v&&this.quick)this.suggestFeature(key);this.render();}));
+        checks.append(this.check(label,f[key],v=>{f[key]=v;if(v)this.suggestFeature(key);this.render();}));
       }
       main.append(checks);
+      if(f.air){const airFields=create('div');airFields.className='fields spaced';
+        for(const [k,label] of [['air',this.t('Qualità dell’aria')],['humidity',this.t('Umidità')],['pm','PM2.5'],['tvoc','TVOC']])airFields.append(this.entityField(label,this.model[k],v=>this.model[k]=v,id=>id===this.model[k]||globalThis.ARGlassAir.matches(id,this.h?.states?.[id],k)));
+        main.append(create('h3',this.t('Qualità dell’aria')),airFields);
+      }
       if(this.quick){
         main.append(create('p',this.t('I dettagli dei centri sono facoltativi: puoi configurarli dopo la creazione.')));
         if(f.energy){
@@ -809,8 +813,6 @@ const tr=globalThis.ARGlassI18n.t;
         if(f.air||f.energy||f.robot||f.security){main.append(this.button(this.t(this.featureDetails?'Nascondi dettagli':'Personalizza le funzioni'),()=>{this.featureDetails=!this.featureDetails;this.render();}));if(!this.featureDetails)return;}
       }
       const fields=create('div');fields.className='fields spaced';
-      const sensor=id=>domain(id)==='sensor';
-      if(f.air)for(const [k,label] of [['air',this.t('Qualità dell’aria')],['humidity',this.t('Umidità')],['pm','PM2.5'],['tvoc','TVOC']])fields.append(this.entityField(label,this.model[k],v=>this.model[k]=v,sensor));
       if(f.robot)fields.append(this.entityField(this.t('Robot'),this.model.robot,v=>this.model.robot=v,id=>domain(id)==='vacuum'));
       if(f.security)fields.append(this.entityField(this.t('Allarme'),this.model.alarm,v=>this.model.alarm=v,id=>domain(id)==='alarm_control_panel'));
       main.append(fields);if(f.energy)this.renderEnergy(main);

@@ -2,6 +2,32 @@
 const tr=globalThis.ARGlassI18n.t;
 
   const TAG='ar-glass-universal-overview';
+  const airLink=(c)=>{
+    const parts=/^\/([a-z0-9_-]+)\/([a-z0-9_-]+)$/i.exec(c?.navigation_path||'');
+    if(c?.mode!=='metric'||!parts)return null;
+    const field=c.linked_field||((parts[2]==='aria'&&c.icon==='mdi:air-filter')?'air_entity':'');
+    if(!['air_entity','humidity_entity'].includes(field))return null;
+    return {root:parts[1],view:parts[2],field};
+  };
+  const pageCache=new WeakMap();
+  function readDashboard(h,root){
+    // Share one read-only request between indicators; never write dashboard config.
+    const connection=h.connection||h;
+    let cache=pageCache.get(connection);if(!cache){cache=new Map();pageCache.set(connection,cache);}
+    const old=cache.get(root);if(old&&Date.now()-old.at<10000)return old.promise;
+    const promise=Promise.resolve().then(()=>h.callWS({type:'lovelace/config',url_path:root})).then(x=>x?.config||x);
+    cache.set(root,{at:Date.now(),promise});
+    promise.catch(()=>{if(cache.get(root)?.promise===promise)cache.delete(root);});
+    return promise;
+  }
+  function findAirCard(view){
+    const stack=[...(view?.cards||[]),...(view?.sections||[])];
+    while(stack.length){const c=stack.shift();if(!c||typeof c!=='object')continue;
+      if(c.type==='custom:ar-glass-universal-sensor'&&(c.profile||'air')==='air')return c;
+      if(Array.isArray(c.cards))stack.push(...c.cards);
+    }
+    return null;
+  }
   class Overview extends HTMLElement {
     static getStubConfig(){return {mode:'metric',name:tr(this,"Sensore"),icon:'mdi:chart-line',accent:'#7dd3fc'};}
     static getEditorForm(){return {schema:[
@@ -11,7 +37,7 @@ const tr=globalThis.ARGlassI18n.t;
     ],computeLabel:f=>tr(this,({mode:'Modalità di visualizzazione',name:'Nome visualizzato',icon:'Icona',entity:'Entità',accent:'Colore icona',surface:'Colore sfondo',glass:'Effetto Glass',subtitle:'Sottotitolo',navigation_path:'Percorso pagina'})[f.name]||f.name)};}
     static getConfigElement(){
       const editor=document.createElement('ar-glass-universal-color-editor');
-      editor.setDefinition(this.getEditorForm(),config=>({accent:'#7dd3fc',surface:config.mode==='metric'?'#25384e':'#233b55'}));
+      editor.setDefinition(this.getEditorForm(),config=>({accent:'#7dd3fc',surface:config.mode==='metric'?'#25384e':'#233b55'}),(schema,config)=>schema.map(f=>f.name==='entity'&&config.mode==='header'?{...f,selector:{entity:{domain:'weather'}}}:f));
       return editor;
     }
     constructor(){
@@ -19,7 +45,7 @@ const tr=globalThis.ARGlassI18n.t;
       this.shadowRoot.innerHTML=`<style>
         :host{display:block;min-width:0;container-type:inline-size}[hidden]{display:none!important}ha-card{box-sizing:border-box;color:#f1f5f9;border-radius:21px;border:1px solid rgba(226,232,240,.20);box-shadow:0 6px 20px #0003,inset 0 1px 0 #ffffff1a;backdrop-filter:blur(var(--ar-glass-blur,8px));background:linear-gradient(140deg,var(--ar-glass-surface,rgba(140,179,220,.19)),rgba(18,30,49,.78));padding:13px;min-height:112px;display:flex;gap:10px;align-items:center;cursor:pointer}
         ha-card.header{background:linear-gradient(125deg,var(--ar-glass-surface,rgba(89,148,207,.30)),rgba(15,27,45,.85) 65%,rgba(84,127,164,.20));min-height:84px}
-        ha-icon{--mdc-icon-size:34px;color:var(--accent,#7dd3fc);flex-shrink:0}.text{min-width:0;flex:1}.name{font-size:15px;font-weight:650;overflow-wrap:anywhere}.value{font-size:26px;font-weight:700;overflow-wrap:anywhere}.header .name{font-size:clamp(17px,3vw,26px)}.header .value{font-size:12px;color:#b4c3d6;font-weight:normal}.clock{font-size:clamp(22px,4vw,36px);font-weight:700;text-align:right}.weather{font-size:12px;text-align:right;color:#fbbf24;display:flex;align-items:center;justify-content:flex-end;gap:5px}.weather ha-icon{--mdc-icon-size:20px;color:#fbbf24}.room-header .clock{background:#0f172a59;border:1px solid #e2e8f924;border-radius:18px;padding:10px 14px;font-size:clamp(20px,4vw,32px)}
+        ha-icon{--mdc-icon-size:34px;color:var(--accent,#7dd3fc);flex-shrink:0}.text{min-width:0;flex:1}.name{font-size:15px;font-weight:650;overflow-wrap:anywhere}.value{font-size:clamp(18px,8cqi,26px);font-weight:700;overflow-wrap:normal;font-variant-numeric:tabular-nums}.header .name{font-size:clamp(17px,3vw,26px)}.header .value{font-size:12px;color:#b4c3d6;font-weight:normal}.clock{font-size:clamp(22px,4vw,36px);font-weight:700;text-align:right}.weather{font-size:12px;text-align:right;color:#fbbf24;display:flex;align-items:center;justify-content:flex-end;gap:5px}.weather ha-icon{--mdc-icon-size:20px;color:#fbbf24}.room-header .clock{background:#0f172a59;border:1px solid #e2e8f924;border-radius:18px;padding:10px 14px;font-size:clamp(20px,4vw,32px)}
         .right{min-width:0;flex:0 1 auto}.weather{flex-wrap:wrap}.weather span{overflow-wrap:anywhere}
         @container(max-width:370px){ha-card.header{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px}.header>.right{grid-column:2;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}.header .clock{font-size:22px;text-align:left}.header .weather{justify-content:flex-start;text-align:left}.header ha-icon{--mdc-icon-size:26px}.room-header .clock{padding:7px 10px}}
         @container(max-width:220px){ha-card:not(.header){display:grid;grid-template-columns:1fr;gap:5px;padding:11px;align-content:center}.name{font-size:13px}.value{font-size:20px}ha-icon{--mdc-icon-size:25px}}
@@ -28,13 +54,20 @@ const tr=globalThis.ARGlassI18n.t;
       this.$('ha-card').onclick=()=>this.activate();
       this.$('ha-card').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();this.activate();}};
     }
-    setConfig(c){this.c=c;this.render();}
-    set hass(h){this.h=h;;globalThis.ARGlassI18n.sync(this);this.render();}
-    connectedCallback(){this.timer=setInterval(()=>this.render(),15000);}
+    setConfig(c){this.c=c;this.linkedId=undefined;this.linkReadAt=0;this.render();this.refreshLinked();}
+    set hass(h){this.h=h;globalThis.ARGlassI18n.sync(this);this.render();this.refreshLinked();}
+    connectedCallback(){this.timer=setInterval(()=>{this.render();this.refreshLinked();},15000);this.refreshLinked();}
     disconnectedCallback(){clearInterval(this.timer);}
+    refreshLinked(){const link=airLink(this.c),h=this.h;if(!link||!h?.callWS||this.linkPending||Date.now()-(this.linkReadAt||0)<10000)return;
+      this.linkReadAt=Date.now();const config=this.c;this.linkPending=true;
+      return readDashboard(h,link.root).then(data=>{if(this.c!==config)return;const card=findAirCard(data?.views?.find(v=>v.path===link.view));this.linkedId=card?(card[link.field]||''):undefined;this.render();}).catch(()=>{}).finally(()=>{this.linkPending=false;});
+    }
+    effectiveEntity(){const c=this.c,states=this.h?.states||{};if(c.mode==='header'){if(typeof c.entity==='string'&&c.entity.startsWith('weather.'))return c.entity;if(c.weather_auto===false)return '';const ids=Object.keys(states).filter(id=>id.startsWith('weather.'));return ids.length===1?ids[0]:'';}
+      if(airLink(c)&&this.linkedId!==undefined)return this.linkedId;return c.entity;
+    }
     render(){
       if(!this.c)return;
-      const c=this.c,e=this.h?.states?.[c.entity],a=e?.attributes||{},header=c.mode==='header',roomHeader=c.mode==='room_header';
+      const c=this.c,e=this.h?.states?.[this.effectiveEntity()],a=e?.attributes||{},header=c.mode==='header',roomHeader=c.mode==='room_header';
       this.$('ha-card').classList.toggle('header',header||roomHeader);
       this.$('ha-card').classList.toggle('room-header',roomHeader);
       const surface=/^#[a-f0-9]{6}$/i.test(c.surface||'')?c.surface+({soft:'75',classic:'a8',strong:'dc'}[c.glass]||'a8'):'';
@@ -47,9 +80,11 @@ const tr=globalThis.ARGlassI18n.t;
       this.$('.name').textContent=header?(c.name||t('Seleziona il nome','Choose a name')):(c.name||a.friendly_name||t('Indicatore','Metric'));
       this.$('.right').hidden=!(header||roomHeader);
       const known=e&&!['unknown','unavailable',''].includes(e.state);
-      const translated=it?{good:'Buona',medium:'Media',moderate:'Moderata',poor:'Scarsa',bad:'Scarsa',excellent:'Ottima'}:{good:'Good',medium:'Medium',moderate:'Moderate',poor:'Poor',bad:'Poor',excellent:'Excellent'};
+      const translated=it?{good:'Buona',fair:'Discreta',medium:'Media',moderate:'Moderata',poor:'Scarsa',bad:'Scarsa',unhealthy:'Insalubre',very_poor:'Molto scarsa',very_bad:'Molto scarsa',excellent:'Ottima'}:{good:'Good',fair:'Fair',medium:'Medium',moderate:'Moderate',poor:'Poor',bad:'Poor',unhealthy:'Unhealthy',very_poor:'Very poor',very_bad:'Very poor',excellent:'Excellent'};
+      const unit=a.unit_of_measurement||'';let formatted=known?(translated[e.state]||e.state)+(unit?' '+unit:''):'—';
+      if(known&&String(e.state).trim()!==''&&Number.isFinite(Number(e.state))){const n=Number(e.state);formatted=['EUR','€'].includes(unit)?n.toLocaleString(locale,{style:'currency',currency:'EUR'}):n.toLocaleString(locale,{maximumFractionDigits:2})+(unit?' '+unit:'');}
       const date=new Date();
-      this.$('.value').textContent=roomHeader?(c.subtitle||t('Controlli della stanza','Room controls')):header?date.toLocaleDateString(locale,{weekday:'long',day:'numeric',month:'long'}):known?(translated[e.state]||e.state)+(a.unit_of_measurement?' '+a.unit_of_measurement:''):'—';
+      this.$('.value').textContent=roomHeader?(c.subtitle||t('Controlli della stanza','Room controls')):header?date.toLocaleDateString(locale,{weekday:'long',day:'numeric',month:'long'}):formatted;
       this.$('.clock').textContent=roomHeader?(known?e.state+' '+(a.unit_of_measurement||''):'—'):date.toLocaleTimeString(locale,{hour:'2-digit',minute:'2-digit'});
       const conditions={
         sunny:['mdi:weather-sunny','Soleggiato'],'clear-night':['mdi:weather-night','Sereno'],
@@ -61,7 +96,8 @@ const tr=globalThis.ARGlassI18n.t;
         windy:['mdi:weather-windy','Vento'],'windy-variant':['mdi:weather-windy-variant','Ventoso'],
         exceptional:['mdi:alert-circle-outline','Meteo eccezionale']
       };
-      this.$('.weather').hidden=!header||!known;
+      this.$('.weather').hidden=!header||(!known&&c.weather_auto===false);
+      if(header&&!known&&c.weather_auto!==false){this.$('#weather-icon').setAttribute('icon','mdi:weather-cloudy-alert');this.$('#weather-text').textContent=this.effectiveEntity()?t('Meteo non disponibile','Weather unavailable'):t('Seleziona il meteo','Select weather');}
       if(header&&known){
         const w=conditions[e.state]||['mdi:weather-cloudy-alert','Meteo non disponibile'];
         const english={sunny:'Sunny','clear-night':'Clear night',partlycloudy:'Partly cloudy',cloudy:'Cloudy',rainy:'Rainy',pouring:'Heavy rain',snowy:'Snowy','snowy-rainy':'Sleet',fog:'Fog',hail:'Hail',lightning:'Thunderstorms','lightning-rainy':'Thunderstorms and rain',windy:'Windy','windy-variant':'Windy',exceptional:'Exceptional weather'};
@@ -74,7 +110,7 @@ const tr=globalThis.ARGlassI18n.t;
     activate(){
       if(/^\/(?!\/)[a-z0-9_/-]+$/i.test(this.c.navigation_path||'')){
         history.pushState(null,'',this.c.navigation_path);window.dispatchEvent(new CustomEvent('location-changed',{detail:{replace:false}}));
-      }else if(this.h?.states?.[this.c.entity])this.dispatchEvent(new CustomEvent('hass-more-info',{detail:{entityId:this.c.entity},bubbles:true,composed:true}));
+      }else if(this.h?.states?.[this.effectiveEntity()])this.dispatchEvent(new CustomEvent('hass-more-info',{detail:{entityId:this.effectiveEntity()},bubbles:true,composed:true}));
     }
     getGridOptions(){return {columns:['header','room_header'].includes(this.c?.mode)?12:6,rows:'auto',min_columns:4};}
   }

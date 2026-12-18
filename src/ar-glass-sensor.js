@@ -10,10 +10,11 @@ const definitions=[
  ['pm_entity','PM2.5','mdi:blur',''],
  ['tvoc_entity','TVOC','mdi:molecule','']
 ];
+const fieldKeys={air_entity:'air',humidity_entity:'humidity',pm_entity:'pm',tvoc_entity:'tvoc'};
 const valid=e=>typeof e==='string'&&/^(sensor|binary_sensor)\.[a-z0-9_]+$/.test(e);
 const numeric=v=>v!==null&&v!==undefined&&String(v).trim()!==''&&Number.isFinite(Number(v));
 const known=e=>e&&e.state!==''&&!['unknown','unavailable'].includes(e.state);
-const words={good:'Buona',medium:'Media',moderate:'Moderata',poor:'Scarsa',bad:'Scarsa',unhealthy:'Insalubre',very_poor:'Molto scarsa',excellent:'Ottima',low:'Basso',high:'Alto',normal:'Normale',on:'Attivo',off:'Disattivo'};
+const words={good:'Buona',medium:'Media',moderate:'Moderata',fair:'Discreta',poor:'Scarsa',bad:'Scarsa',unhealthy:'Insalubre',very_poor:'Molto scarsa',very_bad:'Molto scarsa',excellent:'Ottima',low:'Basso',high:'Alto',normal:'Normale',on:'Attivo',off:'Disattivo'};
 const tone={good:'#6ee7b7',excellent:'#6ee7b7',low:'#6ee7b7',normal:'#6ee7b7',medium:'#facc75',moderate:'#facc75',high:'#fca5a5',poor:'#f87171',bad:'#f87171',unhealthy:'#f87171',very_poor:'#f87171'};
 const text=(e,scope)=>!known(e)?'—':numeric(e.state)?Number(e.state).toLocaleString(globalThis.ARGlassI18n.locale(scope),{maximumFractionDigits:2}):words[e.state.toLowerCase()]?tr(scope,words[e.state.toLowerCase()]):e.state;
 const unit=e=>known(e)?(e.attributes?.unit_of_measurement||''):'';
@@ -27,6 +28,7 @@ class ARGlassSensor extends HTMLElement {
  this.$('generic').onclick=()=>this._more(this._config?.entity);
  }
  static getStubConfig(){return {profile:'air'};}
+ static getConfigElement(){return document.createElement('ar-glass-air-sensor-editor');}
  static getConfigForm(){return {schema:[{name:'profile',selector:{select:{mode:'dropdown',options:[{value:'air',label:tr(this,"Qualità dell’aria")},{value:'generic',label:tr(this,"Sensore singolo")}]}}},{name:'name',selector:{text:{}}},{name:'icon',selector:{icon:{}}},{name:'entity',selector:{entity:{domain:['sensor','binary_sensor']}}},...definitions.map(([name])=>({name,selector:{entity:{domain:'sensor'}}}))],computeLabel:s=>({profile:tr(this,"Tipo di scheda"),name:tr(this,"Nome visualizzato (opzionale)"),icon:tr(this,"Icona (opzionale)"),entity:tr(this,"Entità (solo sensore singolo)"),air_entity:tr(this,"Qualità dell’aria (sostituzione opzionale)"),humidity_entity:tr(this,"Umidità (sostituzione opzionale)"),pm_entity:tr(this,"PM2.5 (sostituzione opzionale)"),tvoc_entity:tr(this,"TVOC (sostituzione opzionale)")})[s.name]||s.name};}
  setConfig(config){if(!config)throw new Error(tr(this,"Configurazione mancante"));const c={profile:'air',...config};if(!['air','generic'].includes(c.profile))throw new Error(tr(this,"Profilo non valido"));for(const id of [c.entity,...definitions.map(([k])=>c[k])])if(id&&!valid(id))throw new Error(tr(this,"Entità sensore non valida"));this._config=c;this._render();}
  set hass(hass){this._hass=hass;;globalThis.ARGlassI18n.sync(this);this._render();}
@@ -40,6 +42,38 @@ class ARGlassSensor extends HTMLElement {
  this.$('hint').textContent=missing.length?(air?tr(this,"Dati non disponibili: "):'')+missing.join(' · '):'';this.$('hint').hidden=!missing.length;
  }
 }
+
+// A compact editor uses only compatible air sensors. Existing explicit selections
+// remain available even if integrations expose incomplete metadata.
+class AirSensorEditor extends HTMLElement {
+ constructor(){super();this.attachShadow({mode:'open'});this.shadowRoot.innerHTML='<style>:host{display:block;width:100%;min-width:0}ha-form{display:block;min-width:0;width:100%}</style><ha-form></ha-form>';
+ this.form=this.shadowRoot.querySelector('ha-form');
+ this.form.addEventListener('value-changed',ev=>{
+   ev.stopPropagation();if(!this.config)return;
+   const next={...this.config,...ev.detail.value};
+   for(const f of this.schema||[])if(!Object.hasOwn(ev.detail.value||{},f.name))delete next[f.name];
+   this.setConfig(next);this.dispatchEvent(new CustomEvent('config-changed',{detail:{config:next},bubbles:true,composed:true}));
+ });
+ }
+ setConfig(c){this.config={profile:'air',...c};this.update();}
+ set hass(h){this.h=h;this.form.hass=h;globalThis.ARGlassI18n.sync(this);this.update();}
+ update(){
+   if(!this.config||!this.h)return;
+   const def=ARGlassSensor.getConfigForm();
+   const states=this.h.states||{},air=this.config.profile!=='generic';
+   const schema=def.schema.filter(f=>air?f.name!=='entity':!(f.name in fieldKeys)).map(f=>{
+     if(!(f.name in fieldKeys))return f;
+     const ids=globalThis.ARGlassAir.candidates(states,fieldKeys[f.name]);
+     const selected=this.config[f.name];if(selected&&!ids.includes(selected))ids.unshift(selected);
+     return {...f,selector:{select:{mode:'dropdown',options:[{value:'',label:tr(this,'Nessuno')},...ids.map(id=>({value:id,label:(states[id]?.attributes?.friendly_name||id)+' · '+id}))]}}};
+   });
+   const signature=JSON.stringify(schema);if(signature!==this.signature){this.signature=signature;this.schema=schema;this.form.schema=schema;this.form.computeLabel=def.computeLabel;}
+   const data=Object.fromEntries(schema.filter(f=>this.config[f.name]!==undefined).map(f=>[f.name,this.config[f.name]]));
+   const ds=JSON.stringify(data);if(ds!==this.dataSignature){this.dataSignature=ds;this.form.data=data;}
+ }
+}
+if(!customElements.get('ar-glass-air-sensor-editor'))customElements.define('ar-glass-air-sensor-editor',AirSensorEditor);
+
 if(!customElements.get(TAG))customElements.define(TAG,ARGlassSensor);
 window.customCards=window.customCards||[];if(!window.customCards.some(c=>c.type===TAG))window.customCards.push({type:TAG,get name(){return "AR Glass Dashboard · "+tr(null,"Sensori e qualità dell’aria");},get description(){return tr(null,"Qualità dell’aria, umidità, PM2.5, TVOC o sensore singolo.");},preview:false});
 })();

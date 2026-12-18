@@ -32,7 +32,7 @@ Anteprime illustrative basate sul design della dashboard, con entità e valori f
 
 ## English
 
-> **Public beta v0.6.2.** Automated simulated checks passed. The complete real-device and multi-household test is pending. Start with a separate test dashboard and non-critical devices. The project is independent and not affiliated with Home Assistant, its Marketplace or HACS.
+> **Public beta v0.6.3.** Automated simulated checks passed. The complete real-device and multi-household test is pending. Start with a separate test dashboard and non-critical devices. The project is independent and not affiliated with Home Assistant, its Marketplace or HACS.
 
 ### Features
 
@@ -73,10 +73,12 @@ This is a custom repository, not a listing in the default HACS catalog. See the 
 1. Download `ar-glass-dashboard.js` from the repository.
 2. Copy it to `/config/www/ar-glass-dashboard/ar-glass-dashboard.js` on Home Assistant (create the directory if needed).
 3. Open **Settings → Dashboards → Resources** (enable advanced mode in your profile if necessary).
-4. Add `/local/ar-glass-dashboard/ar-glass-dashboard.js?v=0.6.2` as a **JavaScript module**. Reload the browser.
+4. Add `/local/ar-glass-dashboard/ar-glass-dashboard.js?v=0.6.3` as a **JavaScript module**. Reload the browser.
 5. Update an older Universal installation by replacing its existing resource rather than loading both bundles. Existing card IDs remain compatible.
 
 ### Guided setup
+
+Weather is available in quick setup as well. Air quality selectors list relevant sensors only; the Home air indicator reads the air-page configuration of the same dashboard. EUR amounts use two decimal places.
 
 Quick setup (default) displays only essential choices. Confirm detected rooms without opening their details, enable optional centers and review the result. Full setup exposes visual settings and entity filters; switching modes preserves selections. The energy suggestion button fills only period totals with a single candidate; verify each selection. Details remain editable after creation.
 
@@ -113,7 +115,7 @@ See [beta test checklist](docs/BETA-TEST.md), [changelog](CHANGELOG.md), and [se
 
 ## Italiano
 
-> **Beta pubblica v0.6.2.** I controlli automatici simulati sono riusciti. Il collaudo completo su dispositivi reali e abitazioni diverse è ancora da effettuare. Inizia con una dashboard di prova separata e dispositivi non critici. Progetto indipendente, non affiliato a Home Assistant, al suo Marketplace o a HACS.
+> **Beta pubblica v0.6.3.** I controlli automatici simulati sono riusciti. Il collaudo completo su dispositivi reali e abitazioni diverse è ancora da effettuare. Inizia con una dashboard di prova separata e dispositivi non critici. Progetto indipendente, non affiliato a Home Assistant, al suo Marketplace o a HACS.
 
 ### Funzioni
 
@@ -154,10 +156,12 @@ Il progetto è predisposto come repository personalizzato; non è ancora present
 1. Scarica `ar-glass-dashboard.js` dal repository.
 2. Copialo in `/config/www/ar-glass-dashboard/ar-glass-dashboard.js` (crea la cartella se mancante).
 3. In Home Assistant apri **Impostazioni → Dashboard → Risorse** (se necessario abilita la modalità avanzata nel profilo).
-4. Aggiungi `/local/ar-glass-dashboard/ar-glass-dashboard.js?v=0.6.2` come **Modulo JavaScript**. Ricarica il browser.
+4. Aggiungi `/local/ar-glass-dashboard/ar-glass-dashboard.js?v=0.6.3` come **Modulo JavaScript**. Ricarica il browser.
 5. Se possiedi una precedente installazione Universal, sostituisci la risorsa esistente. Gli ID tecnici delle card rimangono compatibili.
 
 ### Configurazione guidata
+
+Il meteo è selezionabile anche in modalità rapida. I quattro campi del centro aria mostrano solo sensori pertinenti; il riepilogo Home legge la configurazione della pagina Aria della stessa dashboard. I costi sono formattati in euro con due decimali.
 
 La modalità rapida (predefinita) mostra solo le scelte essenziali. Conferma le stanze rilevate senza aprirne i dettagli, abilita i centri desiderati e controlla il riepilogo. La modalità completa rende disponibili le impostazioni grafiche e i filtri. Puoi cambiare modalità senza perdere le selezioni. In Energia, il pulsante dei suggerimenti compila solo i totali di periodo con un unico candidato; verifica sempre ogni associazione. I dettagli restano configurabili dopo la creazione.
 
