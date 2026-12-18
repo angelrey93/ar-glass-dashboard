@@ -3,6 +3,12 @@
 const tr=globalThis.ARGlassI18n.t;
 
   const translations={
+  "Citofono": "Intercom",
+  "Sensore chiamata": "Doorbell event",
+  "Pulsante apertura portone": "Door release button",
+  "Nome stream go2rtc (audio facoltativo)": "go2rtc stream name (optional audio)",
+  "Seleziona esplicitamente il pulsante di apertura. L’audio richiede uno stream go2rtc e WebRTC Camera compatibile.": "Explicitly select the door release button. Audio requires a go2rtc stream and compatible WebRTC Camera.",
+  "Mostra altri eventi e pulsanti": "Show other events and buttons",
   "Configurazione rapida": "Quick setup",
   "Configurazione completa": "Full setup",
   "Parti dalle impostazioni consigliate. Puoi personalizzare tutto in seguito.": "Start with recommended settings. You can customize everything later.",
@@ -266,7 +272,7 @@ const tr=globalThis.ARGlassI18n.t;
     const f=model.features;
     if(f.air){
       metrics.push(overview(t("Qualità dell’aria"),'mdi:air-filter',{...(model.air?{entity:model.air}:{}),linked_field:'air_entity',accent:'#34d399',navigation_path:'/'+root+'/aria'}));
-      if(model.humidity)metrics.push(overview(t('Umidità'),'mdi:water-percent',{entity:model.humidity,linked_field:'humidity_entity',navigation_path:'/'+root+'/aria'}));
+      metrics.push(overview(t('Umidità'),'mdi:water-percent',{...(model.humidity?{entity:model.humidity}:{}),linked_field:'humidity_entity',navigation_path:'/'+root+'/aria'}));
       const card={type:prefix+'sensor',profile:'air',...Object.fromEntries([['air_entity',model.air],['humidity_entity',model.humidity],['pm_entity',model.pm],['tvoc_entity',model.tvoc]].filter(([,id])=>validId(id)))};
       pages.push(view(t("Qualità dell’aria"),'aria',[grid([card])]));
     }
@@ -292,6 +298,11 @@ const tr=globalThis.ARGlassI18n.t;
     if(f.security){
       extras.push(overview(t('Sicurezza'),'mdi:shield-home',{...(validId(model.alarm)?{entity:model.alarm}:{}),navigation_path:'/'+root+'/sicurezza'}));
       pages.push({title:t('Centro sicurezza'),path:'sicurezza',subview:true,type:'panel',cards:[{type:prefix+'security-wide',name:t('Sicurezza casa'),...(validId(model.alarm)?{ring:model.alarm}:{}),blink_snapshot:false}]});
+    }
+    if(f.intercom){
+      const ding=/^(?:binary_sensor|event)\.[a-z0-9_]+$/.test(model.intercomDing||'')?model.intercomDing:'';
+      const door=/^button\.[a-z0-9_]+$/.test(model.intercomDoor||'')?model.intercomDoor:'';
+      extras.push({type:prefix+'intercom',name:t('Citofono'),...(ding?{ding}:{}),...(door?{door}:{}),...(model.intercomStream?.trim()?{stream:model.intercomStream.trim()}:{}),duration:120,grid_options:{columns:'full',rows:'auto'}});
     }
     const header=overview(model.name.trim()||'Smart Home',model.homeIcon||'mdi:home-automation',{mode:'header',accent:homeAccent,glass,...(validId(model.weather)?{entity:model.weather}:model.weather===''?{weather_auto:false}:{}),grid_options:{columns:'full',rows:'auto'}});
     const sections=[grid([header],2),...(metrics.length?[grid(metrics,2)]:[]),...(extras.length?[grid(extras)]:[]),grid(roomCards,extras.length?1:2)];
@@ -351,7 +362,7 @@ const tr=globalThis.ARGlassI18n.t;
     constructor(){
       super();this.attachShadow({mode:'open'});
       this.step=0;this.quick=true;this.featureDetails=false;this.expandedRoomId=null;this.pathTouched=false;
-      this.model={name:'La mia Smart Home',path:'ar-glass-casa',destination:'new',layout:'balanced',glass:'classic',homeAccent:'#7dd3fc',rooms:[],features:{air:false,energy:false,floorplan:false,battery:true,robot:false,security:false}};
+      this.model={name:'La mia Smart Home',path:'ar-glass-casa',destination:'new',layout:'balanced',glass:'classic',homeAccent:'#7dd3fc',rooms:[],features:{air:false,energy:false,floorplan:false,battery:true,robot:false,security:false,intercom:false}};
       this.catalog=new Map();this.areaIndex=new Map();this.areaNames=new Map();this.deviceNames=new Map();this.roomFilters=new Map();this.energyTab='giorno';this.energyFilters=new Map();
       this.shadowRoot.innerHTML=`<style>
       :host{display:block;min-width:0;color:#f1f5f9}*{box-sizing:border-box}ha-card{background:linear-gradient(145deg,#293e55,#17283c 85%);color:#f1f5f9;border:1px solid #dbeafe35;border-radius:22px;padding:18px;backdrop-filter:blur(8px);box-shadow:0 6px 20px #0003}
@@ -774,6 +785,7 @@ const tr=globalThis.ARGlassI18n.t;
       if(key==='robot'&&!this.model.robot)this.model.robot=unique(ids.filter(id=>domain(id)==='vacuum'));
       if(key==='security'&&!this.model.alarm)this.model.alarm=unique(ids.filter(id=>domain(id)==='alarm_control_panel'));
     }
+    intercomCandidates(kind,all=false){return this.ids().filter(id=>{const d=domain(id);if(kind==='ding'&&!['event','binary_sensor'].includes(d)||kind==='door'&&d!=='button')return false;if(all)return true;const n=normalize(id+' '+this.display(id));return kind==='ding'?/\b(?:ding|doorbell|campanello|citofono|intercom|chiamata|suoneria)\b/.test(n):/\b(?:apri|apertura|unlock|open|release|sblocca|sblocco)\b/.test(n)&&/\b(?:porta|portone|door|gate|ingresso|intercom|citofono|lock)\b/.test(n);});}
     suggestedEnergyTotals(){
       const applied=[];
       for(const mode of energyModes){
@@ -792,13 +804,20 @@ const tr=globalThis.ARGlassI18n.t;
       const f=this.model.features;
       main.append(create('p',this.t('Scegli i centri da aggiungere alla Home. Puoi configurarli anche in seguito.')));
       const checks=create('div');checks.className='features';
-      for(const [key,label] of [['air',this.t('Qualità dell’aria')],['energy',this.t('Energia')],['floorplan',this.t('Planimetria')],['battery',this.t('Centro batterie')],['robot',this.t('Robot aspirapolvere')],['security',this.t('Sicurezza')]]){
+      for(const [key,label] of [['air',this.t('Qualità dell’aria')],['energy',this.t('Energia')],['floorplan',this.t('Planimetria')],['battery',this.t('Centro batterie')],['robot',this.t('Robot aspirapolvere')],['security',this.t('Sicurezza')],['intercom',this.t('Citofono')]]){
         checks.append(this.check(label,f[key],v=>{f[key]=v;if(v)this.suggestFeature(key);this.render();}));
       }
       main.append(checks);
       if(f.air){const airFields=create('div');airFields.className='fields spaced';
         for(const [k,label] of [['air',this.t('Qualità dell’aria')],['humidity',this.t('Umidità')],['pm','PM2.5'],['tvoc','TVOC']])airFields.append(this.entityField(label,this.model[k],v=>this.model[k]=v,id=>id===this.model[k]||globalThis.ARGlassAir.matches(id,this.h?.states?.[id],k)));
         main.append(create('h3',this.t('Qualità dell’aria')),airFields);
+      }
+      if(f.security)main.append(this.entityField(this.t('Allarme'),this.model.alarm,v=>this.model.alarm=v,id=>domain(id)==='alarm_control_panel'));
+      if(f.intercom){const intercom=create('div');intercom.className='fields spaced';const dingIds=new Set(this.intercomCandidates('ding',this.intercomShowAll)),doorIds=new Set(this.intercomCandidates('door',this.intercomShowAll));
+        intercom.append(this.entityField(this.t('Sensore chiamata'),this.model.intercomDing,v=>this.model.intercomDing=v,id=>id===this.model.intercomDing||dingIds.has(id)),
+          this.entityField(this.t('Pulsante apertura portone'),this.model.intercomDoor,v=>this.model.intercomDoor=v,id=>id===this.model.intercomDoor||doorIds.has(id)),
+          this.field(this.t('Nome stream go2rtc (audio facoltativo)'),this.model.intercomStream,v=>this.model.intercomStream=v));
+        main.append(create('h3',this.t('Citofono')),create('p',this.t('Seleziona esplicitamente il pulsante di apertura. L’audio richiede uno stream go2rtc e WebRTC Camera compatibile.')),intercom,this.check(this.t('Mostra altri eventi e pulsanti'),this.intercomShowAll,v=>{this.intercomShowAll=v;this.render();}));
       }
       if(this.quick){
         main.append(create('p',this.t('I dettagli dei centri sono facoltativi: puoi configurarli dopo la creazione.')));
@@ -814,7 +833,6 @@ const tr=globalThis.ARGlassI18n.t;
       }
       const fields=create('div');fields.className='fields spaced';
       if(f.robot)fields.append(this.entityField(this.t('Robot'),this.model.robot,v=>this.model.robot=v,id=>domain(id)==='vacuum'));
-      if(f.security)fields.append(this.entityField(this.t('Allarme'),this.model.alarm,v=>this.model.alarm=v,id=>domain(id)==='alarm_control_panel'));
       main.append(fields);if(f.energy)this.renderEnergy(main);
     }
     renderReview(main){

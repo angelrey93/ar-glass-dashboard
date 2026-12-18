@@ -32,7 +32,7 @@ Anteprime illustrative basate sul design della dashboard, con entità e valori f
 
 ## English
 
-> **Public beta v0.6.3.** Automated simulated checks passed. The complete real-device and multi-household test is pending. Start with a separate test dashboard and non-critical devices. The project is independent and not affiliated with Home Assistant, its Marketplace or HACS.
+> **Public beta v0.6.4.** Automated simulated checks passed. The complete real-device and multi-household test is pending. Start with a separate test dashboard and non-critical devices. The project is independent and not affiliated with Home Assistant, its Marketplace or HACS.
 
 ### Features
 
@@ -73,10 +73,12 @@ This is a custom repository, not a listing in the default HACS catalog. See the 
 1. Download `ar-glass-dashboard.js` from the repository.
 2. Copy it to `/config/www/ar-glass-dashboard/ar-glass-dashboard.js` on Home Assistant (create the directory if needed).
 3. Open **Settings → Dashboards → Resources** (enable advanced mode in your profile if necessary).
-4. Add `/local/ar-glass-dashboard/ar-glass-dashboard.js?v=0.6.3` as a **JavaScript module**. Reload the browser.
+4. Add `/local/ar-glass-dashboard/ar-glass-dashboard.js?v=0.6.4` as a **JavaScript module**. Reload the browser.
 5. Update an older Universal installation by replacing its existing resource rather than loading both bundles. Existing card IDs remain compatible.
 
 ### Guided setup
+
+Home alarm indicators now expose supported arm controls with confirmation or the native PIN dialog. Disarm always opens the native Home Assistant panel. Humidity is included when Air is enabled. The optional intercom requires explicit door-release selection and, for two-way audio, a compatible WebRTC Camera/go2rtc stream. Existing dashboards can add the humidity and intercom cards manually.
 
 Weather is available in quick setup as well. Air quality selectors list relevant sensors only; the Home air indicator reads the air-page configuration of the same dashboard. EUR amounts use two decimal places.
 
@@ -115,7 +117,7 @@ See [beta test checklist](docs/BETA-TEST.md), [changelog](CHANGELOG.md), and [se
 
 ## Italiano
 
-> **Beta pubblica v0.6.3.** I controlli automatici simulati sono riusciti. Il collaudo completo su dispositivi reali e abitazioni diverse è ancora da effettuare. Inizia con una dashboard di prova separata e dispositivi non critici. Progetto indipendente, non affiliato a Home Assistant, al suo Marketplace o a HACS.
+> **Beta pubblica v0.6.4.** I controlli automatici simulati sono riusciti. Il collaudo completo su dispositivi reali e abitazioni diverse è ancora da effettuare. Inizia con una dashboard di prova separata e dispositivi non critici. Progetto indipendente, non affiliato a Home Assistant, al suo Marketplace o a HACS.
 
 ### Funzioni
 
@@ -156,10 +158,12 @@ Il progetto è predisposto come repository personalizzato; non è ancora present
 1. Scarica `ar-glass-dashboard.js` dal repository.
 2. Copialo in `/config/www/ar-glass-dashboard/ar-glass-dashboard.js` (crea la cartella se mancante).
 3. In Home Assistant apri **Impostazioni → Dashboard → Risorse** (se necessario abilita la modalità avanzata nel profilo).
-4. Aggiungi `/local/ar-glass-dashboard/ar-glass-dashboard.js?v=0.6.3` come **Modulo JavaScript**. Ricarica il browser.
+4. Aggiungi `/local/ar-glass-dashboard/ar-glass-dashboard.js?v=0.6.4` come **Modulo JavaScript**. Ricarica il browser.
 5. Se possiedi una precedente installazione Universal, sostituisci la risorsa esistente. Gli ID tecnici delle card rimangono compatibili.
 
 ### Configurazione guidata
+
+La card Sicurezza della Home mostra i comandi di attivazione supportati, con conferma o pannello PIN nativo; la disattivazione apre sempre il pannello Home Assistant. Con Aria viene generato anche l’indicatore Umidità. Il citofono facoltativo richiede la scelta esplicita del pulsante di apertura; l’audio bidirezionale richiede WebRTC Camera/go2rtc compatibili. Nelle dashboard esistenti si possono aggiungere le due card manualmente.
 
 Il meteo è selezionabile anche in modalità rapida. I quattro campi del centro aria mostrano solo sensori pertinenti; il riepilogo Home legge la configurazione della pagina Aria della stessa dashboard. I costi sono formattati in euro con due decimali.
 

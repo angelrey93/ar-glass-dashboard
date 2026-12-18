@@ -1,5 +1,6 @@
 (() => {
 const en={
+  "Confermi l’attivazione dell’allarme?": "Confirm arming the alarm?",
   "Discreta": "Fair",
   "Centro sicurezza": "Security center",
   "Centro pulizia": "Cleaning center",
@@ -1437,7 +1438,7 @@ class ARGlassIntercom extends HTMLElement {
       isMqtt?e?.last_changed:(e?.state||'')
     );const age=Date.now()-timestamp;const ringing=isMqtt
       ? e?.state==='on'
-      : Number.isFinite(age)&&age>=0&&age<45000;const p=this.player;const connected=p?.pc?.connectionState==='connected'&&p?.video?.srcObject?.getAudioTracks?.().length>0;const status=this.$('status');status.textContent=p?(connected?tr(this,"Conversazione · "):tr(this,"Connessione · "))+Math.max(0,Math.ceil((this.until-Date.now())/1000))+' s':ringing?tr(this,"Chiamata in arrivo"):e&&e.state!=='unavailable'?tr(this,"In attesa"):tr(this,"Evento non disponibile");status.className='status '+(p?'active':ringing?'ring':'');this.$('answer').disabled=!!p||!this._hass;this.$('end').disabled=!p;const d=s[this.c.door];this.$('door').disabled=!!this.busy||!d||d.state==='unavailable';this.$('sound').hidden=!(p?.video?.srcObject&&(p.video.muted||p.video.paused));}
+      : Number.isFinite(age)&&age>=0&&age<45000;const p=this.player;const connected=p?.pc?.connectionState==='connected'&&p?.video?.srcObject?.getAudioTracks?.().length>0;const status=this.$('status');status.textContent=p?(connected?tr(this,"Conversazione · "):tr(this,"Connessione · "))+Math.max(0,Math.ceil((this.until-Date.now())/1000))+' s':ringing?tr(this,"Chiamata in arrivo"):e&&e.state!=='unavailable'?tr(this,"In attesa"):tr(this,"Evento non disponibile");status.className='status '+(p?'active':ringing?'ring':'');this.$('answer').disabled=!!p||!this._hass||!this.c.stream;this.$('end').disabled=!p;const d=s[this.c.door];this.$('door').disabled=!!this.busy||!/^button\.[a-z0-9_]+$/.test(this.c.door||'')||!d||d.state==='unavailable';this.$('sound').hidden=!(p?.video?.srcObject&&(p.video.muted||p.video.paused));}
   start(){if(this.player||!this._hass||!this.c.stream)return;if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia){this.note(tr(this,"Apri Home Assistant in HTTPS per il microfono."));return;}if(!customElements.get('webrtc-camera')){this.note(tr(this,"WebRTC Camera non caricato: controlla la risorsa."));return;}this.note('');const p=document.createElement('webrtc-camera');this.tracks=new Set();const tracks=this.tracks;this.player=p;this.until=Date.now()+this.c.duration*1000;
     try{p.setConfig({url:this.c.stream,mode:'webrtc',media:'audio,microphone',background:false,intersection:0,muted:false,ui:false,digital_ptz:false,style:'ha-card {background:transparent!important;border:0!important;box-shadow:none!important;} .player {height:1px!important;background:transparent!important;overflow:hidden;} video {height:1px!important;opacity:0;} .header {position:static!important;font-size:11px;color:var(--secondary-text-color,#b8c9da);overflow-wrap:anywhere;} .mode {pointer-events:none!important;} .status {overflow-wrap:anywhere;}' });
     // Guard a permission request that resolves after the user ends a call.
@@ -1445,14 +1446,14 @@ class ARGlassIntercom extends HTMLElement {
     p.hass=this._hass;this.$('player').appendChild(p);this.update();}catch{this.stop(tr(this,"Impossibile avviare WebRTC."));return;}
     this.stopTimer=setTimeout(()=>this.stop(tr(this,"Tempo massimo raggiunto.")),this.c.duration*1000);this.updateTimer=setInterval(()=>{if(Date.now()>=this.until)this.stop(tr(this,"Tempo massimo raggiunto."));else this.update();},500);}
   stop(message=''){clearTimeout(this.stopTimer);clearInterval(this.updateTimer);const p=this.player;this.player=null;if(p){for(const t of this.tracks||[])t.stop();try{p.remove();clearTimeout(p.disconnectTID);clearTimeout(p.reconnectTID);p.ondisconnect?.();}catch{} }this.tracks=null;this.note(message);this.update();}
-  async openDoor(){if(this.busy||!this._hass||!this._hass.states[this.c.door]||!window.confirm(tr(this,"Vuoi aprire il porta?")))return;this.busy=true;this.update();try{await this._hass.callService('button','press',{entity_id:this.c.door});this.note(tr(this,"Comando di apertura inviato."));}catch{this.note(tr(this,"Apertura non riuscita."));}finally{this.busy=false;this.update();}}
+  async openDoor(){if(this.busy||!this._hass||!/^button\.[a-z0-9_]+$/.test(this.c.door||'')||!this._hass.states[this.c.door]||this._hass.states[this.c.door].state==='unavailable'||!window.confirm(tr(this,"Vuoi aprire il porta?")))return;this.busy=true;this.update();try{await this._hass.callService('button','press',{entity_id:this.c.door});this.note(tr(this,"Comando di apertura inviato."));}catch{this.note(tr(this,"Apertura non riuscita."));}finally{this.busy=false;this.update();}}
 }
 class ARGlassIntercomEditor extends HTMLElement{
   constructor(){super();this.attachShadow({mode:'open'});}
   setConfig(c){this.c={...defaults,...c};this.render();}
   set hass(h){const changed=this._arLocale!==globalThis.ARGlassI18n.language(h);this.h=h;globalThis.ARGlassI18n.sync(this);if(changed&&this.c)this.render();if(this.shadowRoot.querySelector('ha-entity-picker'))this.shadowRoot.querySelectorAll('ha-entity-picker').forEach(e=>e.hass=h);else if(this.c)this.render();}
   render(){if(!this.c)return;this.shadowRoot.innerHTML='<style>:host{display:grid;gap:12px}label{display:grid;gap:5px}input{font:inherit;padding:9px;color:var(--primary-text-color);background:var(--card-background-color);border:1px solid var(--divider-color);border-radius:8px}</style>';
-    for(const [key,label,domain] of [['name',tr(this,"Nome")],['stream',tr(this,"Nome stream go2rtc")],['ding',tr(this,"Sensore chiamata"),['event','binary_sensor']],['door',tr(this,"Pulsante apertura"),'button'],['duration',tr(this,"Durata massima (15–120 s)")]]){const l=document.createElement('label');l.textContent=label;let e;if(domain&&customElements.get('ha-entity-picker')){e=document.createElement('ha-entity-picker');e.hass=this.h;e.includeDomains=Array.isArray(domain)?domain:[domain];e.value=this.c[key];e.addEventListener('value-changed',ev=>{if(ev.detail?.value)this.change(key,ev.detail.value);});}else{e=document.createElement('input');e.value=this.c[key];if(key==='duration'){e.type='number';e.min=15;e.max=120;}e.addEventListener('change',()=>this.change(key,key==='duration'?Number(e.value):e.value));}l.appendChild(e);this.shadowRoot.appendChild(l);}}
+    for(const [key,label,domain] of [['name',tr(this,"Nome")],['stream',tr(this,"Nome stream go2rtc")],['ding',tr(this,"Sensore chiamata"),['event','binary_sensor']],['door',tr(this,"Pulsante apertura"),'button'],['duration',tr(this,"Durata massima (15–120 s)")]]){const l=document.createElement('label');l.textContent=label;let e;if(domain&&customElements.get('ha-entity-picker')){e=document.createElement('ha-entity-picker');e.hass=this.h;e.includeDomains=Array.isArray(domain)?domain:[domain];e.value=this.c[key];e.addEventListener('value-changed',ev=>{if(ev.detail&&'value' in ev.detail)this.change(key,ev.detail.value||'');});}else{e=document.createElement('input');e.value=this.c[key];if(key==='duration'){e.type='number';e.min=15;e.max=120;}e.addEventListener('change',()=>this.change(key,key==='duration'?Number(e.value):e.value));}l.appendChild(e);this.shadowRoot.appendChild(l);}}
   change(k,v){this.c={...this.c,[k]:v};this.dispatchEvent(new CustomEvent('config-changed',{detail:{config:this.c},bubbles:true,composed:true}));}
 }
 if(!customElements.get('ar-glass-universal-intercom-editor'))customElements.define('ar-glass-universal-intercom-editor',ARGlassIntercomEditor);
@@ -1608,6 +1609,9 @@ const tr=globalThis.ARGlassI18n.t;
     }
     return null;
   }
+  const alarms={disarmed:['Disattivato','Disarmed'],armed_home:['In casa','Home armed'],armed_away:['Fuori casa','Away armed'],armed_night:['Notte','Night armed'],armed_vacation:['Vacanza','Vacation armed'],armed_custom_bypass:['Personalizzato','Custom armed'],arming:['Attivazione in corso','Arming'],disarming:['Disattivazione in corso','Disarming'],pending:['In attesa','Pending'],triggered:['ALLARME ATTIVO','ALARM TRIGGERED'],unavailable:['Non disponibile','Unavailable'],unknown:['Stato sconosciuto','Unknown']};
+  const armModes=[{flag:1,svc:'alarm_arm_home',state:'armed_home',label:['In casa','Home']},{flag:2,svc:'alarm_arm_away',state:'armed_away',label:['Fuori casa','Away']}];
+  const alarmReady=e=>!!e&&!['unknown','unavailable','','arming','disarming','pending','triggered'].includes(e.state);
   class Overview extends HTMLElement {
     static getStubConfig(){return {mode:'metric',name:tr(this,"Sensore"),icon:'mdi:chart-line',accent:'#7dd3fc'};}
     static getEditorForm(){return {schema:[
@@ -1626,13 +1630,14 @@ const tr=globalThis.ARGlassI18n.t;
         :host{display:block;min-width:0;container-type:inline-size}[hidden]{display:none!important}ha-card{box-sizing:border-box;color:#f1f5f9;border-radius:21px;border:1px solid rgba(226,232,240,.20);box-shadow:0 6px 20px #0003,inset 0 1px 0 #ffffff1a;backdrop-filter:blur(var(--ar-glass-blur,8px));background:linear-gradient(140deg,var(--ar-glass-surface,rgba(140,179,220,.19)),rgba(18,30,49,.78));padding:13px;min-height:112px;display:flex;gap:10px;align-items:center;cursor:pointer}
         ha-card.header{background:linear-gradient(125deg,var(--ar-glass-surface,rgba(89,148,207,.30)),rgba(15,27,45,.85) 65%,rgba(84,127,164,.20));min-height:84px}
         ha-icon{--mdc-icon-size:34px;color:var(--accent,#7dd3fc);flex-shrink:0}.text{min-width:0;flex:1}.name{font-size:15px;font-weight:650;overflow-wrap:anywhere}.value{font-size:clamp(18px,8cqi,26px);font-weight:700;overflow-wrap:normal;font-variant-numeric:tabular-nums}.header .name{font-size:clamp(17px,3vw,26px)}.header .value{font-size:12px;color:#b4c3d6;font-weight:normal}.clock{font-size:clamp(22px,4vw,36px);font-weight:700;text-align:right}.weather{font-size:12px;text-align:right;color:#fbbf24;display:flex;align-items:center;justify-content:flex-end;gap:5px}.weather ha-icon{--mdc-icon-size:20px;color:#fbbf24}.room-header .clock{background:#0f172a59;border:1px solid #e2e8f924;border-radius:18px;padding:10px 14px;font-size:clamp(20px,4vw,32px)}
+        ha-card.alarm{display:grid;grid-template-columns:30px minmax(0,1fr);align-content:center;gap:8px}.alarm>.text .value{font-size:clamp(16px,6cqi,23px)}.alarm-actions{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,65px),1fr));gap:5px}.alarm-actions button{min-height:44px;background:#ffffff0b;border:1px solid #ffffff24;border-radius:10px;color:#f1f5f9;font:inherit;font-size:12px;padding:5px;cursor:pointer;overflow-wrap:anywhere}.alarm-actions button:disabled{opacity:.5;cursor:default}.alarm-actions button.active{border-color:#6ee7b7;color:#6ee7b7}.alarm-actions button:focus-visible{outline:2px solid #7dd3fc;outline-offset:2px}.alarm-note{grid-column:1/-1;font-size:11px;color:#facc75;overflow-wrap:anywhere}.alarm-note:empty{display:none}
         .right{min-width:0;flex:0 1 auto}.weather{flex-wrap:wrap}.weather span{overflow-wrap:anywhere}
         @container(max-width:370px){ha-card.header{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px}.header>.right{grid-column:2;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}.header .clock{font-size:22px;text-align:left}.header .weather{justify-content:flex-start;text-align:left}.header ha-icon{--mdc-icon-size:26px}.room-header .clock{padding:7px 10px}}
         @container(max-width:220px){ha-card:not(.header){display:grid;grid-template-columns:1fr;gap:5px;padding:11px;align-content:center}.name{font-size:13px}.value{font-size:20px}ha-icon{--mdc-icon-size:25px}}
-      </style><ha-card tabindex="0"><ha-icon></ha-icon><div class="text"><div class="name"></div><div class="value"></div></div><div class="right" hidden><div class="clock"></div><div class="weather"><ha-icon id="weather-icon"></ha-icon><span id="weather-text"></span></div></div></ha-card>`;
+      </style><ha-card tabindex="0"><ha-icon></ha-icon><div class="text"><div class="name"></div><div class="value"></div></div><div class="right" hidden><div class="clock"></div><div class="weather"><ha-icon id="weather-icon"></ha-icon><span id="weather-text"></span></div></div><div class="alarm-actions" hidden></div><div class="alarm-note" role="status" hidden></div></ha-card>`;
       this.$=s=>this.shadowRoot.querySelector(s);
       this.$('ha-card').onclick=()=>this.activate();
-      this.$('ha-card').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();this.activate();}};
+      this.$('ha-card').onkeydown=e=>{if(e.target===this.$('ha-card')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();this.activate();}};
     }
     setConfig(c){this.c=c;this.linkedId=undefined;this.linkReadAt=0;this.render();this.refreshLinked();}
     set hass(h){this.h=h;globalThis.ARGlassI18n.sync(this);this.render();this.refreshLinked();}
@@ -1644,6 +1649,25 @@ const tr=globalThis.ARGlassI18n.t;
     }
     effectiveEntity(){const c=this.c,states=this.h?.states||{};if(c.mode==='header'){if(typeof c.entity==='string'&&c.entity.startsWith('weather.'))return c.entity;if(c.weather_auto===false)return '';const ids=Object.keys(states).filter(id=>id.startsWith('weather.'));return ids.length===1?ids[0]:'';}
       if(airLink(c)&&this.linkedId!==undefined)return this.linkedId;return c.entity;
+    }
+    async commandAlarm(mode){
+      const id=this.effectiveEntity(),e=this.h?.states?.[id];if(!id?.startsWith('alarm_control_panel.')||!e||this.alarmBusy)return;
+      if(mode==='native'){this.dispatchEvent(new CustomEvent('hass-more-info',{detail:{entityId:id},bubbles:true,composed:true}));return;}
+      if(!alarmReady(e)||mode.state===e.state||!(Number(e.attributes?.supported_features)&mode.flag)||!armModes.includes(mode))return;
+      if(e.attributes?.code_arm_required!==false){return this.commandAlarm('native');}
+      if(!window.confirm(tr(this,'Confermi l’attivazione dell’allarme?')))return;
+      this.alarmBusy=true;this.alarmNote='';this.render();
+      try{await this.h.callService('alarm_control_panel',mode.svc,{entity_id:id});this.alarmNote=tr(this,'Comando inviato; attendere lo stato confermato.');}catch{this.alarmNote=tr(this,'Comando non riuscito.');}finally{this.alarmBusy=false;this.render();}
+    }
+    renderAlarm(e,it){
+      const box=this.$('.alarm-actions'),note=this.$('.alarm-note');const alarm=this.c.mode==='metric'&&typeof this.effectiveEntity()==='string'&&this.effectiveEntity().startsWith('alarm_control_panel.');
+      this.$('ha-card').classList.toggle('alarm',alarm);box.hidden=!alarm;note.hidden=!alarm;if(!alarm){this.alarmSignature='';box.replaceChildren();return;}
+      const labels=alarms[e?.state];this.$('.value').textContent=labels?labels[it?0:1]:'—';note.textContent=this.alarmNote||'';
+      const signature=JSON.stringify([this.effectiveEntity(),e?.state,e?.attributes?.supported_features,!!this.alarmBusy,it]);if(signature===this.alarmSignature)return;this.alarmSignature=signature;box.replaceChildren();
+      const add=(label,mode,disabled,active)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.disabled=!!disabled;b.classList.toggle('active',!!active);b.setAttribute('aria-pressed',String(!!active));b.onclick=ev=>{ev.stopPropagation();this.commandAlarm(mode);};box.append(b);};
+      for(const m of armModes)if(Number(e?.attributes?.supported_features)&m.flag)add(m.label[it?0:1],m,!alarmReady(e)||this.alarmBusy||e?.state===m.state,e?.state===m.state);
+      add(it?'Disattiva':'Disarm','native',!e||['unknown','unavailable','disarmed','disarming'].includes(e.state)||this.alarmBusy,e?.state==='disarmed');
+      if(!armModes.some(m=>Number(e?.attributes?.supported_features)&m.flag))add(it?'Pannello allarme':'Alarm panel','native',!e||['unknown','unavailable'].includes(e.state),false);
     }
     render(){
       if(!this.c)return;
@@ -1665,6 +1689,7 @@ const tr=globalThis.ARGlassI18n.t;
       if(known&&String(e.state).trim()!==''&&Number.isFinite(Number(e.state))){const n=Number(e.state);formatted=['EUR','€'].includes(unit)?n.toLocaleString(locale,{style:'currency',currency:'EUR'}):n.toLocaleString(locale,{maximumFractionDigits:2})+(unit?' '+unit:'');}
       const date=new Date();
       this.$('.value').textContent=roomHeader?(c.subtitle||t('Controlli della stanza','Room controls')):header?date.toLocaleDateString(locale,{weekday:'long',day:'numeric',month:'long'}):formatted;
+      this.renderAlarm(e,it);
       this.$('.clock').textContent=roomHeader?(known?e.state+' '+(a.unit_of_measurement||''):'—'):date.toLocaleTimeString(locale,{hour:'2-digit',minute:'2-digit'});
       const conditions={
         sunny:['mdi:weather-sunny','Soleggiato'],'clear-night':['mdi:weather-night','Sereno'],
@@ -2629,6 +2654,12 @@ window.customCards=window.customCards||[];if(!window.customCards.some(c=>c.type=
 const tr=globalThis.ARGlassI18n.t;
 
   const translations={
+  "Citofono": "Intercom",
+  "Sensore chiamata": "Doorbell event",
+  "Pulsante apertura portone": "Door release button",
+  "Nome stream go2rtc (audio facoltativo)": "go2rtc stream name (optional audio)",
+  "Seleziona esplicitamente il pulsante di apertura. L’audio richiede uno stream go2rtc e WebRTC Camera compatibile.": "Explicitly select the door release button. Audio requires a go2rtc stream and compatible WebRTC Camera.",
+  "Mostra altri eventi e pulsanti": "Show other events and buttons",
   "Configurazione rapida": "Quick setup",
   "Configurazione completa": "Full setup",
   "Parti dalle impostazioni consigliate. Puoi personalizzare tutto in seguito.": "Start with recommended settings. You can customize everything later.",
@@ -2892,7 +2923,7 @@ const tr=globalThis.ARGlassI18n.t;
     const f=model.features;
     if(f.air){
       metrics.push(overview(t("Qualità dell’aria"),'mdi:air-filter',{...(model.air?{entity:model.air}:{}),linked_field:'air_entity',accent:'#34d399',navigation_path:'/'+root+'/aria'}));
-      if(model.humidity)metrics.push(overview(t('Umidità'),'mdi:water-percent',{entity:model.humidity,linked_field:'humidity_entity',navigation_path:'/'+root+'/aria'}));
+      metrics.push(overview(t('Umidità'),'mdi:water-percent',{...(model.humidity?{entity:model.humidity}:{}),linked_field:'humidity_entity',navigation_path:'/'+root+'/aria'}));
       const card={type:prefix+'sensor',profile:'air',...Object.fromEntries([['air_entity',model.air],['humidity_entity',model.humidity],['pm_entity',model.pm],['tvoc_entity',model.tvoc]].filter(([,id])=>validId(id)))};
       pages.push(view(t("Qualità dell’aria"),'aria',[grid([card])]));
     }
@@ -2918,6 +2949,11 @@ const tr=globalThis.ARGlassI18n.t;
     if(f.security){
       extras.push(overview(t('Sicurezza'),'mdi:shield-home',{...(validId(model.alarm)?{entity:model.alarm}:{}),navigation_path:'/'+root+'/sicurezza'}));
       pages.push({title:t('Centro sicurezza'),path:'sicurezza',subview:true,type:'panel',cards:[{type:prefix+'security-wide',name:t('Sicurezza casa'),...(validId(model.alarm)?{ring:model.alarm}:{}),blink_snapshot:false}]});
+    }
+    if(f.intercom){
+      const ding=/^(?:binary_sensor|event)\.[a-z0-9_]+$/.test(model.intercomDing||'')?model.intercomDing:'';
+      const door=/^button\.[a-z0-9_]+$/.test(model.intercomDoor||'')?model.intercomDoor:'';
+      extras.push({type:prefix+'intercom',name:t('Citofono'),...(ding?{ding}:{}),...(door?{door}:{}),...(model.intercomStream?.trim()?{stream:model.intercomStream.trim()}:{}),duration:120,grid_options:{columns:'full',rows:'auto'}});
     }
     const header=overview(model.name.trim()||'Smart Home',model.homeIcon||'mdi:home-automation',{mode:'header',accent:homeAccent,glass,...(validId(model.weather)?{entity:model.weather}:model.weather===''?{weather_auto:false}:{}),grid_options:{columns:'full',rows:'auto'}});
     const sections=[grid([header],2),...(metrics.length?[grid(metrics,2)]:[]),...(extras.length?[grid(extras)]:[]),grid(roomCards,extras.length?1:2)];
@@ -2977,7 +3013,7 @@ const tr=globalThis.ARGlassI18n.t;
     constructor(){
       super();this.attachShadow({mode:'open'});
       this.step=0;this.quick=true;this.featureDetails=false;this.expandedRoomId=null;this.pathTouched=false;
-      this.model={name:'La mia Smart Home',path:'ar-glass-casa',destination:'new',layout:'balanced',glass:'classic',homeAccent:'#7dd3fc',rooms:[],features:{air:false,energy:false,floorplan:false,battery:true,robot:false,security:false}};
+      this.model={name:'La mia Smart Home',path:'ar-glass-casa',destination:'new',layout:'balanced',glass:'classic',homeAccent:'#7dd3fc',rooms:[],features:{air:false,energy:false,floorplan:false,battery:true,robot:false,security:false,intercom:false}};
       this.catalog=new Map();this.areaIndex=new Map();this.areaNames=new Map();this.deviceNames=new Map();this.roomFilters=new Map();this.energyTab='giorno';this.energyFilters=new Map();
       this.shadowRoot.innerHTML=`<style>
       :host{display:block;min-width:0;color:#f1f5f9}*{box-sizing:border-box}ha-card{background:linear-gradient(145deg,#293e55,#17283c 85%);color:#f1f5f9;border:1px solid #dbeafe35;border-radius:22px;padding:18px;backdrop-filter:blur(8px);box-shadow:0 6px 20px #0003}
@@ -3400,6 +3436,7 @@ const tr=globalThis.ARGlassI18n.t;
       if(key==='robot'&&!this.model.robot)this.model.robot=unique(ids.filter(id=>domain(id)==='vacuum'));
       if(key==='security'&&!this.model.alarm)this.model.alarm=unique(ids.filter(id=>domain(id)==='alarm_control_panel'));
     }
+    intercomCandidates(kind,all=false){return this.ids().filter(id=>{const d=domain(id);if(kind==='ding'&&!['event','binary_sensor'].includes(d)||kind==='door'&&d!=='button')return false;if(all)return true;const n=normalize(id+' '+this.display(id));return kind==='ding'?/\b(?:ding|doorbell|campanello|citofono|intercom|chiamata|suoneria)\b/.test(n):/\b(?:apri|apertura|unlock|open|release|sblocca|sblocco)\b/.test(n)&&/\b(?:porta|portone|door|gate|ingresso|intercom|citofono|lock)\b/.test(n);});}
     suggestedEnergyTotals(){
       const applied=[];
       for(const mode of energyModes){
@@ -3418,13 +3455,20 @@ const tr=globalThis.ARGlassI18n.t;
       const f=this.model.features;
       main.append(create('p',this.t('Scegli i centri da aggiungere alla Home. Puoi configurarli anche in seguito.')));
       const checks=create('div');checks.className='features';
-      for(const [key,label] of [['air',this.t('Qualità dell’aria')],['energy',this.t('Energia')],['floorplan',this.t('Planimetria')],['battery',this.t('Centro batterie')],['robot',this.t('Robot aspirapolvere')],['security',this.t('Sicurezza')]]){
+      for(const [key,label] of [['air',this.t('Qualità dell’aria')],['energy',this.t('Energia')],['floorplan',this.t('Planimetria')],['battery',this.t('Centro batterie')],['robot',this.t('Robot aspirapolvere')],['security',this.t('Sicurezza')],['intercom',this.t('Citofono')]]){
         checks.append(this.check(label,f[key],v=>{f[key]=v;if(v)this.suggestFeature(key);this.render();}));
       }
       main.append(checks);
       if(f.air){const airFields=create('div');airFields.className='fields spaced';
         for(const [k,label] of [['air',this.t('Qualità dell’aria')],['humidity',this.t('Umidità')],['pm','PM2.5'],['tvoc','TVOC']])airFields.append(this.entityField(label,this.model[k],v=>this.model[k]=v,id=>id===this.model[k]||globalThis.ARGlassAir.matches(id,this.h?.states?.[id],k)));
         main.append(create('h3',this.t('Qualità dell’aria')),airFields);
+      }
+      if(f.security)main.append(this.entityField(this.t('Allarme'),this.model.alarm,v=>this.model.alarm=v,id=>domain(id)==='alarm_control_panel'));
+      if(f.intercom){const intercom=create('div');intercom.className='fields spaced';const dingIds=new Set(this.intercomCandidates('ding',this.intercomShowAll)),doorIds=new Set(this.intercomCandidates('door',this.intercomShowAll));
+        intercom.append(this.entityField(this.t('Sensore chiamata'),this.model.intercomDing,v=>this.model.intercomDing=v,id=>id===this.model.intercomDing||dingIds.has(id)),
+          this.entityField(this.t('Pulsante apertura portone'),this.model.intercomDoor,v=>this.model.intercomDoor=v,id=>id===this.model.intercomDoor||doorIds.has(id)),
+          this.field(this.t('Nome stream go2rtc (audio facoltativo)'),this.model.intercomStream,v=>this.model.intercomStream=v));
+        main.append(create('h3',this.t('Citofono')),create('p',this.t('Seleziona esplicitamente il pulsante di apertura. L’audio richiede uno stream go2rtc e WebRTC Camera compatibile.')),intercom,this.check(this.t('Mostra altri eventi e pulsanti'),this.intercomShowAll,v=>{this.intercomShowAll=v;this.render();}));
       }
       if(this.quick){
         main.append(create('p',this.t('I dettagli dei centri sono facoltativi: puoi configurarli dopo la creazione.')));
@@ -3440,7 +3484,6 @@ const tr=globalThis.ARGlassI18n.t;
       }
       const fields=create('div');fields.className='fields spaced';
       if(f.robot)fields.append(this.entityField(this.t('Robot'),this.model.robot,v=>this.model.robot=v,id=>domain(id)==='vacuum'));
-      if(f.security)fields.append(this.entityField(this.t('Allarme'),this.model.alarm,v=>this.model.alarm=v,id=>domain(id)==='alarm_control_panel'));
       main.append(fields);if(f.energy)this.renderEnergy(main);
     }
     renderReview(main){

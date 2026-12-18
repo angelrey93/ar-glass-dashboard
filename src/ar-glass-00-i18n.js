@@ -1,5 +1,6 @@
 (() => {
 const en={
+  "Confermi l’attivazione dell’allarme?": "Confirm arming the alarm?",
   "Discreta": "Fair",
   "Centro sicurezza": "Security center",
   "Centro pulizia": "Cleaning center",

@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.6.4 — home controls and intercom (public beta)
+- Home alarm indicators translate alarm states and show supported arm/disarm controls. PIN remains in the native Home Assistant dialog; no-code arming requires confirmation.
+- Include a linked humidity metric whenever the Air center is enabled, even if the sensor is configured later.
+- Optional intercom in setup with filtered call-event and door-button candidates, explicit release-button selection, and optional go2rtc stream.
+- Intercom answer is disabled when no stream is configured; door action checks the button domain and availability.
+- Added simulated and browser regression coverage.
+
 ## v0.6.3 — air, weather and metric fixes (public beta)
 - Localized currency formatting with two decimal places and concise numeric metrics.
 - Filter air-quality, humidity, PM2.5 and TVOC candidates in setup and the card editor; retain existing selections and suggest unique candidates.

@@ -56,6 +56,14 @@ const path=require('node:path');
   assert.equal(await page.locator('#air-metric').locator('.value').innerText(),locale.startsWith('it')?'Buona':'Good');
   assert.equal(await page.locator('#money-metric').locator('.value').innerText(),(16.4537058824).toLocaleString(locale,{style:'currency',currency:'EUR'}));
   assert.equal(await page.locator('#air-editor').evaluate(e=>e.schema.find(f=>f.name==='humidity_entity').selector.select.options.length),2);
+  await page.evaluate(locale=>{
+   const alarm=document.createElement('ar-glass-universal-overview');alarm.id='alarm-metric';alarm.style.width='220px';document.body.append(alarm);alarm.setConfig({mode:'metric',entity:'alarm_control_panel.demo',navigation_path:'/ar-test/sicurezza'});
+   alarm.hass={locale:{language:locale},states:{'alarm_control_panel.demo':{state:'disarmed',attributes:{supported_features:3,code_arm_required:true}}},callService:async()=>{throw Error('Unexpected service call');}};
+   alarm.addEventListener('hass-more-info',ev=>{alarm.dataset.native=ev.detail.entityId;});
+  },locale);
+  const alarm=page.locator('#alarm-metric');assert.equal(await alarm.locator('.alarm-actions button').count(),3);
+  assert.equal(await alarm.locator('.value').innerText(),locale.startsWith('it')?'Disattivato':'Disarmed');
+  await alarm.locator('.alarm-actions button').first().click();assert.equal(await alarm.getAttribute('data-native'),'alarm_control_panel.demo');
   // Real browser layout check at phone and tablet widths (optional Playwright test).
   await page.evaluate(locale=>{
    const e=document.createElement('ar-glass-universal-energy');document.body.append(e);
