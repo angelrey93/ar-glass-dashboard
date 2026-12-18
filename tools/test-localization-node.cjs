@@ -49,6 +49,12 @@ const gather=e=>[e.textContent,...e.children.flatMap(gather)].join(' ');
   await new Promise(r=>setImmediate(r));
   assert.equal(ui.element('h2').textContent,title);
   assert.equal(ui.model.name,locale.startsWith('it')?'La mia Smart Home':'My Smart Home');
+  assert.equal(ui.quick,true);
+  assert(gather(ui.element('main')).includes(locale.startsWith('it')?'Configurazione rapida':'Quick setup'));
+  ui.step=1;ui.render();assert(!gather(ui.element('main')).includes(locale.startsWith('it')?'Profilo grafico':'Graphic profile'));
+  assert(!ui.roomFilters.size);
+  ui.expandedRoomId='test';ui.render();assert(ui.roomFilters.has('test'));
+  ui.quick=false;
   for(let step=0;step<4;step++){
    ui.step=step;ui.render();const main=gather(ui.element('main'));assert(main.length>10);
    if(step===1){assert(main.includes('Cucina personale'));assert(main.includes(locale.startsWith('it')?'1 selezionati':'1 selected'));}
@@ -76,7 +82,7 @@ const gather=e=>[e.textContent,...e.children.flatMap(gather)].join(' ');
     'lovelace/dashboards/list':[]
   })[type]||[]};
   await new Promise(r=>setImmediate(r));
-  discovery.step=1;discovery.render();
+  discovery.quick=false;discovery.step=1;discovery.render();
   const kitchen=discovery.model.rooms.find(r=>r.id==='kitchen');
   const filter=discovery.roomFilters.get('kitchen');
   assert.equal(filter.selectedOnly,false);
@@ -110,6 +116,12 @@ const gather=e=>[e.textContent,...e.children.flatMap(gather)].join(' ');
   assert.deepEqual(ec('power','power',{all:true}),['sensor.demo_watts']);
   assert.deepEqual(ec('giorno','energy',{query:'oven'},['sensor.demo_total_day']),['sensor.demo_total_day','sensor.demo_oven_day']);
   assert.equal(discovery.model.energyDayKwh,undefined);
+  discovery.quick=true;discovery.model.features.energy=true;discovery.step=2;discovery.render();
+  assert(gather(discovery.element('main')).includes(locale.startsWith('it')?'Riepilogo energia':'Energy summary'));
+  assert(!gather(discovery.element('main')).includes(locale.startsWith('it')?'Configura i sensori energetici':'Configure energy sensors'));
+  const suggested=discovery.suggestedEnergyTotals();assert(suggested.includes('energyDayKwh'));assert.equal(discovery.model.energyDayKwh,'sensor.demo_total_day');assert.equal(discovery.model.energyMonthKwh,'sensor.demo_total_month');
+  discovery.model.energyDayKwh='sensor.demo_oven_day';discovery.suggestedEnergyTotals();assert.equal(discovery.model.energyDayKwh,'sensor.demo_oven_day');
+  discovery.model.energyDayKwh=undefined;discovery.model.energyMonthKwh=undefined;discovery.quick=false;
   discovery.model.features.energy=true;discovery.step=2;discovery.render();
   assert(gather(discovery.element('main')).includes(locale.startsWith('it')?'Configura i sensori energetici':'Configure energy sensors'));
   discovery.model.energyDayKwh='sensor.demo_total_day';

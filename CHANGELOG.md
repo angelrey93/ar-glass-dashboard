@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.6.2 — quick setup / configurazione rapida (public beta)
+- Quick setup is the default: essential home options, detected room tiles with collapsible details and optional feature settings.
+- Full setup is available at every step without losing selections.
+- Explicit energy suggestions fill only unique period-total candidates and preserve manual selections; review before saving.
+- Automatic unique dashboard URL when available and single weather suggestion; optional robot/alarm suggestions only when enabled.
+- Simulated and browser test coverage for the simplified flow.
+
 ## v0.6.1 — guided discovery / riconoscimento guidato (public beta)
 - Room discovery prioritizes useful controls and ambient sensors, hides diagnostic/configuration entities by default, groups by physical device and keeps global search, categories and advanced visibility.
 - Energy wizard: period tabs, unit-compatible candidates, search by device/name/area, suggested totals and multiple explicitly selected per-device sensors for each period and power. No automatic energy assignments or derived totals.

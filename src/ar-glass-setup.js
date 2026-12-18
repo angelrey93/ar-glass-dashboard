@@ -3,6 +3,21 @@
 const tr=globalThis.ARGlassI18n.t;
 
   const translations={
+  "Configurazione rapida": "Quick setup",
+  "Configurazione completa": "Full setup",
+  "Parti dalle impostazioni consigliate. Puoi personalizzare tutto in seguito.": "Start with recommended settings. You can customize everything later.",
+  "Cambia le opzioni avanzate quando vuoi, senza perdere le selezioni.": "Change advanced options anytime without losing your selections.",
+  "Conferma le stanze rilevate automaticamente. Tocca una stanza solo se vuoi modificarla.": "Confirm the detected rooms. Tap a room only to edit it.",
+  "Personalizza le funzioni": "Customize features",
+  "Nascondi dettagli": "Hide details",
+  "I dettagli dei centri sono facoltativi: puoi configurarli dopo la creazione.": "Center details are optional: you can configure them after creation.",
+  "Energia: nessun sensore totale selezionato. Configuralo ora o più avanti.": "Energy: no total sensor selected. Configure it now or later.",
+  "Usa i suggerimenti per i totali": "Use suggested totals",
+  "Sono stati proposti solo i totali con un unico candidato. Verifica le selezioni.": "Only totals with a single candidate were suggested. Verify the selections.",
+  "Sensori totali associati: {n}": "Total sensors assigned: {n}",
+  "Seleziona un sensore per ogni dato che vuoi mostrare.": "Select a sensor for each value you want to display.",
+  "Riepilogo energia": "Energy summary",
+  "Configura ora o in seguito. Nessun dispositivo verrà comandato.": "Configure now or later. No device will be controlled.",
   "Leggero": "Light",
   "Classico": "Classic",
   "Intenso": "Strong",
@@ -336,7 +351,7 @@ const tr=globalThis.ARGlassI18n.t;
     static getGridOptions(){return {columns:12,rows:'auto',min_columns:6};}
     constructor(){
       super();this.attachShadow({mode:'open'});
-      this.step=0;
+      this.step=0;this.quick=true;this.featureDetails=false;this.expandedRoomId=null;this.pathTouched=false;
       this.model={name:'La mia Smart Home',path:'ar-glass-casa',destination:'new',layout:'balanced',glass:'classic',homeAccent:'#7dd3fc',rooms:[],features:{air:false,energy:false,floorplan:false,battery:true,robot:false,security:false}};
       this.catalog=new Map();this.areaIndex=new Map();this.areaNames=new Map();this.deviceNames=new Map();this.roomFilters=new Map();this.energyTab='giorno';this.energyFilters=new Map();
       this.shadowRoot.innerHTML=`<style>
@@ -389,6 +404,7 @@ const tr=globalThis.ARGlassI18n.t;
         const path=location.pathname.split('/').filter(Boolean)[0];
         if(!/^[a-z0-9]+(?:-[a-z0-9]+)+$/.test(path||'')||this.h?.user?.is_admin===false)return;
         const dashboards=await this.h.callWS({type:'lovelace/dashboards/list'});
+        if(!this.pathTouched){const paths=new Set(dashboards.map(d=>d.url_path));let next='ar-glass-casa',n=2;while(paths.has(next))next='ar-glass-casa-'+n++;this.model.path=next;}
         const dashboard=dashboards.find(d=>d.url_path===path&&(!d.mode||d.mode==='storage'));
         if(!dashboard)return;
         const config=await this.currentConfig(path);
@@ -419,6 +435,7 @@ const tr=globalThis.ARGlassI18n.t;
             humidity:eligible.filter(id=>this.roomRecommended(id)&&this.h.states[id]?.attributes?.device_class==='humidity').length===1?eligible.find(id=>this.roomRecommended(id)&&this.h.states[id]?.attributes?.device_class==='humidity'):''});
         }
       }catch{this.discoveryFailed=true;}
+      if(!this.model.weather){const weather=this.ids().filter(id=>domain(id)==='weather');if(weather.length===1)this.model.weather=weather[0];}
       this.ready=true;
       if(!this.model.rooms.length)this.addRoom(this.t('Soggiorno'));
       this.render();
@@ -486,6 +503,11 @@ const tr=globalThis.ARGlassI18n.t;
       const main=this.element('main'),steps=this.element('#steps');main.replaceChildren();steps.replaceChildren();
       [this.t('Casa'),this.t('Stanze'),this.t('Funzioni'),this.t('Riepilogo')].forEach((s,i)=>{const n=create('div',s);n.className='step'+(i===this.step?' current':'');steps.append(n);});
       if(!this.ready){main.append(create('p',this.t('Caricamento delle stanze e delle entità…')));return;}
+      const mode=create('div');mode.className='fields spaced';
+      for(const [quick,label] of [[true,'Configurazione rapida'],[false,'Configurazione completa']]){
+        const b=this.button(this.t(label),()=>{this.quick=quick;this.render();},this.quick===quick);b.setAttribute('aria-pressed',String(this.quick===quick));mode.append(b);
+      }
+      main.append(mode,create('p',this.t(this.quick?'Parti dalle impostazioni consigliate. Puoi personalizzare tutto in seguito.':'Cambia le opzioni avanzate quando vuoi, senza perdere le selezioni.')));
       if(this.step===0)this.renderHome(main);
       if(this.step===1)this.renderRooms(main);
       if(this.step===2)this.renderFeatures(main);
@@ -510,12 +532,13 @@ const tr=globalThis.ARGlassI18n.t;
         },[['current',this.t('Utilizza questa dashboard')],['new',this.t('Crea una nuova dashboard')]]));
       }
       if(this.model.destination==='new'){
-        fields.append(this.field(this.t('URL della nuova dashboard'),this.model.path,v=>this.model.path=v));
+        if(!this.quick)fields.append(this.field(this.t('URL della nuova dashboard'),this.model.path,v=>{this.pathTouched=true;this.model.path=v;}));
+        else fields.append(create('p','URL: /'+this.model.path));
       }else{
         fields.append(create('p',this.t('Dashboard corrente: /')+this.currentPath));
       }
-      fields.append(this.entityField(this.t('Meteo (facoltativo)'),this.model.weather,v=>this.model.weather=v,id=>domain(id)==='weather'));
-      main.append(fields);
+      if(!this.quick)fields.append(this.entityField(this.t('Meteo (facoltativo)'),this.model.weather,v=>this.model.weather=v,id=>domain(id)==='weather'));
+      main.append(fields);if(this.quick)return;
       const design=create('div');design.className='fields spaced';
       design.append(this.field(this.t('Layout'),this.model.layout,v=>this.model.layout=v,[['balanced',this.t('Bilanciato · tablet e desktop')],['wide',this.t('Ampio · una colonna')]]),
         this.field(this.t('Effetto Glass'),this.model.glass,v=>this.model.glass=v,glassOptions.map(([key,label])=>[key,this.t(label)])),
@@ -526,7 +549,7 @@ const tr=globalThis.ARGlassI18n.t;
 
     }
     renderRooms(main){
-      main.append(create('p',this.discoveryFailed?this.t('Aggiungi le stanze manualmente.'):this.t('Scegli quali stanze includere, poi tocca una stanza per configurare i suoi dispositivi.')));
+      main.append(create('p',this.discoveryFailed?this.t('Aggiungi le stanze manualmente.'):this.t(this.quick?'Conferma le stanze rilevate automaticamente. Tocca una stanza solo se vuoi modificarla.':'Scegli quali stanze includere, poi tocca una stanza per configurare i suoi dispositivi.')));
       const rooms=this.model.rooms;
       const selected=rooms.filter(room=>room.selected);
       const active=selected.find(room=>room.id===this.activeRoomId)||selected[0];
@@ -536,7 +559,7 @@ const tr=globalThis.ARGlassI18n.t;
       const total=create('span',this.t('{selected} di {total} selezionate',{selected:selected.length,total:rooms.length}));total.className='muted';
       toolbar.append(heading,total);
       const add=this.button(this.t('+ Aggiungi'),()=>{
-        this.addRoom();this.activeRoomId=rooms[rooms.length-1].id;this.render();
+        this.addRoom();this.activeRoomId=rooms[rooms.length-1].id;this.expandedRoomId=this.activeRoomId;this.render();
       });
       add.className='small';toolbar.append(add);
       main.append(toolbar);
@@ -544,13 +567,13 @@ const tr=globalThis.ARGlassI18n.t;
       let activeTitle,activeCount,activeIcon;
       for(const room of rooms){
         const tile=create('div');tile.className='room-tile';
-        tile.classList.toggle('active',room===active);
+        tile.classList.toggle('active',room===active&&(!this.quick||this.expandedRoomId===room.id));
         tile.classList.toggle('excluded',!room.selected);
         const profile=profiles[room.profile]||profiles.custom;
         tile.style.setProperty('--room-accent',color(room.accent,profile[1]));
-        const open=this.button('',()=>{this.activeRoomId=room.id;this.render();});
+        const open=this.button('',()=>{this.activeRoomId=room.id;this.expandedRoomId=this.expandedRoomId===room.id?null:room.id;this.render();});
         open.className='room-open';open.disabled=!room.selected;
-        open.setAttribute('aria-pressed',String(room===active));
+        open.setAttribute('aria-pressed',String(room===active&&(!this.quick||this.expandedRoomId===room.id)));
         const icon=create('ha-icon');icon.setAttribute('icon',room.icon||profile[0]);
         const info=create('span');info.className='room-info';
         const title=create('strong',room.name||this.t('Nuova stanza'));
@@ -569,6 +592,7 @@ const tr=globalThis.ARGlassI18n.t;
       main.append(roomGrid);
       if(!active){main.append(create('p',this.t('Seleziona almeno una stanza per configurarla.')));return;}
 
+      if(this.quick&&this.expandedRoomId!==active.id)return;
       const panel=create('section');panel.className='room-panel';
       const panelHead=create('div');panelHead.className='panel-head';
       const panelIcon=create('ha-icon');panelIcon.setAttribute('icon',active.icon||(profiles[active.profile]||profiles.custom)[0]);
@@ -745,14 +769,45 @@ const tr=globalThis.ARGlassI18n.t;
       panel.append(search,this.check(this.t('Mostra tutti i sensori compatibili'),filters.all,v=>{filters.all=v;draw();}),body);
       main.append(panel);draw();
     }
+    suggestFeature(key){
+      const ids=this.ids(),unique=list=>list.length===1?list[0]:'';
+      if(key==='robot'&&!this.model.robot)this.model.robot=unique(ids.filter(id=>domain(id)==='vacuum'));
+      if(key==='security'&&!this.model.alarm)this.model.alarm=unique(ids.filter(id=>domain(id)==='alarm_control_panel'));
+    }
+    suggestedEnergyTotals(){
+      const applied=[];
+      for(const mode of energyModes){
+        if(!['giorno','settimana','mese','anno'].includes(mode.key))continue;
+        for(const [key,label,kind] of mode.totals){
+          if(this.model[key])continue;
+          const assigned=new Set(energyModes.flatMap(m=>m.totals.map(([k])=>this.model[k])).filter(Boolean));
+          const devices=new Set(energyModes.flatMap(m=>sensorList(this.model[m.devices])));
+          const matches=this.energyCandidates(mode.key,kind).filter(x=>x.suggested&&!assigned.has(x.id)&&!devices.has(x.id)&&Object.values(periodPatterns).filter(p=>p.test(normalize(x.id+' '+this.display(x.id)))).length===1);
+          if(matches.length===1){this.model[key]=matches[0].id;applied.push(key);}
+        }
+      }
+      return applied;
+    }
     renderFeatures(main){
       const f=this.model.features;
       main.append(create('p',this.t('Scegli i centri da aggiungere alla Home. Puoi configurarli anche in seguito.')));
       const checks=create('div');checks.className='features';
       for(const [key,label] of [['air',this.t('Qualità dell’aria')],['energy',this.t('Energia')],['floorplan',this.t('Planimetria')],['battery',this.t('Centro batterie')],['robot',this.t('Robot aspirapolvere')],['security',this.t('Sicurezza')]]){
-        checks.append(this.check(label,f[key],v=>{f[key]=v;this.render();}));
+        checks.append(this.check(label,f[key],v=>{f[key]=v;if(v&&this.quick)this.suggestFeature(key);this.render();}));
       }
       main.append(checks);
+      if(this.quick){
+        main.append(create('p',this.t('I dettagli dei centri sono facoltativi: puoi configurarli dopo la creazione.')));
+        if(f.energy){
+          const box=create('section');box.className='room-panel spaced';
+          const assigned=energyModes.flatMap(m=>m.totals).filter(([key])=>this.model[key]);
+          box.append(create('h3',this.t('Riepilogo energia')),create('p',this.t('Sensori totali associati: {n}',{n:assigned.length})));
+          for(const [key,label] of assigned)box.append(create('p',this.t(label)+' · '+this.display(this.model[key])));
+          if(!assigned.length)box.append(create('p',this.t('Energia: nessun sensore totale selezionato. Configuralo ora o più avanti.')));
+          box.append(this.button(this.t('Usa i suggerimenti per i totali'),()=>{this.suggestedEnergyTotals();this.status(this.t('Sono stati proposti solo i totali con un unico candidato. Verifica le selezioni.'));this.render();}));main.append(box);
+        }
+        if(f.air||f.energy||f.robot||f.security){main.append(this.button(this.t(this.featureDetails?'Nascondi dettagli':'Personalizza le funzioni'),()=>{this.featureDetails=!this.featureDetails;this.render();}));if(!this.featureDetails)return;}
+      }
       const fields=create('div');fields.className='fields spaced';
       const sensor=id=>domain(id)==='sensor';
       if(f.air)for(const [k,label] of [['air',this.t('Qualità dell’aria')],['humidity',this.t('Umidità')],['pm','PM2.5'],['tvoc','TVOC']])fields.append(this.entityField(label,this.model[k],v=>this.model[k]=v,sensor));
@@ -766,6 +821,7 @@ const tr=globalThis.ARGlassI18n.t;
       const summary=create('div');summary.className='summary';
       summary.append(create('h3',this.model.name),create('p','URL: /'+this.targetModel().path),create('p',this.t('{n} sottopagine',{n:cfg.views.length-1})));
       for(const room of this.model.rooms.filter(r=>r.selected&&r.name.trim()))summary.append(create('div',room.name+' · '+this.t('{n} dispositivi',{n:room.entities.length})));
+      if(this.model.features.energy&&!energyModes.some(m=>m.totals.some(([key])=>this.model[key])))summary.append(create('p',this.t('Energia: nessun sensore totale selezionato. Configuralo ora o più avanti.')));
       const useCurrent=this.model.destination==='current';
       main.append(summary,create('p',useCurrent?this.t('La procedura guidata verrà sostituita dalle pagine della Smart Home in questa dashboard.'):this.t('Verrà creata una nuova dashboard.')));
       const b=this.button(useCurrent?this.t('Completa configurazione'):this.t('Crea nuova dashboard'),()=>useCurrent?this.replaceWizard(cfg,b):this.createDashboard(cfg,b),true);b.disabled=!!this.busy||this.h?.user?.is_admin===false;
