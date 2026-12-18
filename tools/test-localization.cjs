@@ -38,6 +38,17 @@ const path=require('node:path');
   assert.equal(card[0].heading,heading);assert.equal(card[1].entity,'light.demo');
   assert.equal(cfg.views[2].path,'batterie');
   assert.equal(cfg.views[2].title,locale.startsWith('it')?'Centro batterie':'Battery center');
+  assert.equal(cfg.views.at(-1).path,'configurazione');
+  const managed=await page.evaluate(config=>{
+    const m=globalThis.ARGlassManager,s=m.settingsCard(config);
+    const current=m.clone(config); current.views[0].sections[0].cards.push({type:'markdown',content:'Manual note'});
+    const edited=m.clone(s.managed_model); edited.name='Edited home';
+    const setup=document.querySelector('ar-glass-universal-setup');
+    const next=setup.constructor.buildConfig(edited,setup.h.states);
+    return m.plan(s.managed_baseline,current,next,m.settingsCard(next));
+  },cfg);
+  assert.equal(managed.views[0].sections[0].cards[0].name,'Edited home');
+  assert(managed.views[0].sections[0].cards.some(c=>c.type==='markdown'));
   await page.evaluate(locale=>{
    const e=document.createElement('ar-glass-universal-overview');document.body.append(e);
    e.setConfig({mode:'header',entity:'weather.demo'});

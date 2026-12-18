@@ -20,6 +20,9 @@ Keep a backup; use a separate dashboard. / Conserva un backup; usa una dashboard
 | Read-only first / Sola lettura | Temperature, humidity, power, battery and offline states correct / Valori e stati corretti |
 | Non-critical device / Dispositivo non critico | Verify service outcome against native HA controls / Verificare esito con controlli nativi |
 | Advanced controls / Comandi avanzati | Verify supported capabilities, confirmations and unavailability one by one / Verificare capacità, conferme e assenze |
+| Permanent settings / Impostazioni permanenti | New wizard includes Settings; rename a room without changing its path; add a device and save without recreation / Pagina Impostazioni, rinomina e aggiunta senza ricreazione |
+| Backup and merge / Backup e unione | Export before saving; preserve unrelated custom card/view, reject conflicting and concurrent edits; verify non-admin cannot save / Backup, preservare aggiunte manuali e bloccare conflitti e utenti non amministratori |
+| Legacy adoption / Migrazione | Add management card to compatible old dashboard; review recovered selections, save only the test dashboard / Recuperare e verificare le selezioni, salvare solo la dashboard di prova |
 | Restart / Riavvio | Dashboard still opens and edits persist / Configurazione persistente |
 
 Report HA version, installation method (Marketplace, HACS or manual), browser/device, card type, language, steps, expected and observed behavior. Redact personal data and never share credentials, private URL, camera images or maps. / Indicare versione HA, metodo di installazione (Marketplace, HACS o manuale), dispositivo/browser, card, lingua, passaggi ed esito. Non condividere dati personali o credenziali.

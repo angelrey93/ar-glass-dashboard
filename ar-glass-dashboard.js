@@ -1,5 +1,6 @@
 (() => {
 const en={
+  "Impostazioni AR Glass":"AR Glass settings",
   "Confermi l’attivazione dell’allarme?": "Confirm arming the alarm?",
   "Discreta": "Fair",
   "Centro sicurezza": "Security center",
@@ -514,6 +515,95 @@ const matches=(id,state,key)=>{
 const candidates=(states,key)=>Object.keys(states||{}).filter(id=>matches(id,states[id],key)).sort((a,b)=>(states[a].attributes?.friendly_name||a).localeCompare(states[b].attributes?.friendly_name||b));
 const unique=(states,key)=>{const a=candidates(states,key);return a.length===1?a[0]:'';};
 globalThis.ARGlassAir={matches,candidates,unique};
+})();
+(() => {
+'use strict';
+const prefix='custom:ar-glass-universal-';
+const clone=v=>v===undefined?undefined:JSON.parse(JSON.stringify(v));
+const canonical=v=>v===undefined?'undefined':v===null||typeof v!=='object'?JSON.stringify(v):Array.isArray(v)?'['+v.map(canonical).join(',')+']':'{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+canonical(v[k])).join(',')+'}';
+const equal=(a,b)=>canonical(a)===canonical(b);
+const object=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
+const cards=v=>[...(v?.cards||[]),...(v?.sections||[]).flatMap(s=>s.cards||[])];
+const find=(v,suffix,fn=()=>true)=>cards(v).find(c=>c.type===prefix+suffix&&fn(c));
+function cardKey(c){
+  if(!c||!c.type)return '';
+  if(c.type==='heading')return 'heading:'+c.heading;
+  if(c.type===prefix+'overview'){
+    if(['header','room_header'].includes(c.mode))return c.type+':'+c.mode;
+    return c.type+':'+(c.linked_field||c.icon||c.name||'')+':'+(c.navigation_path||'');
+  }
+  if(c.type===prefix+'room')return c.type+':'+(c.navigation_path||c.name||'');
+  if(c.entity)return c.type+':'+c.entity;
+  return c.type+':'+(c.profile||c.mode||'');
+}
+function sectionKey(s){
+  const cc=s?.cards||[],first=cc[0];
+  if(first?.type==='heading')return 'group:'+first.heading;
+  if(cc.some(c=>c.type===prefix+'room'))return 'rooms';
+  if(cc.some(c=>c.type===prefix+'overview'&&['header','room_header'].includes(c.mode)))return 'header';
+  if(cc.some(c=>c.type===prefix+'overview'&&c.mode==='metric'&&(['mdi:air-filter','mdi:water-percent','mdi:flash','mdi:chart-line'].includes(c.icon)||c.linked_field)))return 'metrics';
+  if(cc.some(c=>[prefix+'floorplan',prefix+'battery',prefix+'intercom'].includes(c.type)||c.type===prefix+'overview'&&['mdi:shield-home','mdi:robot-vacuum-variant'].includes(c.icon)))return 'extras';
+  return first?cardKey(first):'empty';
+}
+function merge(base,current,next,path='configuration'){
+  if(equal(next,base))return clone(current);
+  if(equal(current,base)||equal(current,next))return clone(next);
+  if(base===undefined||current===undefined||next===undefined)throw Error(path);
+  if(Array.isArray(base)&&Array.isArray(current)&&Array.isArray(next)){
+    const key=path.endsWith('.views')?v=>v?.path:path.endsWith('.sections')?sectionKey:path.endsWith('.cards')?cardKey:null;
+    if(!key)throw Error(path);
+    const maps=[base,current,next].map(a=>{const m=new Map();for(const v of a){const k=key(v);if(!k||m.has(k))throw Error(path);m.set(k,v);}return m;});
+    const [b,c,n]=maps, result=[];
+    // Preserve the live ordering and manually added elements. Append newly generated elements.
+    for(const k of [...new Set([...c.keys(),...n.keys(),...b.keys()])]){
+      const v=merge(b.get(k),c.get(k),n.get(k),path+'['+k+']');if(v!==undefined)result.push(v);
+    }
+    return result;
+  }
+  if(object(base)&&object(current)&&object(next)){
+    const out={};for(const k of new Set([...Object.keys(current),...Object.keys(next),...Object.keys(base)])){
+      if(['__proto__','constructor','prototype'].includes(k))throw Error(path);
+      const v=merge(base[k],current[k],next[k],path+'.'+k);if(v!==undefined)out[k]=v;
+    }return out;
+  }
+  throw Error(path);
+}
+function infer(config,path,language='it'){
+  const home=config?.views?.find(v=>v.path==='home'),header=find(home,'overview',x=>x.mode==='header');
+  const rooms=cards(home).filter(c=>c.type===prefix+'room');
+  if(!header||!rooms.length)throw Error('not-generated');
+  const model={name:header.name||'Smart Home',path,destination:'current',language,layout:home.max_columns===1?'wide':'balanced',glass:header.glass||'classic',homeAccent:header.accent,homeIcon:header.icon,weather:header.entity||(header.weather_auto===false?'':undefined),rooms:[],features:{air:false,energy:false,floorplan:false,battery:false,robot:false,security:false,intercom:false}};
+  for(const [i,r] of rooms.entries()){
+    const m=/^\/([a-z0-9-]+)\/([a-z0-9-]+)$/i.exec(r.navigation_path||'');
+    if(!m||m[1]!==path||!config.views.some(v=>v.path===m[2]))throw Error('not-generated');
+    model.rooms.push({id:'imported-'+i,pagePath:m[2],name:r.name||m[2],selected:true,profile:r.profile||'custom',icon:r.icon||'',accent:r.accent,surface:r.surface,entities:Array.isArray(r.controls)?r.controls:[],temperature:r.temperature_entity||'',humidity:r.humidity_entity||''});
+  }
+  const v=p=>config.views.find(x=>x.path===p);
+  const a=find(v('aria'),'sensor',c=>(c.profile||'air')==='air');if(a){model.features.air=true;for(const [k,f] of [['air','air_entity'],['humidity','humidity_entity'],['pm','pm_entity'],['tvoc','tvoc_entity']])model[k]=a[f];}
+  const en=find(v('energia'),'energy');if(en){model.features.energy=true;for(const [k,f] of [['energyDay','giorno_eur'],['energyDayKwh','giorno_kwh'],['energyWeek','settimana_eur'],['energyWeekKwh','settimana_kwh'],['energyMonth','mese_eur'],['energyMonthKwh','mese_kwh'],['energyYear','anno_eur'],['energyYearKwh','anno_kwh'],['energyPower','power_entity'],['energyHistory','history_entity'],['energyDeviceDay','device_giorno_entities'],['energyDeviceWeek','device_settimana_entities'],['energyDeviceMonth','device_mese_entities'],['energyDeviceYear','device_anno_entities'],['energyDevicePower','device_power_entities']])model[k]=en[f];}
+  model.features.floorplan=!!find(home,'floorplan');model.features.battery=!!find(home,'battery');
+  const vac=find(v('pulizia'),'vacuum');if(vac){model.features.robot=true;model.robot=vac.entity;}
+  const sec=find(v('sicurezza'),'security-wide')||find(v('sicurezza'),'security');if(sec){model.features.security=true;model.alarm=sec.ring||find(home,'overview',c=>c.icon==='mdi:shield-home')?.entity;}
+  const i=find(home,'intercom');if(i){model.features.intercom=true;model.intercomDing=i.ding;model.intercomDoor=i.door;model.intercomStream=i.stream;}
+  return clone(model);
+}
+function settingsCard(config){const view=config?.views?.find(v=>v.path==='configurazione');const matches=cards(view).filter(c=>c.type===prefix+'setup'&&c.mode==='manage');if(matches.length!==1)return null;return matches[0];}
+function plan(base,current,next,setupCard){
+  const oldSettings=settingsCard(current);
+  if(!oldSettings)throw Error('configurazione');
+  const live=clone(current);const cfg=clone(live);
+  const managed=(x)=>({views:(x.views||[]).filter(v=>v.path!=='configurazione')});
+  const result=merge(managed(base),managed(current),managed(next));
+  const settings=cfg.views.find(v=>v.path==='configurazione');
+  for(const a of [settings.cards,...(settings.sections||[]).map(s=>s.cards)].filter(Array.isArray)){
+    for(let i=0;i<a.length;i++)if(a[i].type===prefix+'setup'&&a[i].mode==='manage')a[i]={...a[i],...setupCard};
+  }
+  // Keep the configuration view in its original position.
+  const at=live.views.findIndex(v=>v.path==='configurazione');
+  cfg.views=result.views;cfg.views.splice(Math.min(at,cfg.views.length),0,settings);
+  return cfg;
+}
+globalThis.ARGlassManager={clone,equal,merge,infer,settingsCard,plan};
 })();
 
 (() => {
@@ -2654,6 +2744,24 @@ window.customCards=window.customCards||[];if(!window.customCards.some(c=>c.type=
 const tr=globalThis.ARGlassI18n.t;
 
   const translations={
+  "Impostazioni AR Glass":"AR Glass settings",
+  "Modifica questa dashboard senza ricrearla.":"Edit this dashboard without recreating it.",
+  "Copia backup attuale":"Copy current backup",
+  "Scarica backup attuale":"Download current backup",
+  "Prima di salvare conserva il backup della dashboard.":"Keep a dashboard backup before saving.",
+  "Salva modifiche":"Save changes",
+  "Modifica non applicata: conflitto con una personalizzazione esistente.":"Change not applied: conflict with an existing customization.",
+  "La dashboard è cambiata nel frattempo. Ricarica la pagina prima di riprovare.":"The dashboard has changed in the meantime. Reload before retrying.",
+  "Configurazione salvata.":"Configuration saved.",
+  "Confermi il salvataggio delle modifiche a questa dashboard? Le stanze e funzioni rimosse dalla selezione possono essere rimosse dalla dashboard.":"Save changes to this dashboard? Deselected rooms and features may be removed from the dashboard.",
+  "Impossibile gestire questa dashboard. Usa la procedura guidata su una dashboard generata da AR Glass o creane una nuova.":"Cannot manage this dashboard. Use an AR Glass-generated dashboard or create a new one.",
+  "Gestione disponibile solo per amministratori e dashboard gestite dall’interfaccia.":"Management is available only to administrators and UI-managed dashboards.",
+  "Le modifiche manuali non in conflitto e le pagine aggiuntive vengono conservate.":"Non-conflicting manual changes and additional pages are preserved.",
+  "Esporta il backup dal pannello prima di confermare.":"Export a backup from the panel before confirming.",
+  "Nessuna modifica alla dashboard è stata eseguita.":"No changes were made to the dashboard.",
+  "Dashboard esistente rilevata. Verifica le selezioni importate.":"Existing dashboard detected. Review the imported selections.",
+  "Impostazioni":"Settings",
+  "Nuove aree rilevate non selezionate automaticamente.":"New areas detected but not automatically selected.",
   "Citofono": "Intercom",
   "Sensore chiamata": "Doorbell event",
   "Pulsante apertura portone": "Door release button",
@@ -2893,7 +3001,7 @@ const tr=globalThis.ARGlassI18n.t;
     const names=new Set(['home','aria','energia','batterie','pulizia','sicurezza','configurazione']);
     const pages=[],roomCards=[],metrics=[],extras=[];
     for(const room of selected){
-      const base=slug(room.name)||'stanza';
+      const base=/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(room.pagePath||'')?room.pagePath:slug(room.name)||'stanza';
       let path=base,n=2;
       while(names.has(path))path=base+'-'+n++;
       names.add(path);
@@ -2972,6 +3080,24 @@ const tr=globalThis.ARGlassI18n.t;
     return result;
   }
 
+  const Manager=globalThis.ARGlassManager;
+  function prepareModel(model){
+    const m=Manager.clone(model);m.destination='current';
+    const used=new Set(['home','aria','energia','batterie','pulizia','sicurezza','configurazione']);
+    // Reserve existing paths first; renaming a room does not break its navigation.
+    for(const r of m.rooms){if(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(r.pagePath||'')&&!used.has(r.pagePath))used.add(r.pagePath);else delete r.pagePath;}
+    for(const r of m.rooms){if(!r.pagePath){const base=slug(r.name)||'stanza';let p=base,n=2;while(used.has(p))p=base+'-'+n++;used.add(p);r.pagePath=p;}}
+    return m;
+  }
+  function managedConfig(model,states,previous){
+    const m=prepareModel(model),base=buildConfig(m,states);
+    // Do not change previously generated climate card types just because a device is offline.
+    if(previous?.views)for(const v of base.views){const prior=previous.views.find(p=>p.path===v.path);if(!prior)continue;const oldCards=[...(prior.cards||[]),...(prior.sections||[]).flatMap(x=>x.cards||[])];for(const c of [...(v.cards||[]),...(v.sections||[]).flatMap(x=>x.cards||[])])if(c.entity?.startsWith('climate.')&&[prefix+'daikin',prefix+'thermostat'].includes(c.type)){const old=oldCards.find(x=>x.entity===c.entity&&[prefix+'daikin',prefix+'thermostat'].includes(x.type));if(old)c.type=old.type;}}
+    const card={type:prefix+'setup',mode:'manage',managed_version:1,managed_model:m,managed_baseline:Manager.clone(base),grid_options:{columns:'full',rows:'auto'}};
+    const settings=view(translate(m.language||'it','Impostazioni'),'configurazione',[grid([card])],false);
+    settings.icon='mdi:cog';settings.max_columns=1;
+    return {views:[...base.views,settings]};
+  }
   const create=(tag,text)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e;};
   function wizardOnly(config){
     const views=config?.views;
@@ -3006,8 +3132,8 @@ const tr=globalThis.ARGlassI18n.t;
     studio:'Studio',corridoio:'Corridoio',garage:'Garage',custom:'Personalizzato'};
   class Setup extends HTMLElement {
     static getStubConfig(){return {};}
-    static getConfigForm(){return {schema:[]};}
-    static buildConfig(model,states){return buildConfig(model,states);}
+    static getConfigForm(){return {schema:[{name:'mode',selector:{select:{options:[{value:'new',label:tr(null,'Configurazione guidata')},{value:'manage',label:tr(null,'Impostazioni AR Glass')}]}}}],computeLabel:()=>tr(null,'Modalità di visualizzazione')};}
+    static buildConfig(model,states){return managedConfig(model,states);}
     static wizardOnly(config){return wizardOnly(config);}
     static getGridOptions(){return {columns:12,rows:'auto',min_columns:6};}
     constructor(){
@@ -3034,20 +3160,19 @@ const tr=globalThis.ARGlassI18n.t;
       ha-card{container-type:inline-size}@container(max-width:360px){.device-filters{grid-template-columns:1fr}.fields{grid-template-columns:minmax(0,1fr)}.room-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr))}.room-panel{padding:10px}.room-toolbar .muted{margin-left:0}.device-groups{max-height:340px}}
       </style><ha-card><h2>Configura AR Glass Dashboard</h2><div id="steps" class="steps"></div><main></main><div class="status" role="status"></div></ha-card>`;
     }
-    setConfig(){this.render();}
+    setConfig(c={}){const was=this.manage;this.manage=c.mode==='manage';this.cardConfig=c;if(this.manage&&!was&&this.initialized&&!this.manageStarted){this.ready=false;Promise.resolve(this.startPromise).then(()=>this.initManage());}this.render();}
     set hass(h){
       const language=languageOf(h);
-      const changed=this.model.language!==language;
+      const changed=this.manage?this.uiLanguage!==language:this.model.language!==language;this.uiLanguage=language;
       this.h=h;
       if(changed){
         const previous=this.model.language||'it';
-        if(this.model.name===translate(previous,'La mia Smart Home')&&!this.nameTouched)this.model.name=translate(language,'La mia Smart Home');
-        this.model.language=language;
+        if(!this.manage){if(this.model.name===translate(previous,'La mia Smart Home')&&!this.nameTouched)this.model.name=translate(language,'La mia Smart Home');this.model.language=language;}
         if(this.initialized&&!this.busy)this.render();
       }
-      if(!this.initialized){this.initialized=true;this.render();this.discover();this.discoverDestination();}
+      if(!this.initialized){this.initialized=true;this.render();this.startPromise=this.manage?this.initManage():Promise.all([this.discover(),this.discoverDestination()]);}
     }
-    t(key,vars){return translate(this.model.language||'it',key,vars);}
+    t(key,vars){return translate((this.manage?this.uiLanguage:this.model.language)||'it',key,vars);}
     getGridOptions(){return Setup.getGridOptions();}
     connectedCallback(){this.render();}
     element(q){return this.shadowRoot.querySelector(q);}
@@ -3058,6 +3183,27 @@ const tr=globalThis.ARGlassI18n.t;
     async currentConfig(path){
       const result=await this.h.callWS({type:'lovelace/config',url_path:path});
       return result?.config||result;
+    }
+    async initManage(){
+      if(this.manageStarted)return;this.manageStarted=true;this.ready=false;this.render();
+      try{
+        const path=location.pathname.split('/').filter(Boolean)[0];
+        if(!/^[a-z0-9]+(?:-[a-z0-9]+)+$/.test(path||'')||this.h?.user?.is_admin!==true)throw Error('admin');
+        const list=await this.h.callWS({type:'lovelace/dashboards/list'});
+        if(!list.some(d=>d.url_path===path&&(!d.mode||d.mode==='storage')))throw Error('admin');
+        const cfg=await this.currentConfig(path),card=Manager.settingsCard(cfg);
+        if(!card)throw Error('not-generated');
+        this.currentPath=path;this.loadedConfig=Manager.clone(cfg);
+        if(card.managed_model&&card.managed_version===1&&card.managed_baseline?.views){
+          this.model=Manager.clone(card.managed_model);this.baseline=Manager.clone(card.managed_baseline);
+        }else{
+          this.model=Manager.infer(cfg,path,languageOf(this.h));this.model=prepareModel(this.model);this.baseline=buildConfig(this.model,this.h.states||{});this.imported=true;
+        }
+        if(!Array.isArray(this.model.rooms)||!this.model.features||this.model.path!==path)throw Error('not-generated');
+        this.model.destination='current';this.nameTouched=true;this.pathTouched=true;this.destinationTouched=true;
+        this.manualCount=this.model.rooms.reduce((n,r)=>Math.max(n,Number(/^manual-(\d+)$/.exec(r.id||'')?.[1]||0)),0);
+        await this.discover();
+      }catch(e){this.manageError=this.t(e.message==='admin'?'Gestione disponibile solo per amministratori e dashboard gestite dall’interfaccia.':'Impossibile gestire questa dashboard. Usa la procedura guidata su una dashboard generata da AR Glass o creane una nuova.');this.render();}
     }
     async discoverDestination(){
       this.destinationLoading=true;
@@ -3089,14 +3235,20 @@ const tr=globalThis.ARGlassI18n.t;
         this.catalog=new Map(entities.map(e=>[e.entity_id,e]));
         this.areaIndex=new Map(entities.map(e=>[e.entity_id,e.area_id||dev.get(e.device_id)||'']));
         for(const area of areas){
+          if(this.manage){
+            const existing=this.model.rooms.find(r=>r.id===area.area_id);
+            if(existing)continue;
+            const imported=this.model.rooms.filter(r=>r.id.startsWith('imported-')&&normalize(r.name)===normalize(area.name));
+            if(imported.length===1){imported[0].id=area.area_id;continue;}
+          }
           const eligible=this.ids().filter(id=>this.areaIndex.get(id)===area.area_id);
           const suggested=eligible.filter(id=>controls.has(domain(id))&&this.roomRecommended(id));
-          this.model.rooms.push({id:area.area_id,name:area.name,profile:profileOf(area.name),icon:area.icon||'',selected:suggested.length>0,entities:suggested,
+          this.model.rooms.push({id:area.area_id,name:area.name,profile:profileOf(area.name),icon:area.icon||'',selected:!this.manage&&suggested.length>0,entities:suggested,
             temperature:this.suggestTemperature(eligible),
             humidity:eligible.filter(id=>this.roomRecommended(id)&&this.h.states[id]?.attributes?.device_class==='humidity').length===1?eligible.find(id=>this.roomRecommended(id)&&this.h.states[id]?.attributes?.device_class==='humidity'):''});
         }
       }catch{this.discoveryFailed=true;}
-      if(!this.model.weather){const weather=this.ids().filter(id=>domain(id)==='weather');if(weather.length===1)this.model.weather=weather[0];}
+      if(!this.manage&&!this.model.weather){const weather=this.ids().filter(id=>domain(id)==='weather');if(weather.length===1)this.model.weather=weather[0];}
       this.ready=true;
       if(!this.model.rooms.length)this.addRoom(this.t('Soggiorno'));
       this.render();
@@ -3160,15 +3312,17 @@ const tr=globalThis.ARGlassI18n.t;
     button(text,fn,primary=false){const b=create('button',text);b.type='button';b.className=primary?'primary':'';b.onclick=fn;return b;}
     render(){
       if(!this.shadowRoot)return;
-      this.element('h2').textContent=this.t('Configura AR Glass Dashboard');
+      this.element('h2').textContent=this.t(this.manage?'Impostazioni AR Glass':'Configura AR Glass Dashboard');
       const main=this.element('main'),steps=this.element('#steps');main.replaceChildren();steps.replaceChildren();
       [this.t('Casa'),this.t('Stanze'),this.t('Funzioni'),this.t('Riepilogo')].forEach((s,i)=>{const n=create('div',s);n.className='step'+(i===this.step?' current':'');steps.append(n);});
+      if(this.manageError){main.append(create('p',this.manageError));return;}
       if(!this.ready){main.append(create('p',this.t('Caricamento delle stanze e delle entità…')));return;}
       const mode=create('div');mode.className='fields spaced';
       for(const [quick,label] of [[true,'Configurazione rapida'],[false,'Configurazione completa']]){
         const b=this.button(this.t(label),()=>{this.quick=quick;this.render();},this.quick===quick);b.setAttribute('aria-pressed',String(this.quick===quick));mode.append(b);
       }
       main.append(mode,create('p',this.t(this.quick?'Parti dalle impostazioni consigliate. Puoi personalizzare tutto in seguito.':'Cambia le opzioni avanzate quando vuoi, senza perdere le selezioni.')));
+      if(this.manage){main.append(create('p',this.t('Modifica questa dashboard senza ricrearla.')));if(this.imported)main.append(create('p',this.t('Dashboard esistente rilevata. Verifica le selezioni importate.')));if(this.step===0)this.renderBackup(main);}
       if(this.step===0)this.renderHome(main);
       if(this.step===1)this.renderRooms(main);
       if(this.step===2)this.renderFeatures(main);
@@ -3187,7 +3341,7 @@ const tr=globalThis.ARGlassI18n.t;
       const fields=create('div');fields.className='fields';
       fields.append(this.field(this.t('Nome della casa'),this.model.name,v=>{this.nameTouched=true;this.model.name=v;}));
       if(this.destinationLoading)main.append(create('p',this.t('Verifica della dashboard corrente…')));
-      if(this.currentPath){
+      if(this.currentPath&&!this.manage){
         fields.append(this.field(this.t('Destinazione'),this.model.destination,value=>{
           this.destinationTouched=true;this.model.destination=value;this.render();
         },[['current',this.t('Utilizza questa dashboard')],['new',this.t('Crea una nuova dashboard')]]));
@@ -3488,11 +3642,12 @@ const tr=globalThis.ARGlassI18n.t;
     }
     renderReview(main){
       let cfg;
-      try{cfg=buildConfig(this.targetModel(),this.h?.states||{});}catch(e){main.append(create('p',e.message));return;}
+      try{cfg=managedConfig(this.targetModel(),this.h?.states||{},this.manage?this.baseline:undefined);}catch(e){main.append(create('p',e.message));return;}
       const summary=create('div');summary.className='summary';
       summary.append(create('h3',this.model.name),create('p','URL: /'+this.targetModel().path),create('p',this.t('{n} sottopagine',{n:cfg.views.length-1})));
       for(const room of this.model.rooms.filter(r=>r.selected&&r.name.trim()))summary.append(create('div',room.name+' · '+this.t('{n} dispositivi',{n:room.entities.length})));
       if(this.model.features.energy&&!energyModes.some(m=>m.totals.some(([key])=>this.model[key])))summary.append(create('p',this.t('Energia: nessun sensore totale selezionato. Configuralo ora o più avanti.')));
+      if(this.manage){this.renderManagedReview(main,summary,cfg);return;}
       const useCurrent=this.model.destination==='current';
       main.append(summary,create('p',useCurrent?this.t('La procedura guidata verrà sostituita dalle pagine della Smart Home in questa dashboard.'):this.t('Verrà creata una nuova dashboard.')));
       const b=this.button(useCurrent?this.t('Completa configurazione'):this.t('Crea nuova dashboard'),()=>useCurrent?this.replaceWizard(cfg,b):this.createDashboard(cfg,b),true);b.disabled=!!this.busy||this.h?.user?.is_admin===false;
@@ -3503,6 +3658,36 @@ const tr=globalThis.ARGlassI18n.t;
       const show=this.button(this.t('Mostra configurazione'),()=>{area.hidden=!area.hidden;});
       const area=create('textarea');area.value=json;area.readOnly=true;area.hidden=true;
       tools.append(b,copy,show);main.append(tools,area);
+    }
+    renderBackup(main){
+      if(!this.loadedConfig)return;
+      const area=create('textarea');area.value=JSON.stringify(this.loadedConfig,null,2);area.readOnly=true;area.hidden=true;
+      const actions=create('div');actions.className='actions';
+      actions.append(this.button(this.t('Copia backup attuale'),async()=>{try{await navigator.clipboard.writeText(area.value);this.status(this.t('Configurazione copiata. Incollala nell’editor grezzo della dashboard di destinazione.'));}catch{area.hidden=false;area.select();}}));
+      actions.append(this.button(this.t('Scarica backup attuale'),()=>{try{const url=URL.createObjectURL(new Blob([area.value],{type:'application/json'}));const a=create('a');a.href=url;a.download=this.currentPath+'-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);}catch{area.hidden=false;area.select();}}));
+      main.append(create('p',this.t('Prima di salvare conserva il backup della dashboard.')),actions,area);
+    }
+    renderManagedReview(main,summary,proposed){
+      main.append(summary,create('p',this.t('Le modifiche manuali non in conflitto e le pagine aggiuntive vengono conservate.')));
+      this.renderBackup(main);
+      try{const card=Manager.settingsCard(proposed);Manager.plan(this.baseline,this.loadedConfig,proposed,card);}
+      catch(e){main.append(create('p',this.t('Modifica non applicata: conflitto con una personalizzazione esistente.')+' '+e.message));return;}
+      const b=this.button(this.t('Salva modifiche'),()=>this.saveManaged(proposed,b),true);b.disabled=!!this.busy||this.h?.user?.is_admin!==true;
+      main.append(b);
+    }
+    async saveManaged(proposed,button){
+      if(!this.manage||!this.currentPath||!this.loadedConfig||this.busy||this.h?.user?.is_admin!==true)return;
+      if(location.pathname.split('/').filter(Boolean)[0]!==this.currentPath)return;
+      if(!window.confirm(this.t('Confermi il salvataggio delle modifiche a questa dashboard? Le stanze e funzioni rimosse dalla selezione possono essere rimosse dalla dashboard.')))return;
+      this.busy=true;button.disabled=true;
+      try{
+        const latest=await this.currentConfig(this.currentPath);
+        if(!Manager.equal(latest,this.loadedConfig)){this.status(this.t('La dashboard è cambiata nel frattempo. Ricarica la pagina prima di riprovare.'));return;}
+        const card=Manager.settingsCard(proposed),config=Manager.plan(this.baseline,latest,proposed,card);
+        await this.h.callWS({type:'lovelace/config/save',url_path:this.currentPath,config});
+        this.status(this.t('Configurazione salvata.'));location.assign('/'+this.currentPath+'/home');
+      }catch(e){this.status(this.t('Salvataggio non riuscito. La configurazione è disponibile da copiare.')+' '+(e.message||''));}
+      finally{this.busy=false;button.disabled=false;}
     }
     async replaceWizard(config,button){
       if(this.busy||!this.currentPath)return;

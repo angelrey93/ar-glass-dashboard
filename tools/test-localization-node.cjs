@@ -238,6 +238,45 @@ const gather=e=>[e.textContent,...e.children.flatMap(gather)].join(' ');
   ic.c={door:'button.demo_open_door'};ctx.window.confirm=()=>false;await ic.openDoor();assert.equal(doorCalls.length,0);
   ctx.window.confirm=()=>true;ic.c={door:'switch.bad'};await ic.openDoor();assert.equal(doorCalls.length,0);
   ic.c={door:'button.demo_open_door'};await ic.openDoor();assert.equal(doorCalls.length,1);assert.equal(doorCalls[0][0],'button');assert.equal(doorCalls[0][1],'press');
+  // Permanent configuration center: preserve manual additions, stable room paths and conflicts.
+  const Manager=ctx.ARGlassManager;
+  const original=Setup.buildConfig(ui.targetModel(),ui.h.states);
+  const oldSettings=Manager.settingsCard(original);assert.equal(oldSettings.mode,'manage');assert(!oldSettings.managed_baseline.views.some(v=>v.path==='configurazione'));
+  const current=Manager.clone(original);
+  current.views[0].sections[0].cards.push({type:'markdown',content:'Manual note'});
+  current.views.push({title:'Manual page',path:'manual-page',cards:[{type:'markdown',content:'Custom'}]});
+  const edited=Manager.clone(oldSettings.managed_model);edited.name='Updated house';edited.rooms[0].name='Renamed room';edited.rooms[0].entities.push('switch.demo');
+  const next=Setup.buildConfig(edited,{...ui.h.states,'switch.demo':{state:'off',attributes:{}}});
+  const nextSettings=Manager.settingsCard(next);
+  const merged=Manager.plan(oldSettings.managed_baseline,current,next,nextSettings);
+  assert(merged.views.some(v=>v.path==='manual-page'));assert(merged.views[0].sections[0].cards.some(c=>c.type==='markdown'));
+  assert.equal(merged.views[0].sections[0].cards[0].name,'Updated house');
+  assert.equal(merged.views.find(v=>v.path==='cucina-personale').title,'Renamed room');
+  assert(merged.views.find(v=>v.path==='cucina-personale').sections.flatMap(s=>s.cards).some(c=>c.entity==='switch.demo'));
+  const conflict=Manager.clone(current);conflict.views[0].sections[0].cards[0].name='Manual name';
+  assert.throws(()=>Manager.plan(oldSettings.managed_baseline,conflict,next,nextSettings));
+  const unchanged=Manager.plan(oldSettings.managed_baseline,conflict,original,oldSettings);
+  assert.equal(unchanged.views[0].sections[0].cards[0].name,'Manual name');
+  const legacy=Manager.clone(original);legacy.views=legacy.views.filter(v=>v.path!=='configurazione');legacy.views.push({path:'configurazione',cards:[{type:'custom:ar-glass-universal-setup',mode:'manage'}]});
+  const imported=Manager.infer(legacy,oldSettings.managed_model.path,locale.startsWith('it')?'it':'en');
+  assert.equal(imported.rooms[0].pagePath,'cucina-personale');assert(imported.rooms[0].entities.includes('light.demo'));
+  const adoption=Setup.buildConfig(imported,ui.h.states);
+  const adopted=Manager.plan(Manager.settingsCard(adoption).managed_baseline,legacy,adoption,Manager.settingsCard(adoption));
+  assert.equal(Manager.settingsCard(adopted).managed_version,1);
+  // Actual managed save targets exactly the existing dashboard and rejects concurrent changes.
+  const mgr=new Setup();const previousLocation=ctx.location;const path=oldSettings.managed_model.path;let saves=[],live=Manager.clone(original);
+  ctx.location={pathname:'/'+path+'/configurazione',assign(){}};
+  mgr.setConfig(oldSettings);mgr.hass={...ui.h,user:{is_admin:true},callWS:async req=>{
+    if(req.type==='lovelace/dashboards/list')return [{url_path:path,mode:'storage'}];
+    if(req.type==='lovelace/config')return Manager.clone(live);
+    if(req.type==='lovelace/config/save'){saves.push(req);live=Manager.clone(req.config);return {};}
+    return ui.h.callWS(req);
+  }};
+  await mgr.startPromise;assert(mgr.ready);assert.equal(mgr.model.rooms[0].name,ui.model.rooms[0].name);
+  mgr.model.name='Saved home';const pending=Setup.buildConfig(mgr.targetModel(),mgr.h.states);ctx.window.confirm=()=>true;
+  live.views.push({path:'concurrent',cards:[]});await mgr.saveManaged(pending,{disabled:false});assert.equal(saves.length,0);
+  live=Manager.clone(original);await mgr.saveManaged(pending,{disabled:false});assert.equal(saves.length,1);assert.equal(saves[0].url_path,path);assert.equal(live.views[0].sections[0].cards[0].name,'Saved home');
+  ctx.location=previousLocation;
   const roomCard=new (tags.get('ar-glass-universal-room'))();roomCard.setConfig({profile:'cucina'});roomCard.hass={locale:{language:locale},states:{}};
   assert.equal(roomCard.$('name').textContent,room);
   ui.nameTouched=true;ui.model.name='My custom home';ui.hass={...ui.h,locale:{language:'it'}};assert.equal(ui.model.name,'My custom home');

@@ -24,6 +24,19 @@
 | Batterie | Centro automatico, verificare che le entità siano effettive batterie. |
 | Planimetria | Facoltativa; aggiungi una tua immagine in `/config/www/` e gli indicatori nell'editor. |
 
+### Centro configurazione permanente (v0.7.0)
+
+Le nuove dashboard create con la procedura guidata includono la pagina **Impostazioni**. Aprila come amministratore per modificare nome, meteo, stanze, dispositivi e funzioni senza ricreare la dashboard. Controlla il riepilogo, esporta un backup locale e conferma il salvataggio. Le modifiche manuali compatibili vengono mantenute; in caso di conflitto o modifica concorrente il salvataggio viene bloccato. Rimuovere una stanza o una funzione gestita può rimuovere le relative card/pagine: verifica il riepilogo.
+
+Per una dashboard AR Glass creata prima della v0.7.0, conserva un backup grezzo e aggiungi una nuova vista **Impostazioni** con percorso `configurazione`. Inserisci una sola card manuale:
+
+```yaml
+type: custom:ar-glass-universal-setup
+mode: manage
+```
+
+Salva la vista, aprila e verifica attentamente le associazioni recuperate. Il recupero riguarda dashboard AR Glass compatibili create dal wizard, non dashboard arbitrarie o YAML-only. Non tutte le personalizzazioni manuali possono essere ricostruite. Per ripristinare il backup usa l'editor della configurazione grezza di Home Assistant sulla medesima dashboard. Il backup contiene configurazione e ID di entità: non condividerlo pubblicamente.
+
 ### Dashboard già esistente e aggiornamenti
 
 - Prima di aggiornare, esporta la configurazione grezza della dashboard in un backup locale. Non cancellare quella principale.
@@ -66,6 +79,12 @@ Se non usi la pagina Aria, imposta esplicitamente l'entità del sensore con l'ed
 6. **Review:** check selections and create the dashboard. The wizard only replaces an otherwise empty setup dashboard; it does not overwrite existing dashboards. If saving fails, copy the proposed configuration to a new dashboard.
 
 Air: select distinct air-quality, humidity, PM2.5 and TVOC sensors. Energy: consult [ENERGY.md](ENERGY.md). Security: select an `alarm_control_panel.*`; available modes depend on capabilities, PIN is native and disarm always opens the native panel. Intercom: follow [INTERCOM.md](INTERCOM.md). Cleaning: `vacuum.*`. Batteries: check automatic detection. Floor plan: provide your own image and markers.
+
+### Permanent configuration center (v0.7.0)
+
+New wizard-generated dashboards include a **Settings** view. As an administrator, edit home details, weather, rooms, devices and features without recreating the dashboard. Review, export a local backup and confirm saving. Compatible manual edits are preserved; conflicting or concurrent edits block saving. Removing managed rooms/features may remove their cards/views.
+
+For a compatible older AR Glass wizard dashboard, back up the raw configuration and add a view named **Settings** with path `configurazione`. Add exactly one manual card using the YAML in the Italian section above, save and open the view. Review recovered associations before saving. Arbitrary or YAML-only dashboards are not supported. Some manual customizations cannot be inferred. Restore the backup using HA's raw configuration editor on the same dashboard. Do not share backups publicly; they contain configuration and entity IDs.
 
 ### Updating and editing existing dashboards
 

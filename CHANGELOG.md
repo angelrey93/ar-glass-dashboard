@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.7.0 — Permanent configuration center
+- Generated dashboards include a persistent Settings view for editing rooms, devices, weather, colors and features.
+- Stable room paths, administrator-only saving, local JSON backup export and conservative three-way merging of managed configuration with live manual edits.
+- Conflicting or concurrent edits block saving; compatible older wizard dashboards can adopt the management view after review.
+- Updated bilingual setup guide and regression tests; real-device beta validation remains pending.
+
 ## Documentation refresh (after v0.6.4, no JavaScript changes)
 - Bilingual quick setup, update and troubleshooting guide.
 - Dedicated Ring Intercom guide distinguishing native events/buttons, Ring-MQTT and optional compatible WebRTC/go2rtc audio.
