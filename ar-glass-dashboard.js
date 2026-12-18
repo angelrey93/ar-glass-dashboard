@@ -609,7 +609,49 @@ function plan(base,current,next,setupCard){
   cfg.views=result.views;cfg.views.splice(Math.min(at,cfg.views.length),0,settings);
   return cfg;
 }
-globalThis.ARGlassManager={clone,equal,merge,infer,settingsCard,settingsEntry,plan};
+// Read-only audit of AR cards in the live dashboard. Never inspect setup snapshots or arbitrary text.
+function audit(config,states={},root='',registered=()=>true){
+  const views=config?.views||[],paths=new Set(views.map(v=>v.path).filter(Boolean)),refs=new Map(),issues=[];
+  let cardCount=0;
+  const entityKey=k=>k==='entity'||k.endsWith('_entity')||k.endsWith('_entities')||['entities','controls','ring','ding','door','battery','water','map','filter','side_brush','main_brush','total_jobs','total_area','last_area','last_duration','work_mode','clean_count','mop_interval','advanced','preference','motions','contacts','tampers','cameras','sensors'].includes(k)||/^(giorno|settimana|mese|anno)_(eur|kwh)$/.test(k);
+  const add=(id,view)=>{if(typeof id!=='string'||!/^[a-z][a-z0-9_]*\.[a-z0-9_]+$/.test(id))return;if(!refs.has(id))refs.set(id,new Set());refs.get(id).add(view);};
+  function inspect(c,v){
+    if(!c||typeof c!=='object')return;
+    if(typeof c.type==='string'&&c.type.startsWith(prefix)&&c.type!==prefix+'setup'){
+      cardCount++;
+      const type=c.type.slice(7),title=v.title||v.path||'';
+      if(!registered(type))issues.push({kind:'card',view:title,detail:c.type});
+      for(const [k,val] of Object.entries(c)){
+        if(entityKey(k)){for(const id of Array.isArray(val)?val:[val])add(typeof id==='object'&&id?id.entity:id,title);}
+        if(k==='markers'&&Array.isArray(val))for(const marker of val)add(marker?.entity,title);
+      }
+      const nav=c.navigation_path;
+      if(typeof nav==='string'&&nav.startsWith('/'+root+'/')){
+        const target=nav.slice(root.length+2).split(/[/?#]/)[0];
+        if(target&&!paths.has(target))issues.push({kind:'navigation',view:title,detail:nav});
+      }
+      const missing=(field,label)=>{if(!c[field])issues.push({kind:'configuration',view:title,detail:label});};
+      if(c.type===prefix+'intercom'){missing('ding','Sensore chiamata non configurato');missing('door','Apertura portone non configurata');}
+      if(c.type===prefix+'floorplan')missing('image','Immagine planimetria non configurata');
+      if(c.type===prefix+'vacuum')missing('entity','Robot non configurato');
+      if(c.type===prefix+'energy'&&!Object.keys(c).some(k=>entityKey(k)&&(Array.isArray(c[k])?c[k].length:!!c[k])))issues.push({kind:'configuration',view:title,detail:'Nessun sensore energia configurato'});
+      if(c.type===prefix+'sensor'&&c.profile==='air'&&!['air_entity','humidity_entity','pm_entity','tvoc_entity'].some(k=>c[k]))issues.push({kind:'configuration',view:title,detail:'Nessun sensore aria configurato'});
+    }
+    for(const child of Array.isArray(c.cards)?c.cards:[])inspect(child,v);
+    if(c.card)inspect(c.card,v);
+  }
+  for(const v of views)for(const c of cards(v))inspect(c,v);
+  let available=0;
+  for(const [id,locations] of refs){
+    const state=states[id]?.state;
+    const kind=state==null?'missing':state==='unavailable'?'unavailable':(state==='unknown'||state==='')&&!/^(button|event|input_button)\./.test(id)?'unknown':'';
+    if(kind)issues.push({kind,view:[...locations].join(', '),detail:id});else available++;
+  }
+  const counts={views:views.length,cards:cardCount,entities:refs.size,available,missing:0,unavailable:0,unknown:0,card:0,navigation:0,configuration:0};
+  for(const issue of issues)counts[issue.kind]++;
+  return {counts,issues};
+}
+globalThis.ARGlassManager={clone,equal,merge,infer,settingsCard,settingsEntry,plan,audit};
 })();
 
 (() => {
@@ -1725,11 +1767,11 @@ const tr=globalThis.ARGlassI18n.t;
       this.shadowRoot.innerHTML=`<style>
         :host{display:block;min-width:0;container-type:inline-size}[hidden]{display:none!important}ha-card{box-sizing:border-box;color:#f1f5f9;border-radius:21px;border:1px solid rgba(226,232,240,.20);box-shadow:0 6px 20px #0003,inset 0 1px 0 #ffffff1a;backdrop-filter:blur(var(--ar-glass-blur,8px));background:linear-gradient(140deg,var(--ar-glass-surface,rgba(140,179,220,.19)),rgba(18,30,49,.78));padding:13px;min-height:112px;display:flex;gap:10px;align-items:center;cursor:pointer}
         ha-card.header{background:linear-gradient(125deg,var(--ar-glass-surface,rgba(89,148,207,.30)),rgba(15,27,45,.85) 65%,rgba(84,127,164,.20));min-height:84px}
-        ha-icon{--mdc-icon-size:34px;color:var(--accent,#7dd3fc);flex-shrink:0}.text{min-width:0;flex:1}.name{font-size:15px;font-weight:650;overflow-wrap:anywhere}.value{font-size:clamp(18px,8cqi,26px);font-weight:700;overflow-wrap:normal;font-variant-numeric:tabular-nums}.header .name{font-size:clamp(17px,3vw,26px)}.header .value{font-size:12px;color:#b4c3d6;font-weight:normal}.clock{font-size:clamp(22px,4vw,36px);font-weight:700;text-align:right}.weather{font-size:12px;text-align:right;color:#fbbf24;display:flex;align-items:center;justify-content:flex-end;gap:5px}.weather ha-icon{--mdc-icon-size:20px;color:#fbbf24}.room-header .clock{background:#0f172a59;border:1px solid #e2e8f924;border-radius:18px;padding:10px 14px;font-size:clamp(20px,4vw,32px)}
+        ha-icon{--mdc-icon-size:34px;color:var(--accent,#7dd3fc);flex-shrink:0}.text{min-width:0;flex:1}.name{font-size:15px;font-weight:650;overflow-wrap:anywhere}.value{font-size:clamp(18px,8cqi,26px);font-weight:700;overflow-wrap:anywhere;min-width:0;max-width:100%;font-variant-numeric:tabular-nums}.header .name{font-size:clamp(17px,3vw,26px)}.header .value{font-size:12px;color:#b4c3d6;font-weight:normal}.clock{font-size:clamp(22px,4vw,36px);font-weight:700;text-align:right}.weather{font-size:12px;text-align:right;color:#fbbf24;display:flex;align-items:center;justify-content:flex-end;gap:5px}.weather ha-icon{--mdc-icon-size:20px;color:#fbbf24}.room-header .clock{background:#0f172a59;border:1px solid #e2e8f924;border-radius:18px;padding:10px 14px;font-size:clamp(20px,4vw,32px)}
         ha-card.alarm{display:grid;grid-template-columns:30px minmax(0,1fr);align-content:center;gap:8px}.alarm>.text .value{font-size:clamp(16px,6cqi,23px)}.alarm-actions{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,65px),1fr));gap:5px}.alarm-actions button{min-height:44px;background:#ffffff0b;border:1px solid #ffffff24;border-radius:10px;color:#f1f5f9;font:inherit;font-size:12px;padding:5px;cursor:pointer;overflow-wrap:anywhere}.alarm-actions button:disabled{opacity:.5;cursor:default}.alarm-actions button.active{border-color:#6ee7b7;color:#6ee7b7}.alarm-actions button:focus-visible{outline:2px solid #7dd3fc;outline-offset:2px}.alarm-note{grid-column:1/-1;font-size:11px;color:#facc75;overflow-wrap:anywhere}.alarm-note:empty{display:none}
         .right{min-width:0;flex:0 1 auto}.weather{flex-wrap:wrap}.weather span{overflow-wrap:anywhere}
         @container(max-width:370px){ha-card.header{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px}.header>.right{grid-column:2;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}.header .clock{font-size:22px;text-align:left}.header .weather{justify-content:flex-start;text-align:left}.header ha-icon{--mdc-icon-size:26px}.room-header .clock{padding:7px 10px}}
-        @container(max-width:220px){ha-card:not(.header){display:grid;grid-template-columns:1fr;gap:5px;padding:11px;align-content:center}.name{font-size:13px}.value{font-size:20px}ha-icon{--mdc-icon-size:25px}}
+        @container(max-width:220px){ha-card:not(.header){display:grid;grid-template-columns:minmax(0,1fr);gap:5px;padding:11px;align-content:center}.name{font-size:13px}.value{font-size:clamp(15px,9cqi,20px)}ha-icon{--mdc-icon-size:25px}.alarm-actions{grid-template-columns:repeat(auto-fit,minmax(min(100%,65px),1fr))}}
       </style><ha-card tabindex="0"><ha-icon></ha-icon><div class="text"><div class="name"></div><div class="value"></div></div><div class="right" hidden><div class="clock"></div><div class="weather"><ha-icon id="weather-icon"></ha-icon><span id="weather-text"></span></div></div><div class="alarm-actions" hidden></div><div class="alarm-note" role="status" hidden></div></ha-card>`;
       this.$=s=>this.shadowRoot.querySelector(s);
       this.$('ha-card').onclick=()=>this.activate();
@@ -1786,7 +1828,7 @@ const tr=globalThis.ARGlassI18n.t;
       const date=new Date();
       this.$('.value').textContent=roomHeader?(c.subtitle||t('Controlli della stanza','Room controls')):header?date.toLocaleDateString(locale,{weekday:'long',day:'numeric',month:'long'}):formatted;
       this.renderAlarm(e,it);
-      this.$('.clock').textContent=roomHeader?(known?e.state+' '+(a.unit_of_measurement||''):'—'):date.toLocaleTimeString(locale,{hour:'2-digit',minute:'2-digit'});
+      this.$('.clock').textContent=roomHeader?formatted:date.toLocaleTimeString(locale,{hour:'2-digit',minute:'2-digit'});
       const conditions={
         sunny:['mdi:weather-sunny','Soleggiato'],'clear-night':['mdi:weather-night','Sereno'],
         partlycloudy:['mdi:weather-partly-cloudy','Parzialmente nuvoloso'],cloudy:['mdi:weather-cloudy','Nuvoloso'],
@@ -2251,9 +2293,9 @@ class ARGlassRoom extends HTMLElement {
  :host{display:block;min-width:0;container-type:inline-size}#controls{display:grid;gap:8px;margin-top:8px}#controls[hidden]{display:none}ha-card{height:auto!important;min-height:112px}*{box-sizing:border-box}[hidden]{display:none!important}
  ha-card{--accent:#7dd3fc;--surface:#172a3d;position:relative;min-width:0;width:100%;height:100%;min-height:112px;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:3px;padding:12px 13px;border:1px solid rgba(226,232,240,.20);border-radius:21px;background:linear-gradient(140deg,var(--surface) 0%,rgba(16,26,43,.76) 80%),linear-gradient(160deg,rgba(255,255,255,.12),transparent 50%);color:#f1f5f9;box-shadow:0 6px 20px rgba(0,0,0,.20),inset 0 1px 0 rgba(255,255,255,.10);backdrop-filter:blur(var(--ar-glass-blur,8px));-webkit-backdrop-filter:blur(var(--ar-glass-blur,8px))}
  ha-card.lit{border-color:var(--accent)}button{font:inherit;color:inherit;min-width:0;cursor:pointer;background:none;border:0;padding:0;text-align:left}button:disabled{cursor:default}button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
- .nav{display:grid;grid-template-rows:1fr auto;gap:5px;width:100%;min-width:0}.top{display:grid;grid-template-columns:30px minmax(0,1fr) 15px;align-items:start;gap:5px;min-width:0}.icon{color:var(--accent);--mdc-icon-size:29px;align-self:start}.temperature{font-size:clamp(13px,1.6vw,19px);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;justify-self:end;line-height:1.35}.arrow{color:#94a3b8;--mdc-icon-size:15px;align-self:start;margin-top:3px}.name{font-size:clamp(13px,1.5vw,17px);font-weight:650;line-height:1.25;min-width:0;overflow-wrap:anywhere}.detail{font-size:12px;color:#b4c3d6;line-height:1.3;min-height:16px;display:flex;align-items:center;gap:4px;width:100%;overflow-wrap:anywhere}.detail.on{color:var(--accent)}.detail.control{cursor:pointer}.detail.control:hover{text-decoration:underline}.detail ha-icon{--mdc-icon-size:13px;flex-shrink:0}.message{font-size:10px;color:#facc75;overflow-wrap:anywhere}.message:empty{display:none}
+ .nav{display:grid;grid-template-rows:1fr auto;gap:5px;width:100%;min-width:0}.top{display:grid;grid-template-columns:30px minmax(0,1fr) 15px;align-items:start;gap:5px;min-width:0}.icon{color:var(--accent);--mdc-icon-size:29px;align-self:start}.temperature{font-size:clamp(13px,1.6vw,19px);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;justify-self:end;line-height:1.35}.arrow{color:#94a3b8;--mdc-icon-size:15px;align-self:start;margin-top:3px}.name{font-size:clamp(13px,1.5vw,17px);font-weight:650;line-height:1.25;min-width:0;overflow-wrap:anywhere}.detail{font-size:12px;color:#b4c3d6;line-height:1.3;min-height:16px;display:flex;align-items:center;gap:4px;width:100%;overflow-wrap:anywhere}.detail span{min-width:0;overflow-wrap:anywhere}.detail.on{color:var(--accent)}.detail.control{cursor:pointer}.detail.control:hover{text-decoration:underline}.detail ha-icon{--mdc-icon-size:13px;flex-shrink:0}.message{font-size:10px;color:#facc75;overflow-wrap:anywhere}.message:empty{display:none}
  @container(max-width:235px){ha-card{padding:10px}.top{grid-template-columns:25px minmax(0,1fr) 14px;gap:3px}.icon{--mdc-icon-size:24px}.temperature{font-size:13px}.name{font-size:14px}.detail{font-size:11px}}
- @container(max-width:145px){.top{grid-template-columns:23px minmax(0,1fr) 12px}.temperature{font-size:11px}ha-card{padding:8px}.name{font-size:13px}}
+ @container(max-width:145px){.top{grid-template-columns:23px minmax(0,1fr) 12px}.temperature{font-size:12px;grid-row:2;grid-column:1/-1;justify-self:start;white-space:normal;overflow-wrap:anywhere}.arrow{grid-column:3;grid-row:1}ha-card{padding:8px}.name{font-size:13px}.nav,.detail{min-height:28px}}
  </style><ha-card id="card"><button class="nav" id="nav"><span class="top"><ha-icon class="icon" id="icon"></ha-icon><span class="temperature" id="temperature"></span><ha-icon class="arrow" id="arrow" icon="mdi:arrow-top-right"></ha-icon></span><span class="name" id="name"></span></button><button class="detail" id="detail"><span id="detailText"></span><ha-icon id="controlIcon" icon="mdi:lightbulb-outline" hidden></ha-icon></button><div class="message" id="message" role="status"></div></ha-card><section id="controls" hidden></section>`;
  this.$=id=>this.shadowRoot.getElementById(id);this.$('nav').onclick=()=>this.navigate();this.$('detail').onclick=()=>this.canToggle()?this.toggle():this.navigate();}
  static getStubConfig(){return {profile:'custom'};}
@@ -2750,6 +2792,31 @@ window.customCards=window.customCards||[];if(!window.customCards.some(c=>c.type=
 const tr=globalThis.ARGlassI18n.t;
 
   const translations={
+  "Diagnostica dashboard":"Dashboard diagnostics",
+  "Verifica dashboard salvata":"Check saved dashboard",
+  "Analisi in corso…":"Checking…",
+  "Controllo in sola lettura della configurazione salvata e delle entità visibili. Non invia comandi.":"Read-only check of saved configuration and visible entities. No commands are sent.",
+  "Verifica non riuscita. Riprova.":"Check failed. Try again.",
+  "Pagine":"Views",
+  "Card AR":"AR cards",
+  "Entità associate":"Linked entities",
+  "Entità disponibili":"Available entities",
+  "Entità assente dagli stati":"Entity absent from states",
+  "Stato sconosciuto":"Unknown state",
+  "Card AR non registrata":"AR card not registered",
+  "Collegamento interno non valido":"Invalid internal link",
+  "Configurazione da completare":"Configuration to review",
+  "Nessun problema rilevato nei controlli eseguiti.":"No issues found in the checks performed.",
+  "Copia riepilogo anonimo":"Copy anonymous summary",
+  "Riepilogo copiato.":"Summary copied.",
+  "Il riepilogo contiene solo conteggi, senza nomi, ID o indirizzi.":"Summary contains counts only, without names, IDs or URLs.",
+  "Sensore chiamata non configurato":"Doorbell event not configured",
+  "Apertura portone non configurata":"Door release not configured",
+  "Immagine planimetria non configurata":"Floor plan image not configured",
+  "Robot non configurato":"Robot not configured",
+  "Nessun sensore energia configurato":"No energy sensor configured",
+  "Nessun sensore aria configurato":"No air sensor configured",
+  "Esito riferito alla dashboard salvata, non alle modifiche in bozza.":"Results refer to the saved dashboard, not draft changes.",
   "Sposta in {room}":"Move to {room}",
   "Rimuovi dalla stanza":"Remove from room",
   "Aggiungi":"Add",
@@ -3184,7 +3251,8 @@ const tr=globalThis.ARGlassI18n.t;
       .room-panel .fields{margin-bottom:18px}.room-panel>.small{margin:0 0 18px}.device-filters{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:8px}.device-toggles{display:flex;flex-wrap:wrap;gap:4px 14px}.device-toggles .check{padding-left:0}
       .device-groups{display:grid;gap:12px;max-height:420px;overflow:auto;padding-right:4px;overscroll-behavior:contain;scrollbar-width:thin}.device-group-title{display:flex;justify-content:space-between;align-items:center;color:#b4c3d6;font-size:12px;margin:2px 0 6px;padding:0 2px}.device-group-title strong{font-weight:650}
       .device-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:6px}.device-option{display:flex;gap:9px;align-items:center;padding:9px;min-height:56px;min-width:0;background:#ffffff09;border:1px solid #ffffff15;border-radius:11px;cursor:pointer}.device-option.picked{border-color:#7dd3fc55;background:#7dd3fc12}.device-option input{margin:0}.device-label{display:grid;gap:3px;min-width:0;overflow-wrap:anywhere}.device-label strong{font-size:13px;font-weight:600}.device-label small{font-size:10px;color:#b4c3d6}.empty-devices{padding:12px;font-size:13px;color:#b4c3d6}
-      ha-card{container-type:inline-size}@container(max-width:360px){.device-filters{grid-template-columns:1fr}.fields{grid-template-columns:minmax(0,1fr)}.room-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr))}.room-panel{padding:10px}.room-toolbar .muted{margin-left:0}.device-groups{max-height:340px}}
+      :host,ha-card,main,.status,.summary,.device-group,.diagnostic-list{min-width:0;max-width:100%;overflow-wrap:anywhere}button{max-width:100%;overflow-wrap:anywhere}.fields,.device-grid,.room-grid{min-width:0}.device-group-title{gap:6px;min-width:0}.device-group-title strong{min-width:0;overflow-wrap:anywhere}.room-toolbar>span{min-width:0;flex:1}.room-toolbar>button{flex-shrink:0}.diagnostic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,125px),1fr));gap:7px;margin:12px 0}.diagnostic-stat{display:grid;gap:4px;padding:10px;border:1px solid #ffffff24;border-radius:12px;background:#ffffff08;min-width:0}.diagnostic-stat strong{font-size:23px;line-height:1.1;color:#7dd3fc}.diagnostic-stat span{font-size:12px;color:#b4c3d6}.diagnostic-warning strong{color:#fbbf24}.diagnostic-list{border:1px solid #ffffff24;border-radius:10px;margin:6px 0;padding:10px}.diagnostic-list summary{cursor:pointer;min-height:32px}.diagnostic-list p{margin:8px 0 0}
+      ha-card{container-type:inline-size}@container(max-width:360px){.device-filters{grid-template-columns:1fr}.fields{grid-template-columns:minmax(0,1fr)}.room-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr))}.room-panel{padding:10px}.room-toolbar .muted{margin-left:0}.device-groups{max-height:340px}.room-toolbar>button{flex:1 1 100%}.actions>button{flex:1 1 135px}.steps .step{min-width:0;flex:1 1 40%;overflow-wrap:anywhere}.selection-count{white-space:normal}.room-toolbar>.muted{flex:1 1 auto}}
       </style><ha-card><h2>Configura AR Glass Dashboard</h2><div id="steps" class="steps"></div><main></main><div class="status" role="status"></div></ha-card>`;
     }
     setConfig(c={}){const was=this.manage;this.manage=c.mode==='manage';this.cardConfig=c;if(this.manage&&!was&&this.initialized&&!this.manageStarted){this.ready=false;Promise.resolve(this.startPromise).then(()=>this.initManage());}this.render();}
@@ -3427,7 +3495,7 @@ const tr=globalThis.ARGlassI18n.t;
         const b=this.button(this.t(label),()=>{this.quick=quick;this.render();},this.quick===quick);b.setAttribute('aria-pressed',String(this.quick===quick));mode.append(b);
       }
       main.append(mode,create('p',this.t(this.quick?'Parti dalle impostazioni consigliate. Puoi personalizzare tutto in seguito.':'Cambia le opzioni avanzate quando vuoi, senza perdere le selezioni.')));
-      if(this.manage){main.append(create('p',this.t('Modifica questa dashboard senza ricrearla.')));if(this.imported)main.append(create('p',this.t('Dashboard esistente rilevata. Verifica le selezioni importate.')));if(this.step===0)this.renderBackup(main);}
+      if(this.manage){main.append(create('p',this.t('Modifica questa dashboard senza ricrearla.')));if(this.imported)main.append(create('p',this.t('Dashboard esistente rilevata. Verifica le selezioni importate.')));if(this.step===0){this.renderDiagnostics(main);this.renderBackup(main);}}
       if(this.step===0)this.renderHome(main);
       if(this.step===1)this.renderRooms(main);
       if(this.step===2)this.renderFeatures(main);
@@ -3764,6 +3832,44 @@ const tr=globalThis.ARGlassI18n.t;
       const show=this.button(this.t('Mostra configurazione'),()=>{area.hidden=!area.hidden;});
       const area=create('textarea');area.value=json;area.readOnly=true;area.hidden=true;
       tools.append(b,copy,show);main.append(tools,area);
+    }
+    async runDiagnostics(){
+      if(this.diagnosticBusy||!this.manage||!this.currentPath||this.h?.user?.is_admin!==true)return;
+      this.diagnosticBusy=true;this.diagnosticError=false;this.render();
+      try{
+        const config=await this.currentConfig(this.currentPath);
+        this.diagnosticResult=Manager.audit(config,this.h.states||{},this.currentPath,type=>!!customElements.get(type));
+      }catch{this.diagnosticResult=null;this.diagnosticError=true;}
+      finally{this.diagnosticBusy=false;this.render();}
+    }
+    renderDiagnostics(main){
+      const section=create('section');section.className='diagnostics room-panel spaced';
+      section.append(create('h3',this.t('Diagnostica dashboard')),create('p',this.t('Controllo in sola lettura della configurazione salvata e delle entità visibili. Non invia comandi.')));
+      const run=this.button(this.t(this.diagnosticBusy?'Analisi in corso…':'Verifica dashboard salvata'),()=>this.runDiagnostics());run.disabled=!!this.diagnosticBusy;section.append(run);
+      if(this.diagnosticError)section.append(create('p',this.t('Verifica non riuscita. Riprova.')));
+      if(this.diagnosticResult){
+        const {counts,issues}=this.diagnosticResult,labels={missing:'Entità assente dagli stati',unavailable:'Entità non disponibile',unknown:'Stato sconosciuto',card:'Card AR non registrata',navigation:'Collegamento interno non valido',configuration:'Configurazione da completare'};
+        const stats=create('div');stats.className='diagnostic-grid';
+        for(const [key,label] of [['views','Pagine'],['cards','Card AR'],['entities','Entità associate'],['available','Entità disponibili'],...Object.entries(labels)]){
+          const tile=create('div');tile.className='diagnostic-stat';
+          if(labels[key]&&counts[key]>0)tile.className+=' diagnostic-warning';
+          tile.append(create('strong',String(counts[key])),create('span',this.t(label)));stats.append(tile);
+        }
+        section.append(stats,create('p',this.t('Esito riferito alla dashboard salvata, non alle modifiche in bozza.')));
+        if(!issues.length)section.append(create('p',this.t('Nessun problema rilevato nei controlli eseguiti.')));
+        for(const [key,label] of Object.entries(labels)){
+          const list=issues.filter(x=>x.kind===key);if(!list.length)continue;
+          const details=create('details');details.className='diagnostic-list';
+          details.append(create('summary',this.t(label)+' · '+list.length));
+          for(const issue of list)details.append(create('p',issue.view+' — '+(key==='configuration'?this.t(issue.detail):issue.detail)));
+          section.append(details);
+        }
+        const payload=JSON.stringify({format:'ar-glass-dashboard-diagnostics',version:1,counts},null,2);
+        const area=create('textarea');area.value=payload;area.readOnly=true;area.hidden=true;
+        const copy=this.button(this.t('Copia riepilogo anonimo'),async()=>{try{await navigator.clipboard.writeText(payload);this.status(this.t('Riepilogo copiato.'));}catch{area.hidden=false;area.select();}});
+        section.append(create('p',this.t('Il riepilogo contiene solo conteggi, senza nomi, ID o indirizzi.')),copy,area);
+      }
+      main.append(section);
     }
     renderBackup(main){
       if(!this.loadedConfig)return;

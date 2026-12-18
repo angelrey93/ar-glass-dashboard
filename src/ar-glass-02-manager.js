@@ -91,5 +91,47 @@ function plan(base,current,next,setupCard){
   cfg.views=result.views;cfg.views.splice(Math.min(at,cfg.views.length),0,settings);
   return cfg;
 }
-globalThis.ARGlassManager={clone,equal,merge,infer,settingsCard,settingsEntry,plan};
+// Read-only audit of AR cards in the live dashboard. Never inspect setup snapshots or arbitrary text.
+function audit(config,states={},root='',registered=()=>true){
+  const views=config?.views||[],paths=new Set(views.map(v=>v.path).filter(Boolean)),refs=new Map(),issues=[];
+  let cardCount=0;
+  const entityKey=k=>k==='entity'||k.endsWith('_entity')||k.endsWith('_entities')||['entities','controls','ring','ding','door','battery','water','map','filter','side_brush','main_brush','total_jobs','total_area','last_area','last_duration','work_mode','clean_count','mop_interval','advanced','preference','motions','contacts','tampers','cameras','sensors'].includes(k)||/^(giorno|settimana|mese|anno)_(eur|kwh)$/.test(k);
+  const add=(id,view)=>{if(typeof id!=='string'||!/^[a-z][a-z0-9_]*\.[a-z0-9_]+$/.test(id))return;if(!refs.has(id))refs.set(id,new Set());refs.get(id).add(view);};
+  function inspect(c,v){
+    if(!c||typeof c!=='object')return;
+    if(typeof c.type==='string'&&c.type.startsWith(prefix)&&c.type!==prefix+'setup'){
+      cardCount++;
+      const type=c.type.slice(7),title=v.title||v.path||'';
+      if(!registered(type))issues.push({kind:'card',view:title,detail:c.type});
+      for(const [k,val] of Object.entries(c)){
+        if(entityKey(k)){for(const id of Array.isArray(val)?val:[val])add(typeof id==='object'&&id?id.entity:id,title);}
+        if(k==='markers'&&Array.isArray(val))for(const marker of val)add(marker?.entity,title);
+      }
+      const nav=c.navigation_path;
+      if(typeof nav==='string'&&nav.startsWith('/'+root+'/')){
+        const target=nav.slice(root.length+2).split(/[/?#]/)[0];
+        if(target&&!paths.has(target))issues.push({kind:'navigation',view:title,detail:nav});
+      }
+      const missing=(field,label)=>{if(!c[field])issues.push({kind:'configuration',view:title,detail:label});};
+      if(c.type===prefix+'intercom'){missing('ding','Sensore chiamata non configurato');missing('door','Apertura portone non configurata');}
+      if(c.type===prefix+'floorplan')missing('image','Immagine planimetria non configurata');
+      if(c.type===prefix+'vacuum')missing('entity','Robot non configurato');
+      if(c.type===prefix+'energy'&&!Object.keys(c).some(k=>entityKey(k)&&(Array.isArray(c[k])?c[k].length:!!c[k])))issues.push({kind:'configuration',view:title,detail:'Nessun sensore energia configurato'});
+      if(c.type===prefix+'sensor'&&c.profile==='air'&&!['air_entity','humidity_entity','pm_entity','tvoc_entity'].some(k=>c[k]))issues.push({kind:'configuration',view:title,detail:'Nessun sensore aria configurato'});
+    }
+    for(const child of Array.isArray(c.cards)?c.cards:[])inspect(child,v);
+    if(c.card)inspect(c.card,v);
+  }
+  for(const v of views)for(const c of cards(v))inspect(c,v);
+  let available=0;
+  for(const [id,locations] of refs){
+    const state=states[id]?.state;
+    const kind=state==null?'missing':state==='unavailable'?'unavailable':(state==='unknown'||state==='')&&!/^(button|event|input_button)\./.test(id)?'unknown':'';
+    if(kind)issues.push({kind,view:[...locations].join(', '),detail:id});else available++;
+  }
+  const counts={views:views.length,cards:cardCount,entities:refs.size,available,missing:0,unavailable:0,unknown:0,card:0,navigation:0,configuration:0};
+  for(const issue of issues)counts[issue.kind]++;
+  return {counts,issues};
+}
+globalThis.ARGlassManager={clone,equal,merge,infer,settingsCard,settingsEntry,plan,audit};
 })();

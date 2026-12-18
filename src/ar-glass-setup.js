@@ -3,6 +3,31 @@
 const tr=globalThis.ARGlassI18n.t;
 
   const translations={
+  "Diagnostica dashboard":"Dashboard diagnostics",
+  "Verifica dashboard salvata":"Check saved dashboard",
+  "Analisi in corso…":"Checking…",
+  "Controllo in sola lettura della configurazione salvata e delle entità visibili. Non invia comandi.":"Read-only check of saved configuration and visible entities. No commands are sent.",
+  "Verifica non riuscita. Riprova.":"Check failed. Try again.",
+  "Pagine":"Views",
+  "Card AR":"AR cards",
+  "Entità associate":"Linked entities",
+  "Entità disponibili":"Available entities",
+  "Entità assente dagli stati":"Entity absent from states",
+  "Stato sconosciuto":"Unknown state",
+  "Card AR non registrata":"AR card not registered",
+  "Collegamento interno non valido":"Invalid internal link",
+  "Configurazione da completare":"Configuration to review",
+  "Nessun problema rilevato nei controlli eseguiti.":"No issues found in the checks performed.",
+  "Copia riepilogo anonimo":"Copy anonymous summary",
+  "Riepilogo copiato.":"Summary copied.",
+  "Il riepilogo contiene solo conteggi, senza nomi, ID o indirizzi.":"Summary contains counts only, without names, IDs or URLs.",
+  "Sensore chiamata non configurato":"Doorbell event not configured",
+  "Apertura portone non configurata":"Door release not configured",
+  "Immagine planimetria non configurata":"Floor plan image not configured",
+  "Robot non configurato":"Robot not configured",
+  "Nessun sensore energia configurato":"No energy sensor configured",
+  "Nessun sensore aria configurato":"No air sensor configured",
+  "Esito riferito alla dashboard salvata, non alle modifiche in bozza.":"Results refer to the saved dashboard, not draft changes.",
   "Sposta in {room}":"Move to {room}",
   "Rimuovi dalla stanza":"Remove from room",
   "Aggiungi":"Add",
@@ -437,7 +462,8 @@ const tr=globalThis.ARGlassI18n.t;
       .room-panel .fields{margin-bottom:18px}.room-panel>.small{margin:0 0 18px}.device-filters{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:8px}.device-toggles{display:flex;flex-wrap:wrap;gap:4px 14px}.device-toggles .check{padding-left:0}
       .device-groups{display:grid;gap:12px;max-height:420px;overflow:auto;padding-right:4px;overscroll-behavior:contain;scrollbar-width:thin}.device-group-title{display:flex;justify-content:space-between;align-items:center;color:#b4c3d6;font-size:12px;margin:2px 0 6px;padding:0 2px}.device-group-title strong{font-weight:650}
       .device-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:6px}.device-option{display:flex;gap:9px;align-items:center;padding:9px;min-height:56px;min-width:0;background:#ffffff09;border:1px solid #ffffff15;border-radius:11px;cursor:pointer}.device-option.picked{border-color:#7dd3fc55;background:#7dd3fc12}.device-option input{margin:0}.device-label{display:grid;gap:3px;min-width:0;overflow-wrap:anywhere}.device-label strong{font-size:13px;font-weight:600}.device-label small{font-size:10px;color:#b4c3d6}.empty-devices{padding:12px;font-size:13px;color:#b4c3d6}
-      ha-card{container-type:inline-size}@container(max-width:360px){.device-filters{grid-template-columns:1fr}.fields{grid-template-columns:minmax(0,1fr)}.room-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr))}.room-panel{padding:10px}.room-toolbar .muted{margin-left:0}.device-groups{max-height:340px}}
+      :host,ha-card,main,.status,.summary,.device-group,.diagnostic-list{min-width:0;max-width:100%;overflow-wrap:anywhere}button{max-width:100%;overflow-wrap:anywhere}.fields,.device-grid,.room-grid{min-width:0}.device-group-title{gap:6px;min-width:0}.device-group-title strong{min-width:0;overflow-wrap:anywhere}.room-toolbar>span{min-width:0;flex:1}.room-toolbar>button{flex-shrink:0}.diagnostic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,125px),1fr));gap:7px;margin:12px 0}.diagnostic-stat{display:grid;gap:4px;padding:10px;border:1px solid #ffffff24;border-radius:12px;background:#ffffff08;min-width:0}.diagnostic-stat strong{font-size:23px;line-height:1.1;color:#7dd3fc}.diagnostic-stat span{font-size:12px;color:#b4c3d6}.diagnostic-warning strong{color:#fbbf24}.diagnostic-list{border:1px solid #ffffff24;border-radius:10px;margin:6px 0;padding:10px}.diagnostic-list summary{cursor:pointer;min-height:32px}.diagnostic-list p{margin:8px 0 0}
+      ha-card{container-type:inline-size}@container(max-width:360px){.device-filters{grid-template-columns:1fr}.fields{grid-template-columns:minmax(0,1fr)}.room-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr))}.room-panel{padding:10px}.room-toolbar .muted{margin-left:0}.device-groups{max-height:340px}.room-toolbar>button{flex:1 1 100%}.actions>button{flex:1 1 135px}.steps .step{min-width:0;flex:1 1 40%;overflow-wrap:anywhere}.selection-count{white-space:normal}.room-toolbar>.muted{flex:1 1 auto}}
       </style><ha-card><h2>Configura AR Glass Dashboard</h2><div id="steps" class="steps"></div><main></main><div class="status" role="status"></div></ha-card>`;
     }
     setConfig(c={}){const was=this.manage;this.manage=c.mode==='manage';this.cardConfig=c;if(this.manage&&!was&&this.initialized&&!this.manageStarted){this.ready=false;Promise.resolve(this.startPromise).then(()=>this.initManage());}this.render();}
@@ -680,7 +706,7 @@ const tr=globalThis.ARGlassI18n.t;
         const b=this.button(this.t(label),()=>{this.quick=quick;this.render();},this.quick===quick);b.setAttribute('aria-pressed',String(this.quick===quick));mode.append(b);
       }
       main.append(mode,create('p',this.t(this.quick?'Parti dalle impostazioni consigliate. Puoi personalizzare tutto in seguito.':'Cambia le opzioni avanzate quando vuoi, senza perdere le selezioni.')));
-      if(this.manage){main.append(create('p',this.t('Modifica questa dashboard senza ricrearla.')));if(this.imported)main.append(create('p',this.t('Dashboard esistente rilevata. Verifica le selezioni importate.')));if(this.step===0)this.renderBackup(main);}
+      if(this.manage){main.append(create('p',this.t('Modifica questa dashboard senza ricrearla.')));if(this.imported)main.append(create('p',this.t('Dashboard esistente rilevata. Verifica le selezioni importate.')));if(this.step===0){this.renderDiagnostics(main);this.renderBackup(main);}}
       if(this.step===0)this.renderHome(main);
       if(this.step===1)this.renderRooms(main);
       if(this.step===2)this.renderFeatures(main);
@@ -1017,6 +1043,44 @@ const tr=globalThis.ARGlassI18n.t;
       const show=this.button(this.t('Mostra configurazione'),()=>{area.hidden=!area.hidden;});
       const area=create('textarea');area.value=json;area.readOnly=true;area.hidden=true;
       tools.append(b,copy,show);main.append(tools,area);
+    }
+    async runDiagnostics(){
+      if(this.diagnosticBusy||!this.manage||!this.currentPath||this.h?.user?.is_admin!==true)return;
+      this.diagnosticBusy=true;this.diagnosticError=false;this.render();
+      try{
+        const config=await this.currentConfig(this.currentPath);
+        this.diagnosticResult=Manager.audit(config,this.h.states||{},this.currentPath,type=>!!customElements.get(type));
+      }catch{this.diagnosticResult=null;this.diagnosticError=true;}
+      finally{this.diagnosticBusy=false;this.render();}
+    }
+    renderDiagnostics(main){
+      const section=create('section');section.className='diagnostics room-panel spaced';
+      section.append(create('h3',this.t('Diagnostica dashboard')),create('p',this.t('Controllo in sola lettura della configurazione salvata e delle entità visibili. Non invia comandi.')));
+      const run=this.button(this.t(this.diagnosticBusy?'Analisi in corso…':'Verifica dashboard salvata'),()=>this.runDiagnostics());run.disabled=!!this.diagnosticBusy;section.append(run);
+      if(this.diagnosticError)section.append(create('p',this.t('Verifica non riuscita. Riprova.')));
+      if(this.diagnosticResult){
+        const {counts,issues}=this.diagnosticResult,labels={missing:'Entità assente dagli stati',unavailable:'Entità non disponibile',unknown:'Stato sconosciuto',card:'Card AR non registrata',navigation:'Collegamento interno non valido',configuration:'Configurazione da completare'};
+        const stats=create('div');stats.className='diagnostic-grid';
+        for(const [key,label] of [['views','Pagine'],['cards','Card AR'],['entities','Entità associate'],['available','Entità disponibili'],...Object.entries(labels)]){
+          const tile=create('div');tile.className='diagnostic-stat';
+          if(labels[key]&&counts[key]>0)tile.className+=' diagnostic-warning';
+          tile.append(create('strong',String(counts[key])),create('span',this.t(label)));stats.append(tile);
+        }
+        section.append(stats,create('p',this.t('Esito riferito alla dashboard salvata, non alle modifiche in bozza.')));
+        if(!issues.length)section.append(create('p',this.t('Nessun problema rilevato nei controlli eseguiti.')));
+        for(const [key,label] of Object.entries(labels)){
+          const list=issues.filter(x=>x.kind===key);if(!list.length)continue;
+          const details=create('details');details.className='diagnostic-list';
+          details.append(create('summary',this.t(label)+' · '+list.length));
+          for(const issue of list)details.append(create('p',issue.view+' — '+(key==='configuration'?this.t(issue.detail):issue.detail)));
+          section.append(details);
+        }
+        const payload=JSON.stringify({format:'ar-glass-dashboard-diagnostics',version:1,counts},null,2);
+        const area=create('textarea');area.value=payload;area.readOnly=true;area.hidden=true;
+        const copy=this.button(this.t('Copia riepilogo anonimo'),async()=>{try{await navigator.clipboard.writeText(payload);this.status(this.t('Riepilogo copiato.'));}catch{area.hidden=false;area.select();}});
+        section.append(create('p',this.t('Il riepilogo contiene solo conteggi, senza nomi, ID o indirizzi.')),copy,area);
+      }
+      main.append(section);
     }
     renderBackup(main){
       if(!this.loadedConfig)return;

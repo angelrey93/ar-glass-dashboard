@@ -60,6 +60,14 @@ const path=require('node:path');
   await group.getByRole('button',{name:locale.startsWith('it')?'Aggiungi':'Add',exact:true}).click();
   assert(await setup.evaluate(e=>e.model.rooms[0].entities.includes('light.new')));
   assert.equal(await setup.locator('details').filter({hasText:'New lamp'}).count(),0);
+  await page.evaluate(()=>{
+    const e=document.querySelector('ar-glass-universal-setup');e.currentPath='ar-test';e.step=0;
+    e.h.callWS=async req=>{if(req.type!=='lovelace/config')throw Error('Unexpected request');return {views:[{path:'home',cards:[{type:'custom:ar-glass-universal-overview',name:'Private name',entity:'sensor.missing',navigation_path:'/ar-test/broken'}]}]};};e.render();
+  });
+  await setup.getByRole('button',{name:locale.startsWith('it')?'Verifica dashboard salvata':'Check saved dashboard',exact:true}).click();
+  await setup.locator('.diagnostic-grid').waitFor();
+  assert.equal(await setup.locator('.diagnostic-warning').count(),2);
+  const anonymous=await setup.locator('.diagnostics textarea').inputValue();assert(!anonymous.includes('sensor.missing'));assert(!anonymous.includes('Private name'));assert(!anonymous.includes('ar-test'));
   await page.evaluate(locale=>{
    const e=document.createElement('ar-glass-universal-overview');document.body.append(e);
    e.setConfig({mode:'header',entity:'weather.demo'});
@@ -98,6 +106,20 @@ const path=require('node:path');
    const layout=await page.locator('ar-glass-universal-energy').evaluate(e=>({width:e.clientWidth,scroll:e.shadowRoot.querySelector('ha-card').scrollWidth,card:e.shadowRoot.querySelector('ha-card').clientWidth,columns:getComputedStyle(e.shadowRoot.querySelector('.summary')).gridTemplateColumns.split(' ').length}));
    assert(layout.scroll<=layout.card+2,'Energy center horizontal overflow');
    assert.equal(layout.columns,width===390?2:4);
+  }
+  // Narrow phone cards and configuration panel must not horizontally overflow.
+  await page.evaluate(()=>{
+    const r=document.querySelector('ar-glass-universal-room');r.id='narrow-room';r.style.width='140px';
+    r.setConfig({name:'Nome stanza molto lungo',profile:'cucina',temperature_entity:'sensor.temp'});r.hass={locale:{language:'it'},states:{'sensor.temp':{state:'123.45',attributes:{unit_of_measurement:'°C'}}}};
+    const money=document.querySelector('#money-metric');money.style.width='140px';money.hass={locale:{language:'it'},states:{'sensor.cost':{state:'123456789.99',attributes:{unit_of_measurement:'EUR'}}}};
+    const h=document.querySelector('ar-glass-universal-overview');h.style.width='290px';
+  });
+  for(const width of [320,390,768,1100]){
+    await page.setViewportSize({width,height:900});
+    for(const selector of ['ar-glass-universal-setup','#narrow-room','#money-metric','ar-glass-universal-overview']){
+      const layout=await page.locator(selector).first().evaluate(e=>{const c=e.shadowRoot.querySelector('ha-card');return {scroll:c.scrollWidth,client:c.clientWidth};});
+      assert(layout.scroll<=layout.client+2,selector+' horizontal overflow at '+width+': '+JSON.stringify(layout));
+    }
   }
   assert.deepEqual(errors,[]);
   console.log('PASS',locale);

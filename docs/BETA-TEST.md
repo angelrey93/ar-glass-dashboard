@@ -25,6 +25,8 @@ Keep a backup; use a separate dashboard. / Conserva un backup; usa una dashboard
 | Legacy adoption / Migrazione | Add management card to compatible old dashboard; review recovered selections, save only the test dashboard / Recuperare e verificare le selezioni, salvare solo la dashboard di prova |
 | Device synchronization / Sincronizzazione | Scan after adding a new entity or area; distinguish new vs unselected, exclude technical controls, identify missing/unavailable/moved entities, add or move only after explicit choice; no registry writes / Ricerca, nuove entità, segnalazioni e modifiche esplicite; nessuna scrittura nei registri |
 | Custom settings path / URL impostazioni | Rename settings URL, then open and save; reject multiple management cards / Rinomina URL, salvataggio, blocco card multiple |
+| Diagnostics / Diagnostica | Check saved config, missing/unavailable entities and dangling internal links; anonymous summary contains only counts, no names/IDs/URLs; no commands or writes / Controllo sola lettura, riepilogo anonimo |
+| Narrow cards / Card strette | Test long names, monetary values and room temperature at 320, 390, 768 and 1100 px; no horizontal overflow / Verifica su smartphone e tablet, senza sbordamenti |
 | Restart / Riavvio | Dashboard still opens and edits persist / Configurazione persistente |
 
 Report HA version, installation method (Marketplace, HACS or manual), browser/device, card type, language, steps, expected and observed behavior. Redact personal data and never share credentials, private URL, camera images or maps. / Indicare versione HA, metodo di installazione (Marketplace, HACS o manuale), dispositivo/browser, card, lingua, passaggi ed esito. Non condividere dati personali o credenziali.

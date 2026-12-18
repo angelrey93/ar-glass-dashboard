@@ -32,7 +32,7 @@ Anteprime illustrative basate sul design della dashboard, con entità e valori f
 
 ## English
 
-> **Public beta v0.8.0.** Automated simulated checks passed. The complete real-device and multi-household test is pending. Start with a separate test dashboard and non-critical devices. The project is independent and not affiliated with Home Assistant, its Marketplace or HACS.
+> **Public beta v0.9.0.** Automated simulated checks passed. The complete real-device and multi-household test is pending. Start with a separate test dashboard and non-critical devices. The project is independent and not affiliated with Home Assistant, its Marketplace or HACS.
 
 ### Features
 
@@ -73,7 +73,7 @@ This is a custom repository, not a listing in the default HACS catalog. See the 
 1. Download `ar-glass-dashboard.js` from the repository at the [published release tag](https://github.com/angelrey93/ar-glass-dashboard/releases/latest).
 2. Copy it to `/config/www/ar-glass-dashboard/ar-glass-dashboard.js` on Home Assistant (create the directory if needed).
 3. Open **Settings → Dashboards → Resources** (enable advanced mode in your profile if necessary).
-4. Add `/local/ar-glass-dashboard/ar-glass-dashboard.js?v=0.8.0` as a **JavaScript module**. Reload the browser.
+4. Add `/local/ar-glass-dashboard/ar-glass-dashboard.js?v=0.9.0` as a **JavaScript module**. Reload the browser.
 5. Update an older Universal installation by replacing its existing resource rather than loading both bundles. Existing card IDs remain compatible.
 
 ### Guided setup
@@ -91,6 +91,8 @@ This is a custom repository, not a listing in the default HACS catalog. See the 
 Since v0.7.0: the permanent Settings view allows editing generated dashboards, with local backup and conflict detection. Older compatible wizard dashboards can adopt it using the [setup guide](docs/SETUP.md#permanent-configuration-center-v070).
 
 New in v0.8.0: scan Home Assistant areas for eligible unassigned controls, review new discoveries, unavailable or moved entities, and apply selected changes only. See [setup](docs/SETUP.md).
+
+New in v0.9.0: read-only dashboard diagnostics, anonymous aggregate report and improved narrow-card layouts. See [setup](docs/SETUP.md).
 
 ### Requirements and dependencies
 
@@ -117,7 +119,7 @@ See [quick start and updates](docs/SETUP.md), [Ring Intercom](docs/INTERCOM.md),
 
 ## Italiano
 
-> **Beta pubblica v0.8.0.** I controlli automatici simulati sono riusciti. Il collaudo completo su dispositivi reali e abitazioni diverse è ancora da effettuare. Inizia con una dashboard di prova separata e dispositivi non critici. Progetto indipendente, non affiliato a Home Assistant, al suo Marketplace o a HACS.
+> **Beta pubblica v0.9.0.** I controlli automatici simulati sono riusciti. Il collaudo completo su dispositivi reali e abitazioni diverse è ancora da effettuare. Inizia con una dashboard di prova separata e dispositivi non critici. Progetto indipendente, non affiliato a Home Assistant, al suo Marketplace o a HACS.
 
 ### Funzioni
 
@@ -158,7 +160,7 @@ Il progetto è predisposto come repository personalizzato; non è ancora present
 1. Scarica `ar-glass-dashboard.js` dal repository alla [versione pubblicata](https://github.com/angelrey93/ar-glass-dashboard/releases/latest).
 2. Copialo in `/config/www/ar-glass-dashboard/ar-glass-dashboard.js` (crea la cartella se mancante).
 3. In Home Assistant apri **Impostazioni → Dashboard → Risorse** (se necessario abilita la modalità avanzata nel profilo).
-4. Aggiungi `/local/ar-glass-dashboard/ar-glass-dashboard.js?v=0.8.0` come **Modulo JavaScript**. Ricarica il browser.
+4. Aggiungi `/local/ar-glass-dashboard/ar-glass-dashboard.js?v=0.9.0` come **Modulo JavaScript**. Ricarica il browser.
 5. Se possiedi una precedente installazione Universal, sostituisci la risorsa esistente. Gli ID tecnici delle card rimangono compatibili.
 
 ### Configurazione guidata
@@ -176,6 +178,8 @@ Il progetto è predisposto come repository personalizzato; non è ancora present
 Dalla v0.7.0: la pagina Impostazioni permette di modificare le dashboard generate, con backup locale e rilevamento dei conflitti. Per quelle compatibili già esistenti, consulta la [guida](docs/SETUP.md#centro-configurazione-permanente-v070).
 
 Novità v0.8.0: ricerca di dispositivi per area, verifica delle nuove entità, di quelle non disponibili o spostate e aggiornamento selettivo. Consulta la [guida](docs/SETUP.md).
+
+Novità v0.9.0: diagnostica in sola lettura, riepilogo anonimo aggregato e layout delle card migliorato per schermi stretti. Consulta la [guida](docs/SETUP.md).
 
 ### Requisiti e dipendenze
 

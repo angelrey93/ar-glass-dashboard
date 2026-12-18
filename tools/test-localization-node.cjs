@@ -309,6 +309,22 @@ const gather=e=>[e.textContent,...e.children.flatMap(gather)].join(' ');
   const moveTarget=mgr.model.rooms.find(r=>r.id==='new-area');moveTarget.selected=true;mgr.areaIndex.set('light.new',moveTarget.id);
   assert(mgr.syncReport().rooms[0].alerts.some(x=>x.id==='light.new'&&x.issues.includes('Area cambiata')));
   assert(mgr.moveDiscovered(selectedRoom,'light.new',moveTarget));assert(!selectedRoom.entities.includes('light.new'));assert(moveTarget.entities.includes('light.new'));assert.equal(saves.length,1);
+  // Read-only diagnostics: unique refs, expected button state, missing links and optional setup.
+  const auditCfg={views:[{path:'home',title:'Private house',sections:[{cards:[
+    {type:'custom:ar-glass-universal-room',controls:['light.demo','light.missing','light.offline'],navigation_path:'/ar-test/broken'},
+    {type:'custom:ar-glass-universal-overview',entity:'light.demo'},
+    {type:'custom:ar-glass-universal-intercom',ding:'event.ding',door:'button.door'},
+    {type:'custom:ar-glass-universal-energy'},
+    {type:'custom:ar-glass-universal-unknown',entity:'sensor.bad'},
+    {type:'custom:ar-glass-universal-setup',mode:'manage',managed_model:{entities:['sensor.secret']}},
+    {type:'markdown',content:'sensor.private'}
+  ]}]}]};
+  const auditStates={'light.demo':{state:'on'},'light.offline':{state:'unavailable'},'button.door':{state:'unknown'},'event.ding':{state:'unknown'},'sensor.bad':{state:'unknown'}};
+  const audit=Manager.audit(auditCfg,auditStates,'ar-test',x=>tags.has(x));
+  assert.equal(audit.counts.entities,6);assert.equal(audit.counts.available,3);assert.equal(audit.counts.missing,1);assert.equal(audit.counts.unavailable,1);assert.equal(audit.counts.unknown,1);assert.equal(audit.counts.navigation,1);assert.equal(audit.counts.configuration,1);assert.equal(audit.counts.card,1);
+  assert(!JSON.stringify(audit.counts).includes('Private house'));assert(!JSON.stringify(audit.counts).includes('light.'));
+  let reads=0;mgr.hass={...mgr.h,states:auditStates,callWS:async req=>{assert.equal(req.type,'lovelace/config');assert.equal(req.url_path,path);reads++;return auditCfg;}};
+  mgr.step=0;await mgr.runDiagnostics();assert.equal(reads,1);assert.equal(mgr.diagnosticResult.counts.missing,1);assert.equal(saves.length,1);assert(gather(mgr.element('main')).includes(mgr.t('Copia riepilogo anonimo')));
   ctx.location=previousLocation;
   const roomCard=new (tags.get('ar-glass-universal-room'))();roomCard.setConfig({profile:'cucina'});roomCard.hass={locale:{language:locale},states:{}};
   assert.equal(roomCard.$('name').textContent,room);

@@ -46,6 +46,12 @@ Salva la vista, aprila e verifica attentamente le associazioni recuperate. Il re
 
 Le entità non selezionate restano disponibili. Il primo salvataggio con v0.8.0 registra localmente le entità di controllo rilevate; dalla ricerca successiva sono evidenziate le nuove rispetto all'ultimo salvataggio. Un mancato rilevamento non comporta una rimozione automatica. Se i registri non sono accessibili, la sincronizzazione viene sospesa e puoi ripetere la ricerca.
 
+### Diagnostica dashboard (v0.9.0)
+
+Apri **Impostazioni → Casa → Verifica dashboard salvata**. La diagnostica legge la configurazione effettivamente salvata e gli stati delle entità visibili; non invia comandi e non modifica configurazione o registri. Controlla le card AR, le entità associate, i collegamenti interni e i campi principali delle funzioni opzionali. Un'entità assente dagli stati può non essere accessibile o caricata, non necessariamente eliminata. Pulsanti ed eventi con stato `unknown` non sono trattati come guasti. Il controllo non verifica tutte le integrazioni o card esterne, né la reale esecuzione dei comandi.
+
+Espandi le categorie per vedere le segnalazioni locali e **Copia riepilogo anonimo** per ottenere esclusivamente i conteggi. Non inviare screenshot contenenti ID o indirizzi privati. Il risultato riguarda la dashboard salvata, non le modifiche in bozza.
+
 ### Dashboard già esistente e aggiornamenti
 
 - Prima di aggiornare, esporta la configurazione grezza della dashboard in un backup locale. Non cancellare quella principale.
@@ -98,6 +104,10 @@ For a compatible older AR Glass wizard dashboard, back up the raw configuration 
 ### Device synchronization (v0.8.0)
 
 Open **Settings → Continue → Rooms → Find new devices**. Expand a room to review relevant controls assigned to its HA area, not already selected in included rooms. Hidden and technical entities are excluded; excluded areas and unassigned controls are reported. Add only the entities you want. Review missing, unavailable or moved entities; explicitly remove or move controls when offered. Edit dedicated temperature/humidity sensors in the room fields. Review, back up and save. Scanning never writes the HA registry or dashboard. The first v0.8.0 save records locally the detected control IDs; subsequent scans distinguish new entities since that save from other available controls. No automatic removal, and scanning is suspended when registries cannot be read.
+
+### Dashboard diagnostics (v0.9.0)
+
+Open **Settings → Home → Check saved dashboard**. This read-only audit checks saved AR cards, visible entity states, internal links and selected optional configuration fields. It sends no device commands or writes. An entity absent from states may be inaccessible or not loaded, rather than deleted. Unknown button/event states are not considered faults. External cards, integration health and real command execution are outside this check. Expand issue categories locally; **Copy anonymous summary** copies counts only. Avoid sharing screenshots containing private IDs or addresses. Results refer to the saved dashboard, not draft changes.
 
 ### Updating and editing existing dashboards
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.9.0 — Responsive and Diagnostics
+- Read-only diagnostics from Settings: check saved AR cards, entity availability, incomplete optional features and internal navigation.
+- Copy a counts-only anonymous report; entity IDs, view names and URLs remain visible locally only.
+- Improved narrow overview and room cards, long values, localized room temperature, and responsive setup/diagnostic layout.
+- Extended browser layout regression tests at phone and tablet widths. Real iOS and multi-household testing still required.
+
 ## v0.8.0 — Smart Device Discovery
 - On-demand registry refresh in Settings → Rooms, with area-scoped suggestions and new-since-save indicators.
 - Review unavailable, missing and moved entities; explicit add, remove or move controls in the unsaved draft only.
