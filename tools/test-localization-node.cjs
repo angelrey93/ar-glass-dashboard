@@ -276,6 +276,38 @@ const gather=e=>[e.textContent,...e.children.flatMap(gather)].join(' ');
   mgr.model.name='Saved home';const pending=Setup.buildConfig(mgr.targetModel(),mgr.h.states);ctx.window.confirm=()=>true;
   live.views.push({path:'concurrent',cards:[]});await mgr.saveManaged(pending,{disabled:false});assert.equal(saves.length,0);
   live=Manager.clone(original);await mgr.saveManaged(pending,{disabled:false});assert.equal(saves.length,1);assert.equal(saves[0].url_path,path);assert.equal(live.views[0].sections[0].cards[0].name,'Saved home');
+  // A renamed Settings URL is accepted; a duplicate management card is rejected.
+  const customPath=Manager.clone(original);customPath.views.at(-1).path='impostazioni';
+  assert.equal(Manager.settingsEntry(customPath).view.path,'impostazioni');
+  const customModel=Manager.clone(oldSettings.managed_model);customModel.settingsPath='impostazioni';customModel.name='New title';
+  const customNext=Setup.buildConfig(customModel,ui.h.states);
+  const customMerged=Manager.plan(oldSettings.managed_baseline,customPath,customNext,Manager.settingsCard(customNext));
+  assert.equal(customMerged.views.at(-1).path,'impostazioni');
+  const duplicate=Manager.clone(customPath);duplicate.views.push({path:'another',cards:[{type:'custom:ar-glass-universal-setup',mode:'manage'}]});assert(!Manager.settingsCard(duplicate));
+  // Registry refresh proposes devices without changing selected entities or saving.
+  const selectedRoom=mgr.model.rooms[0]; const originalEntities=Array.from(selectedRoom.entities);
+  mgr.model.knownEntities=['light.demo','light.existing'];
+  const scanStates={...mgr.h.states,'light.new':{state:'on',attributes:{}},'light.existing':{state:'off',attributes:{}},'light.diagnostic':{state:'off',attributes:{}},'switch.unassigned':{state:'off',attributes:{}}};
+  mgr.hass={...mgr.h,states:scanStates,callWS:async req=>{
+    if(req.type==='config/area_registry/list')return [{area_id:selectedRoom.id,name:selectedRoom.name},{area_id:'new-area',name:'New area'}];
+    if(req.type==='config/entity_registry/list')return [{entity_id:'light.demo',area_id:selectedRoom.id},{entity_id:'light.new',area_id:selectedRoom.id},{entity_id:'light.existing',area_id:selectedRoom.id},{entity_id:'light.diagnostic',area_id:selectedRoom.id,entity_category:'diagnostic'},{entity_id:'switch.unassigned'}];
+    if(req.type==='config/device_registry/list')return [];
+    throw Error('Unexpected request');
+  }};
+  await mgr.refreshDiscovery();
+  assert.deepEqual(Array.from(selectedRoom.entities),originalEntities);
+  const report=mgr.syncReport(),row=report.rooms.find(x=>x.room.id===selectedRoom.id);
+  assert(row.available.some(x=>x.id==='light.new'&&x.fresh));assert(row.available.some(x=>x.id==='light.existing'&&!x.fresh));assert(!row.available.some(x=>x.id==='light.diagnostic'));
+  assert(report.unassigned.includes('switch.unassigned'));assert(report.newAreas.some(x=>x.id==='new-area'));
+  assert(mgr.addDiscovered(selectedRoom,'light.new'));assert(!mgr.addDiscovered(selectedRoom,'light.new'));assert(!mgr.addDiscovered(selectedRoom,'light.diagnostic'));
+  assert.equal(saves.length,1);assert(mgr.targetModel().knownEntities.includes('light.new'));
+  mgr.h.states['light.new'].state='unavailable';assert(mgr.syncReport().rooms[0].alerts.some(x=>x.id==='light.new'&&x.issues.includes('Entità non disponibile')));
+  delete mgr.h.states['light.new'];assert(mgr.syncReport().rooms[0].alerts.some(x=>x.id==='light.new'&&x.issues.includes('Entità senza stato')));
+  assert(selectedRoom.entities.includes('light.new'));
+  mgr.h.states['light.new']={state:'on',attributes:{}};
+  const moveTarget=mgr.model.rooms.find(r=>r.id==='new-area');moveTarget.selected=true;mgr.areaIndex.set('light.new',moveTarget.id);
+  assert(mgr.syncReport().rooms[0].alerts.some(x=>x.id==='light.new'&&x.issues.includes('Area cambiata')));
+  assert(mgr.moveDiscovered(selectedRoom,'light.new',moveTarget));assert(!selectedRoom.entities.includes('light.new'));assert(moveTarget.entities.includes('light.new'));assert.equal(saves.length,1);
   ctx.location=previousLocation;
   const roomCard=new (tags.get('ar-glass-universal-room'))();roomCard.setConfig({profile:'cucina'});roomCard.hass={locale:{language:locale},states:{}};
   assert.equal(roomCard.$('name').textContent,room);

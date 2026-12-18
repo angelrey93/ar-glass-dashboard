@@ -342,7 +342,7 @@ const tr=globalThis.ARGlassI18n.t;
   const Manager=globalThis.ARGlassManager;
   function prepareModel(model){
     const m=Manager.clone(model);m.destination='current';
-    const used=new Set(['home','aria','energia','batterie','pulizia','sicurezza','configurazione']);
+    const used=new Set(['home','aria','energia','batterie','pulizia','sicurezza','configurazione',m.settingsPath].filter(Boolean));
     // Reserve existing paths first; renaming a room does not break its navigation.
     for(const r of m.rooms){if(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(r.pagePath||'')&&!used.has(r.pagePath))used.add(r.pagePath);else delete r.pagePath;}
     for(const r of m.rooms){if(!r.pagePath){const base=slug(r.name)||'stanza';let p=base,n=2;while(used.has(p))p=base+'-'+n++;used.add(p);r.pagePath=p;}}
@@ -353,7 +353,7 @@ const tr=globalThis.ARGlassI18n.t;
     // Do not change previously generated climate card types just because a device is offline.
     if(previous?.views)for(const v of base.views){const prior=previous.views.find(p=>p.path===v.path);if(!prior)continue;const oldCards=[...(prior.cards||[]),...(prior.sections||[]).flatMap(x=>x.cards||[])];for(const c of [...(v.cards||[]),...(v.sections||[]).flatMap(x=>x.cards||[])])if(c.entity?.startsWith('climate.')&&[prefix+'daikin',prefix+'thermostat'].includes(c.type)){const old=oldCards.find(x=>x.entity===c.entity&&[prefix+'daikin',prefix+'thermostat'].includes(x.type));if(old)c.type=old.type;}}
     const card={type:prefix+'setup',mode:'manage',managed_version:1,managed_model:m,managed_baseline:Manager.clone(base),grid_options:{columns:'full',rows:'auto'}};
-    const settings=view(translate(m.language||'it','Impostazioni'),'configurazione',[grid([card])],false);
+    const settings=view(translate(m.language||'it','Impostazioni'),m.settingsPath||'configurazione',[grid([card])],false);
     settings.icon='mdi:cog';settings.max_columns=1;
     return {views:[...base.views,settings]};
   }
@@ -437,7 +437,8 @@ const tr=globalThis.ARGlassI18n.t;
     element(q){return this.shadowRoot.querySelector(q);}
     status(text){this.element('.status').textContent=text;}
     targetModel(){
-      return {...this.model,path:this.model.destination==='current'?this.currentPath:this.model.path};
+      return {...this.model,path:this.model.destination==='current'?this.currentPath:this.model.path,
+        ...(this.discoveryReady&&!this.discoveryFailed?{knownEntities:this.discoveryIds()}: {})};
     }
     async currentConfig(path){
       const result=await this.h.callWS({type:'lovelace/config',url_path:path});
@@ -450,7 +451,7 @@ const tr=globalThis.ARGlassI18n.t;
         if(!/^[a-z0-9]+(?:-[a-z0-9]+)+$/.test(path||'')||this.h?.user?.is_admin!==true)throw Error('admin');
         const list=await this.h.callWS({type:'lovelace/dashboards/list'});
         if(!list.some(d=>d.url_path===path&&(!d.mode||d.mode==='storage')))throw Error('admin');
-        const cfg=await this.currentConfig(path),card=Manager.settingsCard(cfg);
+        const cfg=await this.currentConfig(path),entry=Manager.settingsEntry(cfg),card=entry?.card;
         if(!card)throw Error('not-generated');
         this.currentPath=path;this.loadedConfig=Manager.clone(cfg);
         if(card.managed_model&&card.managed_version===1&&card.managed_baseline?.views){
@@ -459,6 +460,8 @@ const tr=globalThis.ARGlassI18n.t;
           this.model=Manager.infer(cfg,path,languageOf(this.h));this.model=prepareModel(this.model);this.baseline=buildConfig(this.model,this.h.states||{});this.imported=true;
         }
         if(!Array.isArray(this.model.rooms)||!this.model.features||this.model.path!==path)throw Error('not-generated');
+        this.model.settingsPath=entry.view.path;
+        if((this.baseline.views||[]).some(v=>v.path===entry.view.path))throw Error('not-generated');
         this.model.destination='current';this.nameTouched=true;this.pathTouched=true;this.destinationTouched=true;
         this.manualCount=this.model.rooms.reduce((n,r)=>Math.max(n,Number(/^manual-(\d+)$/.exec(r.id||'')?.[1]||0)),0);
         await this.discover();
@@ -482,6 +485,7 @@ const tr=globalThis.ARGlassI18n.t;
     }
     async discover(){
       const h=this.h;
+      this.discoveryFailed=false;
       try{
         const [areas,entities,devices]=await Promise.all([
           h.callWS({type:'config/area_registry/list'}),
@@ -506,11 +510,85 @@ const tr=globalThis.ARGlassI18n.t;
             temperature:this.suggestTemperature(eligible),
             humidity:eligible.filter(id=>this.roomRecommended(id)&&this.h.states[id]?.attributes?.device_class==='humidity').length===1?eligible.find(id=>this.roomRecommended(id)&&this.h.states[id]?.attributes?.device_class==='humidity'):''});
         }
+        this.discoveryReady=true;
       }catch{this.discoveryFailed=true;}
       if(!this.manage&&!this.model.weather){const weather=this.ids().filter(id=>domain(id)==='weather');if(weather.length===1)this.model.weather=weather[0];}
       this.ready=true;
       if(!this.model.rooms.length)this.addRoom(this.t('Soggiorno'));
       this.render();
+    }
+    discoveryIds(){
+      return this.ids().filter(id=>controls.has(domain(id))&&this.roomRecommended(id));
+    }
+    syncReport(){
+      const selected=this.model.rooms.filter(r=>r.selected);
+      const assigned=new Set(selected.flatMap(r=>r.entities));
+      const known=Array.isArray(this.model.knownEntities)?new Set(this.model.knownEntities):null;
+      const candidates=this.discoveryIds();
+      const rooms=selected.map(room=>({
+        room,
+        available:candidates.filter(id=>!assigned.has(id)&&this.areaIndex.get(id)===room.id).map(id=>({id,fresh:!!known&&!known.has(id)})),
+        alerts:[...new Set([...room.entities,room.temperature,room.humidity].filter(Boolean))].flatMap(id=>{
+          const state=this.h?.states?.[id]?.state,area=this.areaIndex.get(id);
+          const issues=[];
+          if(!state)issues.push(this.catalog.has(id)?'Entità senza stato':'Entità non trovata');
+          else if(state==='unavailable'||state==='unknown')issues.push('Entità non disponibile');
+          if(area&&this.areaNames.has(room.id)&&area!==room.id)issues.push('Area cambiata');
+          return issues.length?[{id,issues,area}]:[];
+        })
+      }));
+      return {rooms,unassigned:candidates.filter(id=>!assigned.has(id)&&!this.areaIndex.get(id)),newAreas:this.model.rooms.filter(r=>!r.selected&&this.areaNames.has(r.id)),hasSnapshot:!!known};
+    }
+    addDiscovered(room,id){
+      if(!room.selected||!this.discoveryIds().includes(id)||this.areaIndex.get(id)!==room.id||this.model.rooms.some(r=>r.selected&&r.entities.includes(id)))return false;
+      room.entities=[...room.entities,id];return true;
+    }
+    moveDiscovered(room,id,target){
+      if(!room.selected||!target?.selected||target===room||!room.entities.includes(id)||this.areaIndex.get(id)!==target.id||!this.discoveryIds().includes(id))return false;
+      if(this.model.rooms.some(r=>r.selected&&r!==room&&r.entities.includes(id)))return false;
+      room.entities=room.entities.filter(x=>x!==id);target.entities=[...target.entities,id];return true;
+    }
+    async refreshDiscovery(){
+      if(this.syncing||this.busy)return;
+      this.syncing=true;this.render();
+      try{await this.discover();}finally{this.syncing=false;this.render();}
+    }
+    renderDiscovery(main){
+      const section=create('section');section.className='room-panel spaced';
+      const toolbar=create('div');toolbar.className='room-toolbar';
+      toolbar.append(create('h3',this.t('Sincronizzazione dispositivi')));
+      const refresh=this.button(this.t(this.syncing?'Ricerca in corso…':'Cerca nuovi dispositivi'),()=>this.refreshDiscovery());refresh.disabled=!!this.syncing;
+      toolbar.append(refresh);section.append(toolbar,create('p',this.t('Nessuna modifica automatica: scegli le entità da aggiungere, poi salva nel riepilogo.')));
+      if(this.discoveryFailed||!this.discoveryReady){section.append(create('p',this.t('Registri non disponibili. Ripeti la ricerca prima di sincronizzare.')));main.append(section);return;}
+      const report=this.syncReport(),available=report.rooms.reduce((n,r)=>n+r.available.length,0),fresh=report.rooms.reduce((n,r)=>n+r.available.filter(a=>a.fresh).length,0),alerts=report.rooms.reduce((n,r)=>n+r.alerts.length,0);
+      section.append(create('p',this.t('{n} entità aggiungibili',{n:available})+' · '+this.t('{n} da verificare',{n:alerts})+(report.hasSnapshot?' · '+this.t('{n} nuove dal salvataggio',{n:fresh}):'')));
+      if(report.newAreas.length)section.append(create('p',this.t('Aree non incluse: ')+report.newAreas.map(r=>r.name).join(', ')+'. '+this.t('Selezionale nella griglia delle stanze.')));
+      if(report.unassigned.length)section.append(create('p',this.t('{n} entità senza area: cercale nella stanza desiderata.',{n:report.unassigned.length})));
+      for(const row of report.rooms){
+        if(!row.available.length&&!row.alerts.length)continue;
+        const group=create('details');group.className='device-group';group.open=this.syncOpenRoom===row.room.id;group.addEventListener('toggle',()=>{if(group.open)this.syncOpenRoom=row.room.id;else if(this.syncOpenRoom===row.room.id)this.syncOpenRoom=null;});
+        const summary=create('summary',row.room.name+' · '+row.available.length+' / '+row.alerts.length);summary.style.padding='10px';group.append(summary);
+        for(const item of [...row.available].sort((a,b)=>Number(b.fresh)-Number(a.fresh))){
+          const line=create('div');line.className='room-toolbar';
+          const name=create('span',this.display(item.id)+' · '+item.id+(item.fresh?' · '+this.t('Nuova'):''));name.style.overflowWrap='anywhere';
+          const add=this.button(this.t('Aggiungi'),()=>{if(this.addDiscovered(row.room,item.id)){this.syncOpenRoom=row.room.id;this.render();this.status(this.t('Entità aggiunta alle modifiche non salvate.'));}});add.className='small';
+          line.append(name,add);group.append(line);
+        }
+        for(const alert of row.alerts){
+          const line=create('div');line.className='device-group';
+          line.append(create('p',this.display(alert.id)+' · '+alert.id+' — '+alert.issues.map(x=>this.t(x)).join(', ')+(alert.area?' · '+(this.areaNames.get(alert.area)||alert.area):'')));
+          if(row.room.entities.includes(alert.id)){
+            const target=this.model.rooms.find(r=>r.selected&&r.id===alert.area&&r!==row.room);
+            if(target&&this.discoveryIds().includes(alert.id)&&!this.model.rooms.some(r=>r.selected&&r!==row.room&&r.entities.includes(alert.id))){
+              const move=this.button(this.t('Sposta in {room}',{room:target.name}),()=>{if(this.moveDiscovered(row.room,alert.id,target)){this.syncOpenRoom=row.room.id;this.render();}});move.className='small';line.append(move);
+            }
+            const remove=this.button(this.t('Rimuovi dalla stanza'),()=>{row.room.entities=row.room.entities.filter(id=>id!==alert.id);this.syncOpenRoom=row.room.id;this.render();});remove.className='small';line.append(remove);
+          }
+          group.append(line);
+        }
+        section.append(group);
+      }
+      main.append(section);
     }
     suggestTemperature(ids){
       const ambient=ids.filter(id=>this.roomRecommended(id)&&this.h.states[id]?.attributes?.device_class==='temperature'&&
@@ -637,6 +715,7 @@ const tr=globalThis.ARGlassI18n.t;
       });
       add.className='small';toolbar.append(add);
       main.append(toolbar);
+      if(this.manage)this.renderDiscovery(main);
       const roomGrid=create('div');roomGrid.className='room-grid';
       let activeTitle,activeCount,activeIcon;
       for(const room of rooms){

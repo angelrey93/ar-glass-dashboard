@@ -69,21 +69,27 @@ function infer(config,path,language='it'){
   const i=find(home,'intercom');if(i){model.features.intercom=true;model.intercomDing=i.ding;model.intercomDoor=i.door;model.intercomStream=i.stream;}
   return clone(model);
 }
-function settingsCard(config){const view=config?.views?.find(v=>v.path==='configurazione');const matches=cards(view).filter(c=>c.type===prefix+'setup'&&c.mode==='manage');if(matches.length!==1)return null;return matches[0];}
+function settingsEntry(config){
+  const matches=(config?.views||[]).flatMap(view=>cards(view).filter(c=>c.type===prefix+'setup'&&c.mode==='manage').map(card=>({view,card})));
+  return matches.length===1&&typeof matches[0].view.path==='string'?matches[0]:null;
+}
+function settingsCard(config){return settingsEntry(config)?.card||null;}
 function plan(base,current,next,setupCard){
-  const oldSettings=settingsCard(current);
-  if(!oldSettings)throw Error('configurazione');
+  const oldSettings=settingsEntry(current),newSettings=settingsEntry(next);
+  if(!oldSettings||!newSettings)throw Error('configurazione');
+  const settingsPath=oldSettings.view.path,newPath=newSettings.view.path;
+  if((next.views||[]).some(v=>v.path===settingsPath&&v!==newSettings.view))throw Error('configuration.views['+settingsPath+']');
   const live=clone(current);const cfg=clone(live);
-  const managed=(x)=>({views:(x.views||[]).filter(v=>v.path!=='configurazione')});
-  const result=merge(managed(base),managed(current),managed(next));
-  const settings=cfg.views.find(v=>v.path==='configurazione');
+  const managed=(x,p)=>({views:(x.views||[]).filter(v=>v.path!==p)});
+  const result=merge(base,managed(current,settingsPath),managed(next,newPath));
+  const settings=cfg.views.find(v=>v.path===settingsPath);
   for(const a of [settings.cards,...(settings.sections||[]).map(s=>s.cards)].filter(Array.isArray)){
     for(let i=0;i<a.length;i++)if(a[i].type===prefix+'setup'&&a[i].mode==='manage')a[i]={...a[i],...setupCard};
   }
   // Keep the configuration view in its original position.
-  const at=live.views.findIndex(v=>v.path==='configurazione');
+  const at=live.views.findIndex(v=>v.path===settingsPath);
   cfg.views=result.views;cfg.views.splice(Math.min(at,cfg.views.length),0,settings);
   return cfg;
 }
-globalThis.ARGlassManager={clone,equal,merge,infer,settingsCard,plan};
+globalThis.ARGlassManager={clone,equal,merge,infer,settingsCard,settingsEntry,plan};
 })();

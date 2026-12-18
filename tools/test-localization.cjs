@@ -49,6 +49,17 @@ const path=require('node:path');
   },cfg);
   assert.equal(managed.views[0].sections[0].cards[0].name,'Edited home');
   assert(managed.views[0].sections[0].cards.some(c=>c.type==='markdown'));
+  await page.evaluate(()=>{
+    const e=document.querySelector('ar-glass-universal-setup');
+    e.manage=true;e.uiLanguage=e.model.language;e.step=1;e.model.knownEntities=['light.demo'];
+    e.h.states['light.new']={state:'off',attributes:{friendly_name:'New lamp'}};
+    e.catalog.set('light.new',{entity_id:'light.new',area_id:'test'});e.areaIndex.set('light.new','test');e.render();
+  });
+  const group=setup.locator('details').filter({hasText:'New lamp'});
+  await group.locator('summary').click();
+  await group.getByRole('button',{name:locale.startsWith('it')?'Aggiungi':'Add',exact:true}).click();
+  assert(await setup.evaluate(e=>e.model.rooms[0].entities.includes('light.new')));
+  assert.equal(await setup.locator('details').filter({hasText:'New lamp'}).count(),0);
   await page.evaluate(locale=>{
    const e=document.createElement('ar-glass-universal-overview');document.body.append(e);
    e.setConfig({mode:'header',entity:'weather.demo'});

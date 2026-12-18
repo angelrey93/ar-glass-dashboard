@@ -28,7 +28,7 @@
 
 Le nuove dashboard create con la procedura guidata includono la pagina **Impostazioni**. Aprila come amministratore per modificare nome, meteo, stanze, dispositivi e funzioni senza ricreare la dashboard. Controlla il riepilogo, esporta un backup locale e conferma il salvataggio. Le modifiche manuali compatibili vengono mantenute; in caso di conflitto o modifica concorrente il salvataggio viene bloccato. Rimuovere una stanza o una funzione gestita può rimuovere le relative card/pagine: verifica il riepilogo.
 
-Per una dashboard AR Glass creata prima della v0.7.0, conserva un backup grezzo e aggiungi una nuova vista **Impostazioni** con percorso `configurazione`. Inserisci una sola card manuale:
+Per una dashboard AR Glass creata prima della v0.7.0, conserva un backup grezzo e aggiungi una nuova vista **Impostazioni** con percorso `configurazione` (dalla v0.8.0 anche un percorso personalizzato). Inserisci una sola card manuale:
 
 ```yaml
 type: custom:ar-glass-universal-setup
@@ -36,6 +36,15 @@ mode: manage
 ```
 
 Salva la vista, aprila e verifica attentamente le associazioni recuperate. Il recupero riguarda dashboard AR Glass compatibili create dal wizard, non dashboard arbitrarie o YAML-only. Non tutte le personalizzazioni manuali possono essere ricostruite. Per ripristinare il backup usa l'editor della configurazione grezza di Home Assistant sulla medesima dashboard. Il backup contiene configurazione e ID di entità: non condividerlo pubblicamente.
+
+### Sincronizzazione dispositivi (v0.8.0)
+
+1. Apri **Impostazioni → Continua → Stanze** e premi **Cerca nuovi dispositivi**.
+2. Espandi il gruppo di una stanza: le proposte sono controlli pertinenti assegnati alla sua area e non già selezionati in altre stanze. Le entità tecniche e nascoste sono escluse. Le aree non incluse e i dispositivi senza area sono segnalati; puoi usare la griglia delle stanze e la ricerca manuale.
+3. Premi **Aggiungi** solo per le entità desiderate. Se un'entità già configurata è assente, non disponibile o spostata, verifica la segnalazione: puoi rimuovere un controllo o spostarlo nella nuova stanza già inclusa quando viene proposto. I sensori di temperatura e umidità si modificano nei rispettivi campi della stanza.
+4. Vai al riepilogo, esporta un backup e salva. La ricerca non modifica la dashboard o i registri di Home Assistant; le decisioni sono solo modifiche in bozza sino alla conferma.
+
+Le entità non selezionate restano disponibili. Il primo salvataggio con v0.8.0 registra localmente le entità di controllo rilevate; dalla ricerca successiva sono evidenziate le nuove rispetto all'ultimo salvataggio. Un mancato rilevamento non comporta una rimozione automatica. Se i registri non sono accessibili, la sincronizzazione viene sospesa e puoi ripetere la ricerca.
 
 ### Dashboard già esistente e aggiornamenti
 
@@ -84,7 +93,11 @@ Air: select distinct air-quality, humidity, PM2.5 and TVOC sensors. Energy: cons
 
 New wizard-generated dashboards include a **Settings** view. As an administrator, edit home details, weather, rooms, devices and features without recreating the dashboard. Review, export a local backup and confirm saving. Compatible manual edits are preserved; conflicting or concurrent edits block saving. Removing managed rooms/features may remove their cards/views.
 
-For a compatible older AR Glass wizard dashboard, back up the raw configuration and add a view named **Settings** with path `configurazione`. Add exactly one manual card using the YAML in the Italian section above, save and open the view. Review recovered associations before saving. Arbitrary or YAML-only dashboards are not supported. Some manual customizations cannot be inferred. Restore the backup using HA's raw configuration editor on the same dashboard. Do not share backups publicly; they contain configuration and entity IDs.
+For a compatible older AR Glass wizard dashboard, back up the raw configuration and add a view named **Settings** with path `configurazione` (custom paths also work since v0.8.0). Add exactly one manual card using the YAML in the Italian section above, save and open the view. Review recovered associations before saving. Arbitrary or YAML-only dashboards are not supported. Some manual customizations cannot be inferred. Restore the backup using HA's raw configuration editor on the same dashboard. Do not share backups publicly; they contain configuration and entity IDs.
+
+### Device synchronization (v0.8.0)
+
+Open **Settings → Continue → Rooms → Find new devices**. Expand a room to review relevant controls assigned to its HA area, not already selected in included rooms. Hidden and technical entities are excluded; excluded areas and unassigned controls are reported. Add only the entities you want. Review missing, unavailable or moved entities; explicitly remove or move controls when offered. Edit dedicated temperature/humidity sensors in the room fields. Review, back up and save. Scanning never writes the HA registry or dashboard. The first v0.8.0 save records locally the detected control IDs; subsequent scans distinguish new entities since that save from other available controls. No automatic removal, and scanning is suspended when registries cannot be read.
 
 ### Updating and editing existing dashboards
 

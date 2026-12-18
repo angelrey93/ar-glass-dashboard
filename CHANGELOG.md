@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.8.0 — Smart Device Discovery
+- On-demand registry refresh in Settings → Rooms, with area-scoped suggestions and new-since-save indicators.
+- Review unavailable, missing and moved entities; explicit add, remove or move controls in the unsaved draft only.
+- Report unassigned controls and excluded areas; preserve selected entities and avoid duplicate suggestions.
+- Allow a unique management card on a custom settings view path; retain conflict and administrator checks.
+- Extend bilingual documentation and regression tests.
+
 ## v0.7.0 — Permanent configuration center
 - Generated dashboards include a persistent Settings view for editing rooms, devices, weather, colors and features.
 - Stable room paths, administrator-only saving, local JSON backup export and conservative three-way merging of managed configuration with live manual edits.
