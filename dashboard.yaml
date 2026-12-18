@@ -1,3 +1,4 @@
+# Optional manual example; guided setup recommended. Adapt all navigation paths to your dashboard URL.
 views:
 - title: Home
   path: home
@@ -23,6 +24,7 @@ views:
       mode: metric
       name: Qualità dell'aria
       icon: mdi:air-filter
+      linked_field: air_entity
       accent: '#34d399'
       navigation_path: /ar-glass-universal/aria
       grid_options:
@@ -32,6 +34,8 @@ views:
       mode: metric
       name: Umidità
       icon: mdi:water-percent
+      linked_field: humidity_entity
+      navigation_path: /ar-glass-universal/aria
       accent: '#7dd3fc'
       grid_options:
         columns: 6
@@ -83,6 +87,7 @@ views:
       grid_options:
         columns: full
         rows: auto
+    # Optional: add custom:ar-glass-universal-intercom with your explicit ding/door/stream settings (docs/INTERCOM.md).
   - type: grid
     cards:
     - type: custom:ar-glass-universal-room

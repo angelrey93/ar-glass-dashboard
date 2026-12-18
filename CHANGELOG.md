@@ -1,5 +1,10 @@
 # Changelog
 
+## Documentation refresh (after v0.6.4, no JavaScript changes)
+- Bilingual quick setup, update and troubleshooting guide.
+- Dedicated Ring Intercom guide distinguishing native events/buttons, Ring-MQTT and optional compatible WebRTC/go2rtc audio.
+- Updated energy guidance, beta checklist, security notes and manual dashboard example.
+
 ## v0.6.4 — home controls and intercom (public beta)
 - Home alarm indicators translate alarm states and show supported arm/disarm controls. PIN remains in the native Home Assistant dialog; no-code arming requires confirmation.
 - Include a linked humidity metric whenever the Air center is enabled, even if the sensor is configured later.

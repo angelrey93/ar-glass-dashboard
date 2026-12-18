@@ -11,7 +11,7 @@ A glass-style, customizable dashboard and card collection for Home Assistant.
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue)
 ![Languages: IT EN](https://img.shields.io/badge/languages-IT%20%7C%20EN-7dd3fc)
 
-[English](#english) · [Italiano](#italiano)
+[English](#english) · [Italiano](#italiano) · [Quick start / Guida rapida](docs/SETUP.md) · [Ring Intercom](docs/INTERCOM.md) · [Energy / Energia](docs/ENERGY.md)
 </div>
 
 ## Dashboard previews / Anteprime della dashboard
@@ -54,7 +54,7 @@ Anteprime illustrative basate sul design della dashboard, con entità e valori f
 5. Reload the browser. The Marketplace installs the JavaScript file and registers its dashboard resource when resources are managed through the UI. For resources managed in YAML, follow the install dialog to add the module yourself.
 6. Follow [Guided setup](#guided-setup) to create your dashboard. Installation alone does not create a dashboard or change existing ones.
 
-This project is available as a custom repository, not yet listed in the default Marketplace catalog. GitHub sign-in is required for adding custom repositories, not for using AR Glass Dashboard itself. In the absence of a GitHub release, the Marketplace offers the default branch.
+This project is available as a custom repository, not yet listed in the default Marketplace catalog. A GitHub connection is required to add custom repositories and keep them updated; it is not required for using AR Glass Dashboard itself. Custom-repository version checks can take up to 48 hours. See [the update guide](docs/SETUP.md#updating-and-editing-existing-dashboards). In the absence of a GitHub release, the Marketplace offers the default branch.
 
 [Official Marketplace guide](https://www.home-assistant.io/integrations/marketplace/#custom-repositories)
 
@@ -70,7 +70,7 @@ This is a custom repository, not a listing in the default HACS catalog. See the 
 
 ### Manual installation
 
-1. Download `ar-glass-dashboard.js` from the repository.
+1. Download `ar-glass-dashboard.js` from the repository at the [published release tag](https://github.com/angelrey93/ar-glass-dashboard/tree/v0.6.4).
 2. Copy it to `/config/www/ar-glass-dashboard/ar-glass-dashboard.js` on Home Assistant (create the directory if needed).
 3. Open **Settings → Dashboards → Resources** (enable advanced mode in your profile if necessary).
 4. Add `/local/ar-glass-dashboard/ar-glass-dashboard.js?v=0.6.4` as a **JavaScript module**. Reload the browser.
@@ -78,11 +78,7 @@ This is a custom repository, not a listing in the default HACS catalog. See the 
 
 ### Guided setup
 
-Home alarm indicators now expose supported arm controls with confirmation or the native PIN dialog. Disarm always opens the native Home Assistant panel. Humidity is included when Air is enabled. The optional intercom requires explicit door-release selection and, for two-way audio, a compatible WebRTC Camera/go2rtc stream. Existing dashboards can add the humidity and intercom cards manually.
-
-Weather is available in quick setup as well. Air quality selectors list relevant sensors only; the Home air indicator reads the air-page configuration of the same dashboard. EUR amounts use two decimal places.
-
-Quick setup (default) displays only essential choices. Confirm detected rooms without opening their details, enable optional centers and review the result. Full setup exposes visual settings and entity filters; switching modes preserves selections. The energy suggestion button fills only period totals with a single candidate; verify each selection. Details remain editable after creation.
+**Start here: [step-by-step quick setup and troubleshooting](docs/SETUP.md).** Use quick setup for the essentials; switch to Full setup for advanced options without losing selections. For Ring Intercom, see the dedicated [Intercom guide](docs/INTERCOM.md), including call detection, door release and optional audio. For energy, see [Energy sensor setup](docs/ENERGY.md).
 
 1. Create a separate, empty dashboard in Home Assistant.
 2. Edit it, add a card, and search for **AR Glass Dashboard · Guided setup**. If it is not listed, choose a manual card and enter `type: custom:ar-glass-universal-setup`. Alternatively paste [setup-dashboard.yaml](setup-dashboard.yaml) into the raw dashboard editor. If you are upgrading from Universal or a manual installation, keep only one active Universal/AR Glass Dashboard module resource; do not remove unrelated custom cards.
@@ -99,7 +95,7 @@ Only Home Assistant and the AR Glass Dashboard JavaScript module are required fo
 ### Privacy and user data
 
 - The project does not implement analytics, advertising, telemetry, an AR Glass account, or an AR Glass cloud backend.
-- The wizard reads the areas, devices and entities available to the logged-in Home Assistant user and stores the selected dashboard configuration in that user's Home Assistant instance, using its existing authorization. Copying the configuration to the clipboard is a user-initiated action.
+- The wizard reads the areas, devices and entities available to the logged-in Home Assistant user and stores the selected dashboard configuration in that user's Home Assistant instance, using its existing authorization. Linked Home air indicators also read their own dashboard configuration; no extra configuration is sent outside Home Assistant. Copying the configuration to the clipboard is a user-initiated action.
 - The project package contains generic examples only; there are no personal floor plans, private household entity IDs, private server addresses or embedded credentials.
 - Optional integrations can communicate with their own services. Robot map images are retrieved from the configured Home Assistant entity's image URL. The intercom uses the configured WebRTC stream and requests the microphone only when the call is started; microphone tracks are stopped when the call ends. No additional analytics or export to an AR Glass service is implemented.
 - Dashboard access and retention are managed by Home Assistant and its integrations. Do not share private URLs, names, tokens, maps, camera images or unredacted configurations in public GitHub issues.
@@ -113,7 +109,7 @@ Only Home Assistant and the AR Glass Dashboard JavaScript module are required fo
 - Security actions need compatible alarm entities. PIN entry is delegated to Home Assistant; do not use the beta as the sole security interface.
 - Test heating, opening controls and appliance switches carefully. Test with monitoring only before enabling device commands. Back up the dashboard; never install on a primary control panel without validating first.
 
-See [beta test checklist](docs/BETA-TEST.md), [changelog](CHANGELOG.md), and [security policy](SECURITY.md).
+See [quick start and updates](docs/SETUP.md), [Ring Intercom](docs/INTERCOM.md), [beta test checklist](docs/BETA-TEST.md), [changelog](CHANGELOG.md), and [security policy](SECURITY.md).
 
 ## Italiano
 
@@ -139,7 +135,7 @@ See [beta test checklist](docs/BETA-TEST.md), [changelog](CHANGELOG.md), and [se
 5. Ricarica il browser. Il Marketplace installa il file JavaScript e registra la risorsa della dashboard quando le risorse sono gestite dall'interfaccia. Se sono gestite tramite YAML, segui le indicazioni della finestra di installazione per aggiungere il modulo.
 6. Segui la [Configurazione guidata](#configurazione-guidata) per creare la dashboard. L'installazione da sola non crea una dashboard né modifica quelle esistenti.
 
-Il progetto è disponibile come repository personalizzato, non ancora nel catalogo predefinito del Marketplace. Il collegamento GitHub serve per aggiungere repository personalizzati, non per utilizzare AR Glass Dashboard. In assenza di una release GitHub, il Marketplace propone il ramo predefinito.
+Il progetto è disponibile come repository personalizzato, non ancora nel catalogo predefinito del Marketplace. Il collegamento GitHub serve per aggiungere repository personalizzati e mantenerli aggiornati, non per utilizzare AR Glass Dashboard. Il controllo delle nuove versioni dei repository personalizzati può richiedere fino a 48 ore. Vedi la [guida aggiornamenti](docs/SETUP.md#dashboard-già-esistente-e-aggiornamenti). In assenza di una release GitHub, il Marketplace propone il ramo predefinito.
 
 [Guida ufficiale del Marketplace](https://www.home-assistant.io/integrations/marketplace/#custom-repositories)
 
@@ -155,7 +151,7 @@ Il progetto è predisposto come repository personalizzato; non è ancora present
 
 ### Installazione manuale
 
-1. Scarica `ar-glass-dashboard.js` dal repository.
+1. Scarica `ar-glass-dashboard.js` dal repository alla [versione pubblicata](https://github.com/angelrey93/ar-glass-dashboard/tree/v0.6.4).
 2. Copialo in `/config/www/ar-glass-dashboard/ar-glass-dashboard.js` (crea la cartella se mancante).
 3. In Home Assistant apri **Impostazioni → Dashboard → Risorse** (se necessario abilita la modalità avanzata nel profilo).
 4. Aggiungi `/local/ar-glass-dashboard/ar-glass-dashboard.js?v=0.6.4` come **Modulo JavaScript**. Ricarica il browser.
@@ -163,11 +159,7 @@ Il progetto è predisposto come repository personalizzato; non è ancora present
 
 ### Configurazione guidata
 
-La card Sicurezza della Home mostra i comandi di attivazione supportati, con conferma o pannello PIN nativo; la disattivazione apre sempre il pannello Home Assistant. Con Aria viene generato anche l’indicatore Umidità. Il citofono facoltativo richiede la scelta esplicita del pulsante di apertura; l’audio bidirezionale richiede WebRTC Camera/go2rtc compatibili. Nelle dashboard esistenti si possono aggiungere le due card manualmente.
-
-Il meteo è selezionabile anche in modalità rapida. I quattro campi del centro aria mostrano solo sensori pertinenti; il riepilogo Home legge la configurazione della pagina Aria della stessa dashboard. I costi sono formattati in euro con due decimali.
-
-La modalità rapida (predefinita) mostra solo le scelte essenziali. Conferma le stanze rilevate senza aprirne i dettagli, abilita i centri desiderati e controlla il riepilogo. La modalità completa rende disponibili le impostazioni grafiche e i filtri. Puoi cambiare modalità senza perdere le selezioni. In Energia, il pulsante dei suggerimenti compila solo i totali di periodo con un unico candidato; verifica sempre ogni associazione. I dettagli restano configurabili dopo la creazione.
+**Inizia da qui: [guida rapida passo per passo e risoluzione problemi](docs/SETUP.md).** La modalità rapida presenta le scelte essenziali; passa a quella completa per le opzioni avanzate senza perdere le selezioni. Per Ring Intercom consulta la [guida dedicata al citofono](docs/INTERCOM.md), con rilevamento chiamate, apertura e audio facoltativo. Per l'energia consulta la [guida ai sensori](docs/ENERGY.md).
 
 1. Crea una dashboard vuota separata.
 2. In modifica aggiungi una card e cerca **AR Glass Dashboard · Configurazione guidata**. Se non compare, scegli una scheda manuale e inserisci `type: custom:ar-glass-universal-setup`. In alternativa incolla [setup-dashboard.yaml](setup-dashboard.yaml) nell'editor grezzo della dashboard. Se aggiorni da Universal o da un'installazione manuale, mantieni una sola risorsa attiva del modulo Universal/AR Glass Dashboard; non rimuovere le altre custom card.
@@ -184,7 +176,7 @@ Per la dashboard base servono soltanto Home Assistant e il modulo JavaScript di 
 ### Privacy e dati utente
 
 - Il progetto non implementa pubblicità, analytics, telemetria, account AR Glass o un servizio cloud AR Glass.
-- La configurazione guidata legge le aree, i dispositivi e le entità accessibili all'utente collegato a Home Assistant; salva la configurazione selezionata nella sua istanza, usando le autorizzazioni esistenti. La copia della configurazione negli appunti viene avviata dall'utente.
+- La configurazione guidata legge le aree, i dispositivi e le entità accessibili all'utente collegato a Home Assistant; salva la configurazione selezionata nella sua istanza, usando le autorizzazioni esistenti. Gli indicatori Aria collegati leggono anche la configurazione della stessa dashboard; non inviano configurazioni a servizi AR Glass. La copia della configurazione negli appunti viene avviata dall'utente.
 - Il pacchetto contiene esempi generici: niente planimetrie personali, ID delle entità domestiche private, indirizzi privati del server o credenziali incorporate.
 - Le integrazioni facoltative possono comunicare con i propri servizi. Le mappe del robot sono recuperate dall'URL immagine dell'entità configurata. Il citofono usa lo stream WebRTC configurato e richiede il microfono all'avvio della chiamata; le tracce audio del microfono vengono fermate al termine. Non è implementato un invio aggiuntivo a servizi AR Glass.
 - Accessi e conservazione delle configurazioni sono gestiti da Home Assistant e dalle sue integrazioni. Non condividere URL privati, nomi, token, mappe, immagini delle telecamere o configurazioni non anonimizzate nelle issue pubbliche di GitHub.
@@ -198,7 +190,7 @@ Per la dashboard base servono soltanto Home Assistant e il modulo JavaScript di 
 - PIN e disarmo restano gestiti dal pannello nativo di Home Assistant. Non usare la beta come unica interfaccia di sicurezza.
 - Prima verificare la sola visualizzazione e poi i comandi, soprattutto per riscaldamento, aperture e prese. Conservare un backup e non sostituire la dashboard operativa senza collaudo.
 
-[Vedi la checklist di collaudo](docs/BETA-TEST.md) · [Changelog](CHANGELOG.md) · [Sicurezza](SECURITY.md).
+[Configurazione e aggiornamenti](docs/SETUP.md) · [Citofono Ring](docs/INTERCOM.md) · [Vedi la checklist di collaudo](docs/BETA-TEST.md) · [Changelog](CHANGELOG.md) · [Sicurezza](SECURITY.md).
 
 ## Development / Sviluppo
 

@@ -7,9 +7,15 @@ Keep a backup; use a separate dashboard. / Conserva un backup; usa una dashboard
 |---|---|
 | Marketplace (HA 2026.11+) / HACS (older versions) / Manual | Add repository, install module, reload, open guided setup; no duplicate resource or changes to existing dashboards / Aggiunta repository, installazione modulo, ricarica e avvio procedura guidata; niente risorse duplicate o modifiche alle dashboard esistenti |
 | Wizard / Procedura guidata | Areas detected, manual selection works, new dashboard created, existing dashboards untouched / Aree, selezione, creazione senza modificare dashboard esistenti |
+| Quick vs full setup / Modalità rapida e completa | Switch modes without losing selections; weather available in both / Cambio modalità senza perdita delle scelte, meteo presente |
 | Rooms / Stanze | Each tile opens correct subview; selected entities match / Pagina ed entità corrette |
 | Language / Lingua | IT, EN, fallback; custom names preserved / Nomi personalizzati conservati |
 | Energy center / Centro energia | Correct kWh, W and EUR units; zero vs unavailable; Recorder data, error and empty states; day/week/month/year device selection / Unità corrette, zero distinto da assente, storico e sensori per periodo |
+| Air and humidity / Aria e umidità | Filtered candidates, linked Home values update after detail page changes; missing data stays unavailable / Sensori pertinenti, valori Home sincronizzati, dati mancanti distinti |
+| Weather and monetary metrics / Meteo e costi | Correct weather entity or explicit absence; EUR two decimal places / Entità meteo corretta o assente, euro con due decimali |
+| Home alarm / Allarme Home | Supported modes, native PIN/disarm, canceled confirmation sends no command / Modi supportati, PIN e disarmo nativi, nessun comando se annullato |
+| Intercom / Citofono | Dedicated Ding or event; audio optional; canceled release sends no command; stop/timeout / Ding o evento specifico, audio facoltativo, annullamento senza comando, fine chiamata. [Guide](INTERCOM.md) |
+| Package update / Aggiornamento | Existing cards unchanged in config; no duplicate resources; new missing cards added explicitly / Config esistente preservata, nessuna risorsa doppia, nuove card aggiunte esplicitamente |
 | Phone and tablet / Telefono e tablet | No overflow, overlapping controls or unreadable text / Nessuna sovrapposizione |
 | Read-only first / Sola lettura | Temperature, humidity, power, battery and offline states correct / Valori e stati corretti |
 | Non-critical device / Dispositivo non critico | Verify service outcome against native HA controls / Verificare esito con controlli nativi |
