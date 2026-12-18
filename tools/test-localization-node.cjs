@@ -296,6 +296,7 @@ const gather=e=>[e.textContent,...e.children.flatMap(gather)].join(' ');
   }};
   await mgr.refreshDiscovery();
   assert.deepEqual(Array.from(selectedRoom.entities),originalEntities);
+  assert.equal(mgr.t('Aggiungi'),locale.startsWith('it')?'Aggiungi':'Add');
   const report=mgr.syncReport(),row=report.rooms.find(x=>x.room.id===selectedRoom.id);
   assert(row.available.some(x=>x.id==='light.new'&&x.fresh));assert(row.available.some(x=>x.id==='light.existing'&&!x.fresh));assert(!row.available.some(x=>x.id==='light.diagnostic'));
   assert(report.unassigned.includes('switch.unassigned'));assert(report.newAreas.some(x=>x.id==='new-area'));

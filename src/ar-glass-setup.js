@@ -3,6 +3,27 @@
 const tr=globalThis.ARGlassI18n.t;
 
   const translations={
+  "Sposta in {room}":"Move to {room}",
+  "Rimuovi dalla stanza":"Remove from room",
+  "Aggiungi":"Add",
+  "Sincronizzazione dispositivi":"Device synchronization",
+  "Ricerca in corso…":"Scanning…",
+  "Cerca nuovi dispositivi":"Find new devices",
+  "Nessuna modifica automatica: scegli le entità da aggiungere, poi salva nel riepilogo.":"No automatic changes: choose entities to add, then save in the review step.",
+  "Registri non disponibili. Ripeti la ricerca prima di sincronizzare.":"Registries unavailable. Scan again before synchronizing.",
+  "{n} entità aggiungibili":"{n} available entities",
+  "{n} da verificare":"{n} to review",
+  "{n} nuove dal salvataggio":"{n} new since last save",
+  "Aree non incluse: ":"Excluded areas: ",
+  "Selezionale nella griglia delle stanze.":"Select them in the room grid.",
+  "{n} entità senza area: cercale nella stanza desiderata.":"{n} unassigned entities: search for them in the desired room.",
+  "Nuova":"New",
+  "Entità senza stato":"Entity has no state",
+  "Entità non trovata":"Entity not found",
+  "Entità non disponibile":"Entity unavailable",
+  "Area cambiata":"Area changed",
+  "Entità aggiunta alle modifiche non salvate.":"Entity added to unsaved changes.",
+
   "Impostazioni AR Glass":"AR Glass settings",
   "Modifica questa dashboard senza ricrearla.":"Edit this dashboard without recreating it.",
   "Copia backup attuale":"Copy current backup",
