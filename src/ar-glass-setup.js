@@ -1035,8 +1035,8 @@ const tr=globalThis.ARGlassI18n.t;
       if(this.manage){this.renderManagedReview(main,summary,cfg);return;}
       const useCurrent=this.model.destination==='current';
       main.append(summary,create('p',useCurrent?this.t('La procedura guidata verrà sostituita dalle pagine della Smart Home in questa dashboard.'):this.t('Verrà creata una nuova dashboard.')));
-      const b=this.button(useCurrent?this.t('Completa configurazione'):this.t('Crea nuova dashboard'),()=>useCurrent?this.replaceWizard(cfg,b):this.createDashboard(cfg,b),true);b.disabled=!!this.busy||this.h?.user?.is_admin===false;
-      if(this.h?.user?.is_admin===false)main.append(create('p',this.t('Per creare la dashboard è necessario un utente amministratore.')));
+      const b=this.button(useCurrent?this.t('Completa configurazione'):this.t('Crea nuova dashboard'),()=>useCurrent?this.replaceWizard(cfg,b):this.createDashboard(cfg,b),true);b.disabled=!!this.busy||this.h?.user?.is_admin!==true;
+      if(this.h?.user?.is_admin!==true)main.append(create('p',this.t('Per creare la dashboard è necessario un utente amministratore.')));
       const tools=create('div');tools.className='actions';
       const json=JSON.stringify(cfg,null,2);
       const copy=this.button(this.t('Copia configurazione'),async()=>{try{await navigator.clipboard.writeText(json);this.status(this.t('Configurazione copiata. Incollala nell’editor grezzo della dashboard di destinazione.'));}catch{this.status(this.t('Seleziona e copia il testo nel campo sottostante.'));area.hidden=false;area.select();}});
@@ -1113,8 +1113,8 @@ const tr=globalThis.ARGlassI18n.t;
       finally{this.busy=false;button.disabled=false;}
     }
     async replaceWizard(config,button){
-      if(this.busy||!this.currentPath)return;
-      const path=this.currentPath;
+      if(this.busy||!this.currentPath||this.h?.user?.is_admin!==true)return;
+      const path=this.currentPath;if(location.pathname.split('/').filter(Boolean)[0]!==path)return;
       if(!window.confirm(this.t('Completare la configurazione e sostituire la card di configurazione guidata?')))return;
       this.busy=true;button.disabled=true;
       this.status(this.t('Salvataggio della dashboard…'));
@@ -1128,7 +1128,7 @@ const tr=globalThis.ARGlassI18n.t;
       finally{this.busy=false;button.disabled=false;}
     }
     async createDashboard(config,button){
-      if(this.busy)return;
+      if(this.busy||this.h?.user?.is_admin!==true)return;
       this.busy=true;button.disabled=true;const path=this.model.path,title=this.model.name.trim();
       this.status(this.t('Creazione della dashboard…'));
       try{

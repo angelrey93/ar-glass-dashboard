@@ -1,5 +1,7 @@
 (() => {
 const en={
+  "Inserisci solo il nome dello stream go2rtc.":"Enter only the go2rtc stream name.",
+  "Mappa troppo grande":"Map is too large",
   "Impostazioni AR Glass":"AR Glass settings",
   "Confermi l’attivazione dell’allarme?": "Confirm arming the alarm?",
   "Discreta": "Fair",
@@ -1522,8 +1524,8 @@ const tr=globalThis.ARGlassI18n.t;
         :host{display:block}[hidden]{display:none!important}ha-card{background:#172a3d;border:1px solid #dbeafe35;border-radius:21px;overflow:hidden;color:#f1f5f9;position:relative}img{width:100%;display:block}button{position:absolute;transform:translate(-50%,-50%);border-radius:999px;color:#f8fafc;background:#0d192ad9;border:1px solid #ebf5ff70;box-shadow:0 2px 6px #0005;min-width:32px;min-height:28px;padding:4px 8px;font:inherit;cursor:pointer;white-space:nowrap;font-size:12px}button.active{color:#fbbf24}ha-icon{--mdc-icon-size:20px}.empty{padding:20px;text-align:center}
       </style><ha-card><img alt="Planimetria della casa" data-ar-alt="Planimetria della casa" hidden><div class="empty" data-ar-text="Configura la tua immagine e gli indicatori.">Configura la tua immagine e gli indicatori.</div><div class="markers"></div></ha-card>`;
     }
-    setConfig(c){this.c=c;this.render();}
-    set hass(h){this.h=h;;globalThis.ARGlassI18n.sync(this);this.render();}
+    setConfig(c){this.c={...c,markers:Array.isArray(c.markers)?c.markers:[]};this._renderRefs=null;this.render();}
+    set hass(h){this.h=h;globalThis.ARGlassI18n.sync(this);if(!this.c)return;const refs=[this._arLocale,h?.states?.['sun.sun']?.state,...this.c.markers.map(m=>h?.states?.[m?.entity])];if(!this._renderRefs||refs.length!==this._renderRefs.length||refs.some((x,n)=>x!==this._renderRefs[n])){this._renderRefs=refs;this.render();}}
     render(){
       if(!this.c)return;const c=this.c,root=this.shadowRoot;
       const image=this.h?.states?.['sun.sun']?.state==='below_horizon'&&c.night_image?c.night_image:c.image;
@@ -1533,11 +1535,12 @@ const tr=globalThis.ARGlassI18n.t;
       const markers=root.querySelector('.markers');markers.replaceChildren();
       if(!usable)return;
       for(const m of c.markers||[]){
+        if(!m||typeof m.entity!=='string')continue;
         const e=this.h?.states?.[m.entity];if(!e)continue;
         const b=node('button');b.style.left=Math.max(0,Math.min(100,Number(m.x)||0))+'%';b.style.top=Math.max(0,Math.min(100,Number(m.y)||0))+'%';
-        b.title=e.attributes.friendly_name||m.entity;b.setAttribute('aria-label',b.title);
-        if(m.show_value)b.textContent=e.state+(e.attributes.unit_of_measurement?' '+e.attributes.unit_of_measurement:'');
-        else {const i=node('ha-icon');i.setAttribute('icon',m.icon||e.attributes.icon||'mdi:circle');b.append(i);}
+        b.title=e.attributes?.friendly_name||m.entity;b.setAttribute('aria-label',b.title);
+        if(m.show_value)b.textContent=e.state+(e.attributes?.unit_of_measurement?' '+e.attributes.unit_of_measurement:'');
+        else {const i=node('ha-icon');i.setAttribute('icon',m.icon||e.attributes?.icon||'mdi:circle');b.append(i);}
         b.classList.toggle('active',e.state==='on');
         b.onclick=()=>this.dispatchEvent(new CustomEvent('hass-more-info',{detail:{entityId:m.entity},bubbles:true,composed:true}));
         markers.append(b);
@@ -1577,14 +1580,14 @@ class ARGlassIntercom extends HTMLElement {
     );const age=Date.now()-timestamp;const ringing=isMqtt
       ? e?.state==='on'
       : Number.isFinite(age)&&age>=0&&age<45000;const p=this.player;const connected=p?.pc?.connectionState==='connected'&&p?.video?.srcObject?.getAudioTracks?.().length>0;const status=this.$('status');status.textContent=p?(connected?tr(this,"Conversazione · "):tr(this,"Connessione · "))+Math.max(0,Math.ceil((this.until-Date.now())/1000))+' s':ringing?tr(this,"Chiamata in arrivo"):e&&e.state!=='unavailable'?tr(this,"In attesa"):tr(this,"Evento non disponibile");status.className='status '+(p?'active':ringing?'ring':'');this.$('answer').disabled=!!p||!this._hass||!this.c.stream;this.$('end').disabled=!p;const d=s[this.c.door];this.$('door').disabled=!!this.busy||!/^button\.[a-z0-9_]+$/.test(this.c.door||'')||!d||d.state==='unavailable';this.$('sound').hidden=!(p?.video?.srcObject&&(p.video.muted||p.video.paused));}
-  start(){if(this.player||!this._hass||!this.c.stream)return;if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia){this.note(tr(this,"Apri Home Assistant in HTTPS per il microfono."));return;}if(!customElements.get('webrtc-camera')){this.note(tr(this,"WebRTC Camera non caricato: controlla la risorsa."));return;}this.note('');const p=document.createElement('webrtc-camera');this.tracks=new Set();const tracks=this.tracks;this.player=p;this.until=Date.now()+this.c.duration*1000;
+  start(){if(this.player||!this._hass||!this.c.stream)return;if(!/^[a-zA-Z0-9_.-]+$/.test(this.c.stream)){this.note(tr(this,"Inserisci solo il nome dello stream go2rtc."));return;}if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia){this.note(tr(this,"Apri Home Assistant in HTTPS per il microfono."));return;}if(!customElements.get('webrtc-camera')){this.note(tr(this,"WebRTC Camera non caricato: controlla la risorsa."));return;}this.note('');const p=document.createElement('webrtc-camera');this.tracks=new Set();const tracks=this.tracks;this.player=p;this.until=Date.now()+this.c.duration*1000;
     try{p.setConfig({url:this.c.stream,mode:'webrtc',media:'audio,microphone',background:false,intersection:0,muted:false,ui:false,digital_ptz:false,style:'ha-card {background:transparent!important;border:0!important;box-shadow:none!important;} .player {height:1px!important;background:transparent!important;overflow:hidden;} video {height:1px!important;opacity:0;} .header {position:static!important;font-size:11px;color:var(--secondary-text-color,#b8c9da);overflow-wrap:anywhere;} .mode {pointer-events:none!important;} .status {overflow-wrap:anywhere;}' });
     // Guard a permission request that resolves after the user ends a call.
     p.createOffer=async pc=>{try{const m=await navigator.mediaDevices.getUserMedia({audio:true});for(const t of m.getTracks()){if(this.player!==p||pc.signalingState==='closed'){t.stop();continue;}tracks.add(t);try{pc.addTransceiver(t,{direction:'sendonly'});}catch{t.stop();}}}catch{if(this.player===p)this.note(tr(this,"Microfono non autorizzato: ascolto soltanto."));}if(this.player!==p||pc.signalingState==='closed')return {sdp:''};pc.addTransceiver('audio',{direction:'recvonly'});try{const offer=await pc.createOffer();if(this.player!==p||pc.signalingState==='closed')return {sdp:''};await pc.setLocalDescription(offer);return offer;}catch{if(this.player===p)this.note(tr(this,"Connessione audio non riuscita."));return {sdp:''};}};
     p.hass=this._hass;this.$('player').appendChild(p);this.update();}catch{this.stop(tr(this,"Impossibile avviare WebRTC."));return;}
     this.stopTimer=setTimeout(()=>this.stop(tr(this,"Tempo massimo raggiunto.")),this.c.duration*1000);this.updateTimer=setInterval(()=>{if(Date.now()>=this.until)this.stop(tr(this,"Tempo massimo raggiunto."));else this.update();},500);}
   stop(message=''){clearTimeout(this.stopTimer);clearInterval(this.updateTimer);const p=this.player;this.player=null;if(p){for(const t of this.tracks||[])t.stop();try{p.remove();clearTimeout(p.disconnectTID);clearTimeout(p.reconnectTID);p.ondisconnect?.();}catch{} }this.tracks=null;this.note(message);this.update();}
-  async openDoor(){if(this.busy||!this._hass||!/^button\.[a-z0-9_]+$/.test(this.c.door||'')||!this._hass.states[this.c.door]||this._hass.states[this.c.door].state==='unavailable'||!window.confirm(tr(this,"Vuoi aprire il porta?")))return;this.busy=true;this.update();try{await this._hass.callService('button','press',{entity_id:this.c.door});this.note(tr(this,"Comando di apertura inviato."));}catch{this.note(tr(this,"Apertura non riuscita."));}finally{this.busy=false;this.update();}}
+  async openDoor(){if(this.busy||!this._hass||!/^button\.[a-z0-9_]+$/.test(this.c.door||'')||!this._hass.states[this.c.door]||this._hass.states[this.c.door].state==='unavailable'||!window.confirm(tr(this,"Vuoi aprire il porta?")))return;const door=this.c.door;this.busy=true;this.update();try{if(this.c.door!==door||!this._hass.states[door]||this._hass.states[door].state==='unavailable')return;await this._hass.callService('button','press',{entity_id:door});this.note(tr(this,"Comando di apertura inviato."));}catch{this.note(tr(this,"Apertura non riuscita."));}finally{this.busy=false;this.update();}}
 }
 class ARGlassIntercomEditor extends HTMLElement{
   constructor(){super();this.attachShadow({mode:'open'});}
@@ -1777,13 +1780,14 @@ const tr=globalThis.ARGlassI18n.t;
       this.$('ha-card').onclick=()=>this.activate();
       this.$('ha-card').onkeydown=e=>{if(e.target===this.$('ha-card')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();this.activate();}};
     }
-    setConfig(c){this.c=c;this.linkedId=undefined;this.linkReadAt=0;this.render();this.refreshLinked();}
+    setConfig(c){this.c=c;this.linkedId=undefined;this.linkReadAt=0;this.render();this.refreshLinked();if(this.isConnected)this.scheduleRefresh();}
     set hass(h){this.h=h;globalThis.ARGlassI18n.sync(this);this.render();this.refreshLinked();}
-    connectedCallback(){this.timer=setInterval(()=>{this.render();this.refreshLinked();},15000);this.refreshLinked();}
-    disconnectedCallback(){clearInterval(this.timer);}
+    scheduleRefresh(){if(this.timer)clearInterval(this.timer);this.timer=null;if(this.c?.mode==='header'||airLink(this.c))this.timer=setInterval(()=>{if(this.c?.mode==='header')this.render();this.refreshLinked();},15000);}
+    connectedCallback(){this.scheduleRefresh();this.refreshLinked();}
+    disconnectedCallback(){if(this.timer)clearInterval(this.timer);this.timer=null;}
     refreshLinked(){const link=airLink(this.c),h=this.h;if(!link||!h?.callWS||this.linkPending||Date.now()-(this.linkReadAt||0)<10000)return;
       this.linkReadAt=Date.now();const config=this.c;this.linkPending=true;
-      return readDashboard(h,link.root).then(data=>{if(this.c!==config)return;const card=findAirCard(data?.views?.find(v=>v.path===link.view));this.linkedId=card?(card[link.field]||''):undefined;this.render();}).catch(()=>{}).finally(()=>{this.linkPending=false;});
+      return readDashboard(h,link.root).then(data=>{if(this.c!==config||this.isConnected===false)return;const card=findAirCard(data?.views?.find(v=>v.path===link.view));this.linkedId=card?(card[link.field]||''):undefined;this.render();}).catch(()=>{}).finally(()=>{this.linkPending=false;});
     }
     effectiveEntity(){const c=this.c,states=this.h?.states||{};if(c.mode==='header'){if(typeof c.entity==='string'&&c.entity.startsWith('weather.'))return c.entity;if(c.weather_auto===false)return '';const ids=Object.keys(states).filter(id=>id.startsWith('weather.'));return ids.length===1?ids[0]:'';}
       if(airLink(c)&&this.linkedId!==undefined)return this.linkedId;return c.entity;
@@ -2293,9 +2297,9 @@ class ARGlassRoom extends HTMLElement {
  :host{display:block;min-width:0;container-type:inline-size}#controls{display:grid;gap:8px;margin-top:8px}#controls[hidden]{display:none}ha-card{height:auto!important;min-height:112px}*{box-sizing:border-box}[hidden]{display:none!important}
  ha-card{--accent:#7dd3fc;--surface:#172a3d;position:relative;min-width:0;width:100%;height:100%;min-height:112px;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:3px;padding:12px 13px;border:1px solid rgba(226,232,240,.20);border-radius:21px;background:linear-gradient(140deg,var(--surface) 0%,rgba(16,26,43,.76) 80%),linear-gradient(160deg,rgba(255,255,255,.12),transparent 50%);color:#f1f5f9;box-shadow:0 6px 20px rgba(0,0,0,.20),inset 0 1px 0 rgba(255,255,255,.10);backdrop-filter:blur(var(--ar-glass-blur,8px));-webkit-backdrop-filter:blur(var(--ar-glass-blur,8px))}
  ha-card.lit{border-color:var(--accent)}button{font:inherit;color:inherit;min-width:0;cursor:pointer;background:none;border:0;padding:0;text-align:left}button:disabled{cursor:default}button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
- .nav{display:grid;grid-template-rows:1fr auto;gap:5px;width:100%;min-width:0}.top{display:grid;grid-template-columns:30px minmax(0,1fr) 15px;align-items:start;gap:5px;min-width:0}.icon{color:var(--accent);--mdc-icon-size:29px;align-self:start}.temperature{font-size:clamp(13px,1.6vw,19px);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;justify-self:end;line-height:1.35}.arrow{color:#94a3b8;--mdc-icon-size:15px;align-self:start;margin-top:3px}.name{font-size:clamp(13px,1.5vw,17px);font-weight:650;line-height:1.25;min-width:0;overflow-wrap:anywhere}.detail{font-size:12px;color:#b4c3d6;line-height:1.3;min-height:16px;display:flex;align-items:center;gap:4px;width:100%;overflow-wrap:anywhere}.detail span{min-width:0;overflow-wrap:anywhere}.detail.on{color:var(--accent)}.detail.control{cursor:pointer}.detail.control:hover{text-decoration:underline}.detail ha-icon{--mdc-icon-size:13px;flex-shrink:0}.message{font-size:10px;color:#facc75;overflow-wrap:anywhere}.message:empty{display:none}
- @container(max-width:235px){ha-card{padding:10px}.top{grid-template-columns:25px minmax(0,1fr) 14px;gap:3px}.icon{--mdc-icon-size:24px}.temperature{font-size:13px}.name{font-size:14px}.detail{font-size:11px}}
- @container(max-width:145px){.top{grid-template-columns:23px minmax(0,1fr) 12px}.temperature{font-size:12px;grid-row:2;grid-column:1/-1;justify-self:start;white-space:normal;overflow-wrap:anywhere}.arrow{grid-column:3;grid-row:1}ha-card{padding:8px}.name{font-size:13px}.nav,.detail{min-height:28px}}
+ .nav{display:grid;grid-template-rows:1fr auto;gap:5px;width:100%;min-width:0}.top{display:grid;grid-template-columns:35px minmax(0,1fr) 15px;align-items:start;gap:5px;min-width:0}.icon{color:var(--accent);--mdc-icon-size:34px;align-self:start}.temperature{font-size:clamp(15px,7cqi,22px);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;justify-self:end;line-height:1.35}.arrow{color:#94a3b8;--mdc-icon-size:15px;align-self:start;margin-top:3px}.name{font-size:clamp(13px,1.5vw,17px);font-weight:650;line-height:1.25;min-width:0;overflow-wrap:anywhere}.detail{font-size:12px;color:#b4c3d6;line-height:1.3;min-height:16px;display:flex;align-items:center;gap:4px;width:100%;overflow-wrap:anywhere}.detail span{min-width:0;overflow-wrap:anywhere}.detail.on{color:var(--accent)}.detail.control{cursor:pointer}.detail.control:hover{text-decoration:underline}.detail ha-icon{--mdc-icon-size:13px;flex-shrink:0}.message{font-size:10px;color:#facc75;overflow-wrap:anywhere}.message:empty{display:none}
+ @container(max-width:235px){ha-card{padding:10px}.top{grid-template-columns:29px minmax(0,1fr) 14px;gap:3px}.icon{--mdc-icon-size:28px}.temperature{font-size:15px}.name{font-size:14px}.detail{font-size:11px}}
+ @container(max-width:175px){.top{grid-template-columns:28px minmax(0,1fr) 12px}.temperature{font-size:14px;grid-row:2;grid-column:1/-1;justify-self:start;white-space:normal;overflow-wrap:anywhere}.arrow{grid-column:3;grid-row:1}ha-card{padding:8px}.name{font-size:13px}.nav,.detail{min-height:28px}}
  </style><ha-card id="card"><button class="nav" id="nav"><span class="top"><ha-icon class="icon" id="icon"></ha-icon><span class="temperature" id="temperature"></span><ha-icon class="arrow" id="arrow" icon="mdi:arrow-top-right"></ha-icon></span><span class="name" id="name"></span></button><button class="detail" id="detail"><span id="detailText"></span><ha-icon id="controlIcon" icon="mdi:lightbulb-outline" hidden></ha-icon></button><div class="message" id="message" role="status"></div></ha-card><section id="controls" hidden></section>`;
  this.$=id=>this.shadowRoot.getElementById(id);this.$('nav').onclick=()=>this.navigate();this.$('detail').onclick=()=>this.canToggle()?this.toggle():this.navigate();}
  static getStubConfig(){return {profile:'custom'};}
@@ -2318,7 +2322,7 @@ class ARGlassRoom extends HTMLElement {
   panel.hidden=!this.expanded;
   if(!this.expanded)return;
   const ids=[...new Set([...(this.c.controls||[]),this.c.climate_entity,this.c.light_entity].filter(Boolean))];
-  const key=JSON.stringify(ids);
+  const key=JSON.stringify([ids,this.c.temperature_entity]);
   if(key!==this.controlsKey){
    this.controlsKey=key;panel.replaceChildren();
    this.childrenCards=[];
@@ -2350,7 +2354,7 @@ class ARGlassRoom extends HTMLElement {
  navigate(){const p=this.ids().path;if(!pathOK(p)){this.expanded=!this.expanded;this.update();this.syncControls();return;}history.pushState(null,'',p);window.dispatchEvent(new CustomEvent('location-changed',{detail:{replace:false}}));}
  canToggle(){if(!this.c||!this.c.light_control||this.c.hide_light)return false;const l=this.entity(this.ids().light);return known(l)&&['on','off'].includes(l.state);}
  async toggle(){if(!this.canToggle()||this.busy)return;const id=this.ids().light,e=this.entity(id);this.busy=true;this.$('message').textContent='';this.update();try{await this.h.callService('light',e.state==='on'?'turn_off':'turn_on',{entity_id:id});}catch{this.$('message').textContent=this.t('Comando luce non riuscito.','Light command failed.');}finally{this.busy=false;this.update();}}
- update(){if(!this.c||!this.$)return;const c=this.c,r=rooms[c.profile],ids=this.ids(),t=this.entity(ids.temp),l=this.entity(ids.light),card=this.$('card'),detail=this.$('detail');const accent=c.accent||r[6],surface=c.surface||r[7];card.style.setProperty('--accent',accent);card.style.setProperty('--surface',surface+({soft:'75',classic:'a8',strong:'dc'}[c.glass]||'a8'));card.style.setProperty('--ar-glass-blur',({soft:4,classic:8,strong:16}[c.glass]||8)+'px');const displayName=c.name||this.t(r[0],enNames[c.profile]);const on=known(l)&&l.state==='on';card.classList.toggle('lit',on&&!c.hide_light);this.$('name').textContent=displayName;this.$('icon').setAttribute('icon',c.icon||r[1]);this.$('nav').disabled=false;this.$('nav').setAttribute('aria-label',this.t('Apri ','Open ')+displayName);this.$('arrow').hidden=false;this.$('arrow').setAttribute('icon',pathOK(ids.path)?'mdi:arrow-top-right':this.expanded?'mdi:chevron-up':'mdi:chevron-down');this.$('temperature').hidden=!ids.temp;this.$('temperature').textContent=known(t)&&number(t.state)&&t.attributes?.unit_of_measurement==='°C'?fmt(t.state,this.h)+' °C':'— °C';const humidity=this.entity(c.humidity_entity);const label=(known(humidity)&&number(humidity.state)?fmt(humidity.state,this.h)+'% · ':'')+(c.detail||(c.profile==='camera'&&ids.light?this.t('Luce','Light'):this.t(r[8],r[8]==='Luce'?'Light':'Open room')));const show=!!ids.light&&!c.hide_light;this.$('detailText').textContent=label+(show?(known(l)&&['on','off'].includes(l.state)?' · '+l.state.toUpperCase():this.t(' · Stato n.d.',' · State unavailable')):'');const control=this.canToggle();detail.disabled=control?!!this.busy:false;detail.classList.toggle('on',show&&on);detail.classList.toggle('control',control);this.$('controlIcon').hidden=!control;this.$('controlIcon').setAttribute('icon',on?'mdi:lightbulb-on':'mdi:lightbulb-outline');detail.setAttribute('aria-label',control?(on?this.t('Spegni ','Turn off '):this.t('Accendi ','Turn on '))+label:this.t('Apri ','Open ')+displayName);}
+ update(){if(!this.c||!this.$)return;const c=this.c,r=rooms[c.profile],ids=this.ids(),t=this.entity(ids.temp),l=this.entity(ids.light),card=this.$('card'),detail=this.$('detail');const accent=c.accent||r[6],surface=c.surface||r[7];card.style.setProperty('--accent',accent);card.style.setProperty('--surface',surface+({soft:'75',classic:'a8',strong:'dc'}[c.glass]||'a8'));card.style.setProperty('--ar-glass-blur',({soft:4,classic:8,strong:16}[c.glass]||8)+'px');const displayName=c.name||this.t(r[0],enNames[c.profile]);const on=known(l)&&l.state==='on';card.classList.toggle('lit',on&&!c.hide_light);this.$('name').textContent=displayName;this.$('icon').setAttribute('icon',c.icon||r[1]);this.$('nav').disabled=false;this.$('nav').setAttribute('aria-label',this.t('Apri ','Open ')+displayName);this.$('arrow').hidden=false;this.$('arrow').setAttribute('icon',pathOK(ids.path)?'mdi:arrow-top-right':this.expanded?'mdi:chevron-up':'mdi:chevron-down');this.$('temperature').hidden=!ids.temp;this.$('temperature').textContent=known(t)&&number(t.state)&&['°C','°F'].includes(t.attributes?.unit_of_measurement)?fmt(t.state,this.h)+' '+t.attributes.unit_of_measurement:'—';const humidity=this.entity(c.humidity_entity);const label=(known(humidity)&&number(humidity.state)?fmt(humidity.state,this.h)+'% · ':'')+(c.detail||(c.profile==='camera'&&ids.light?this.t('Luce','Light'):this.t(r[8],r[8]==='Luce'?'Light':'Open room')));const show=!!ids.light&&!c.hide_light;this.$('detailText').textContent=label+(show?(known(l)&&['on','off'].includes(l.state)?' · '+l.state.toUpperCase():this.t(' · Stato n.d.',' · State unavailable')):'');const control=this.canToggle();detail.disabled=control?!!this.busy:false;detail.classList.toggle('on',show&&on);detail.classList.toggle('control',control);this.$('controlIcon').hidden=!control;this.$('controlIcon').setAttribute('icon',on?'mdi:lightbulb-on':'mdi:lightbulb-outline');detail.setAttribute('aria-label',control?(on?this.t('Spegni ','Turn off '):this.t('Accendi ','Turn on '))+label:this.t('Apri ','Open ')+displayName);}
 }
 if(!customElements.get(TAG))customElements.define(TAG,ARGlassRoom);
 window.customCards=window.customCards||[];if(!window.customCards.some(c=>c.type===TAG))window.customCards.push({type:TAG,get name(){return "AR Glass Dashboard · "+tr(null,"Stanze");},get description(){return tr(null,"Classic Glass: stanza con dispositivi selezionabili.");},preview:false});
@@ -2365,28 +2369,32 @@ const motions=[];
 const tampers=[];
 const defaults={name:'',ring:'',blink:'',ring_camera:'',blink_camera:'',doors,motions,tampers,show_tamper:true,blink_snapshot:false};
 const titles={disarmed:'Disattivato',armed_home:'In casa',armed_away:'Fuori casa',armed_night:'Notte',armed_vacation:'Vacanza',armed_custom_bypass:'Personalizzato',arming:'Attivazione in corso',disarming:'Disattivazione in corso',pending:'In attesa',triggered:'ALLARME ATTIVO',unavailable:'Non disponibile',unknown:'Stato sconosciuto'};
-const ok=e=>e&&!['unknown','unavailable'].includes(e.state);
+const ok=e=>e&&!['unknown','unavailable',''].includes(e.state);
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
 const icon=(name)=>{const n=el('ha-icon');n.setAttribute('icon',name);return n;};
 const btn=(label,ic,fn,disabled=false)=>{const b=el('button','action');b.type='button';b.append(icon(ic),el('span','',label));b.disabled=!!disabled;b.addEventListener('click',fn);return b;};
 const more=(host,id)=>host.dispatchEvent(new CustomEvent('hass-more-info',{detail:{entityId:id},bubbles:true,composed:true}));
 const safeList=(a,fallback)=>Array.isArray(a)?[...new Set(a.filter(x=>typeof x==='string'&&x.startsWith('binary_sensor.')))]:[...fallback];
-const cfg=c=>({...defaults,...c,doors:safeList(c.doors,doors),motions:safeList(c.motions,motions),tampers:safeList(c.tampers,tampers)});
+const cfg=c=>({...defaults,...c,ring:/^alarm_control_panel\.[a-z0-9_]+$/.test(c.ring||'')?c.ring:'',blink:/^alarm_control_panel\.[a-z0-9_]+$/.test(c.blink||'')?c.blink:'',ring_camera:/^camera\.[a-z0-9_]+$/.test(c.ring_camera||'')?c.ring_camera:'',blink_camera:/^camera\.[a-z0-9_]+$/.test(c.blink_camera||'')?c.blink_camera:'',doors:safeList(c.doors,doors),motions:safeList(c.motions,motions),tampers:safeList(c.tampers,tampers)});
 const style=`:host{display:block;min-width:0}ha-card{box-sizing:border-box;width:100%;height:auto;min-width:0;padding:16px;border:1px solid #dbeafe30;border-radius:22px;background:linear-gradient(145deg,#293e55,#17283c 85%);color:#f1f5f9;box-shadow:0 6px 20px #0003;backdrop-filter:blur(8px);overflow:hidden}*{box-sizing:border-box}.head,.line,.status{display:flex;align-items:center;gap:10px;min-width:0}.head{margin-bottom:14px}.head ha-icon{--mdc-icon-size:30px;color:#6ee7b7}.title{font-size:19px;font-weight:650;overflow-wrap:anywhere}.sub{color:#b4c3d6;font-size:12px}.panel{padding:12px;background:#ffffff09;border:1px solid #ffffff20;border-radius:16px;margin-top:10px;min-width:0}.status{justify-content:space-between;flex-wrap:wrap;margin:8px 0 12px}.state{font-size:18px;font-weight:650}.actions{display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:7px}.action{font:inherit;font-size:12px;line-height:1.2;color:#f1f5f9;background:#ffffff0b;border:1px solid #ffffff24;border-radius:12px;min-width:0;width:100%;height:68px;padding:5px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;cursor:pointer;text-align:center;overflow-wrap:anywhere}.action ha-icon{--mdc-icon-size:23px;color:#7dd3fc}.action:disabled{opacity:.42;cursor:default}.action.active{border-color:#6ee7b7;background:#6ee7b71a}.action:focus-visible,.line:focus-visible{outline:2px solid #7dd3fc;outline-offset:2px}.section{font-size:14px;font-weight:650;margin-bottom:8px}.line{width:100%;text-align:left;background:none;color:inherit;border:0;border-bottom:1px solid #ffffff12;padding:9px 0;font:inherit;cursor:pointer}.line:last-child{border-bottom:0}.line ha-icon{--mdc-icon-size:20px;flex-shrink:0}.label{flex:1;min-width:0;font-size:13px;overflow-wrap:anywhere}.value{font-size:12px;text-align:right;max-width:45%;overflow-wrap:anywhere}.green{color:#6ee7b7}.amber{color:#facc75}.red{color:#f87171}.muted{color:#a7b6c8}.camera{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:8px}.camera .panel{margin:0}.photo{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#101b2b;border-radius:10px;margin:9px 0}.notice{font-size:12px;color:#facc75;white-space:normal;margin-top:8px;overflow-wrap:anywhere}.camera .action{height:56px;margin-top:8px}.name{font-size:14px;font-weight:600;overflow-wrap:anywhere}@container (max-width:260px){.actions{grid-template-columns:1fr}}`;
 class Security extends HTMLElement {
  static getConfigElement(){return document.createElement(EDITOR);}
  static getStubConfig(){return {type:'custom:'+TAG,...defaults};}
  constructor(){super();this.attachShadow({mode:'open'});this._busy=new Set();this._msg='';}
- setConfig(c){this._c=cfg(c||{});this.render();}
- set hass(h){this._h=h;;globalThis.ARGlassI18n.sync(this);this.render();}
+ setConfig(c){this._c=cfg(c||{});this._renderRefs=null;this.render();}
+ set hass(h){this._h=h;globalThis.ARGlassI18n.sync(this);if(!this._c)return;const c=this._c,ids=[c.ring,c.blink,c.ring_camera,c.blink_camera,...c.doors,...c.motions,...c.tampers];const refs=[this._arLocale,!!h?.services?.blink?.trigger_camera,...ids.map(id=>h?.states?.[id])];if(!this._renderRefs||refs.some((x,n)=>x!==this._renderRefs[n])||refs.length!==this._renderRefs.length){this._renderRefs=refs;this.render();}}
  getCardSize(){return 15;}
  getGridOptions(){return {columns:12,min_columns:6,rows:'auto',min_rows:3};}
  connectedCallback(){this.render();}
  _entity(id){return this._h?.states?.[id];}
- async service(domain,service,id,data={}){if(this._busy.has(id))return;this._busy.add(id);this._msg='';this.render();try{await this._h.callService(domain,service,{entity_id:id,...data});this._msg=domain==='blink'?tr(this,"Richiesta foto inviata; la nuova immagine può richiedere tempo."):tr(this,"Comando inviato; attendere lo stato confermato.");}catch(err){this._msg=tr(this,"Comando non riuscito: ")+(err?.message||'errore');}finally{this._busy.delete(id);this.render();}}
+ async service(domain,service,id){if(this._busy.has(id)||!this._h?.callService||!ok(this._entity(id)))return;
+ const e=this._entity(id),c=this._c;
+ if(domain==='alarm_control_panel'){const mode={alarm_arm_home:[1,'armed_home'],alarm_arm_away:[2,'armed_away']}[service];if(!mode||![c.ring,c.blink].includes(id)||!/^alarm_control_panel\.[a-z0-9_]+$/.test(id)||!(Number(e.attributes?.supported_features)&mode[0])||[mode[1],'arming','disarming','pending','triggered'].includes(e.state))return;if(e.attributes?.code_arm_required!==false){more(this,id);return;}if(!window.confirm(tr(this,'Confermi l’attivazione dell’allarme?')))return;}
+ else if(domain!=='blink'||service!=='trigger_camera'||id!==c.blink_camera||!c.blink_snapshot||!this._h.services?.blink?.trigger_camera)return;
+ this._busy.add(id);this._msg='';this.render();try{await this._h.callService(domain,service,{entity_id:id});this._msg=domain==='blink'?tr(this,"Richiesta foto inviata; la nuova immagine può richiedere tempo."):tr(this,"Comando inviato; attendere lo stato confermato.");}catch(err){this._msg=tr(this,"Comando non riuscito: ")+(err?.message||'errore');}finally{this._busy.delete(id);this.render();}}
  alarm(id,name,isBlink){const p=el('div','panel');const e=this._entity(id);const h=el('div','head');h.append(icon('mdi:shield-home-outline'),el('div','name',name));p.append(h);const state=el('div','status');state.append(el('span','state '+(!ok(e)?'muted':e.state==='triggered'?'red':e.state==='disarmed'?'green':'amber'),titles[e?.state]?tr(this,titles[e.state]):e?.state||tr(this,"Entità assente")));p.append(state);const a=el('div','actions');const feats=Number(e?.attributes?.supported_features)||0;const modes=[];if(feats&1)modes.push([tr(this,"In casa"),'mdi:home','alarm_arm_home','armed_home']);if(feats&2)modes.push([tr(this,"Fuori casa"),'mdi:shield-lock-outline','alarm_arm_away','armed_away']);a.style.setProperty('--cols',String(modes.length+1));for(const [label,ic,svc,target] of modes){const b=btn(label,ic,()=>{if(!ok(this._entity(id)))return;const x=this._entity(id);if(x.attributes?.code_arm_required!==false){more(this,id);return;}this.service('alarm_control_panel',svc,id);},!ok(e)||this._busy.has(id)||e?.state===target||['arming','disarming','pending','triggered'].includes(e?.state));if(e?.state===target)b.classList.add('active');a.append(b);}const dis=btn(tr(this,"Disattiva"),'mdi:shield-off-outline',()=>more(this,id),!ok(e)||e?.state==='disarmed');if(e?.state==='disarmed')dis.classList.add('active');a.append(dis);p.append(a);const detail=btn(tr(this,"Pannello allarme"),'mdi:shield-key-outline',()=>more(this,id),!e);detail.style.height='43px';detail.style.marginTop='8px';p.append(detail);if(!isBlink)p.append(el('div','sub',tr(this,"Disattivazione tramite pannello nativo: il PIN resta gestito da Home Assistant.")));return p;}
  group(name,ids,kind){const p=el('div','panel');p.append(el('div','section',name));for(const id of ids){const e=this._entity(id);const on=e?.state==='on',off=e?.state==='off';const valid=on||off;const label=e?.attributes?.friendly_name||id;const text=!valid?tr(this,"Non disponibile"):kind==='door'?(on?tr(this,"Aperta"):tr(this,"Chiusa")):kind==='motion'?(on?tr(this,"Movimento"):tr(this,"Nessun movimento")):(on?tr(this,"Manomissione"):tr(this,"Regolare"));const color=!valid?'muted':on?(kind==='motion'?'amber':'red'):'green';const b=el('button','line');b.type='button';const i=icon(kind==='door'?(on?'mdi:door-open':'mdi:door-closed'):kind==='motion'?'mdi:motion-sensor':'mdi:shield-alert-outline');i.classList.add(color);b.append(i,el('span','label',label),el('span','value '+color,text));b.addEventListener('click',()=>more(this,id));p.append(b);}if(!ids.length)p.append(el('div','sub',tr(this,"Nessun sensore selezionato")));return p;}
- camera(id,name,blink){const p=el('div','panel');const e=this._entity(id);p.append(el('div','name',name),el('div','sub',!ok(e)?tr(this,"Non disponibile"):blink?tr(this,"Ultima fotografia"):tr(this,"Diretta tramite pannello nativo")));if(blink&&ok(e)){const path=e.attributes?.entity_picture;if(typeof path==='string'&&path.startsWith('/api/camera_proxy/')){if(!this._photo||this._photoPath!==path){this._photo=el('img','photo');this._photo.alt=tr(this,"Ultima fotografia disponibile");this._photo.src=path;this._photoPath=path;this._photo.addEventListener('error',()=>{this._photo.hidden=true;});}p.append(this._photo);}}p.append(btn(blink?tr(this,"Apri fotografia"):tr(this,"Apri telecamera"),blink?'mdi:camera':'mdi:video',()=>more(this,id),!e));if(blink&&this._c.blink_snapshot){p.append(btn(tr(this,"Scatta nuova foto"),'mdi:camera-refresh-outline',()=>{if(ok(this._entity(id)))this.service('blink','trigger_camera',id);},!ok(e)||this._busy.has(id)||!this._h?.services?.blink?.trigger_camera));}return p;}
+ camera(id,name,blink){const p=el('div','panel');const e=this._entity(id);p.append(el('div','name',name),el('div','sub',!ok(e)?tr(this,"Non disponibile"):blink?tr(this,"Ultima fotografia"):tr(this,"Diretta tramite pannello nativo")));if(blink&&ok(e)){const path=e.attributes?.entity_picture;if(typeof path==='string'&&path.startsWith('/api/camera_proxy/')){if(!this._photo||this._photoPath!==path){this._photo=el('img','photo');this._photo.alt=tr(this,"Ultima fotografia disponibile");this._photo.src=path;this._photoPath=path;const photo=this._photo;photo.addEventListener('error',()=>{photo.hidden=true;});}p.append(this._photo);}}p.append(btn(blink?tr(this,"Apri fotografia"):tr(this,"Apri telecamera"),blink?'mdi:camera':'mdi:video',()=>more(this,id),!e));if(blink&&this._c.blink_snapshot){p.append(btn(tr(this,"Scatta nuova foto"),'mdi:camera-refresh-outline',()=>{if(ok(this._entity(id)))this.service('blink','trigger_camera',id);},!ok(e)||this._busy.has(id)||!this._h?.services?.blink?.trigger_camera));}return p;}
  render(){if(!this._c||!this._h)return;const s=this.shadowRoot;const css=el('style');css.textContent=style;const card=el('ha-card');card.style.containerType='inline-size';const h=el('div','head');const label=el('div');label.append(el('div','title',this._c.name||tr(this,'Sicurezza casa')),el('div','sub','AR Glass Dashboard · '+tr(this,'Centro sicurezza')));h.append(icon('mdi:shield-home-outline'),label);card.append(h);for(const [id,n,b] of [[this._c.ring,tr(this,"Allarme principale"),false],[this._c.blink,tr(this,"Allarme secondario"),true]])if(id)card.append(this.alarm(id,n,b));card.append(this.group(tr(this,"Porte e finestre"),this._c.doors,'door'),this.group(tr(this,"Movimento"),this._c.motions,'motion'));if(this._c.show_tamper)card.append(this.group(tr(this,"Antimanomissione"),this._c.tampers,'tamper'));const cameras=el('div','camera');if(this._c.ring_camera)cameras.append(this.camera(this._c.ring_camera,tr(this,"Telecamera principale"),false));if(this._c.blink_camera)cameras.append(this.camera(this._c.blink_camera,tr(this,"Telecamera secondaria"),true));if(cameras.children.length){const p=el('div','panel');p.append(el('div','section',tr(this,"Telecamere")),cameras);card.append(p);}if(this._msg){const n=el('div','notice',this._msg);n.setAttribute('role','status');card.append(n);}s.replaceChildren(css,card);}
 }
 class Editor extends HTMLElement {
@@ -3824,8 +3832,8 @@ const tr=globalThis.ARGlassI18n.t;
       if(this.manage){this.renderManagedReview(main,summary,cfg);return;}
       const useCurrent=this.model.destination==='current';
       main.append(summary,create('p',useCurrent?this.t('La procedura guidata verrà sostituita dalle pagine della Smart Home in questa dashboard.'):this.t('Verrà creata una nuova dashboard.')));
-      const b=this.button(useCurrent?this.t('Completa configurazione'):this.t('Crea nuova dashboard'),()=>useCurrent?this.replaceWizard(cfg,b):this.createDashboard(cfg,b),true);b.disabled=!!this.busy||this.h?.user?.is_admin===false;
-      if(this.h?.user?.is_admin===false)main.append(create('p',this.t('Per creare la dashboard è necessario un utente amministratore.')));
+      const b=this.button(useCurrent?this.t('Completa configurazione'):this.t('Crea nuova dashboard'),()=>useCurrent?this.replaceWizard(cfg,b):this.createDashboard(cfg,b),true);b.disabled=!!this.busy||this.h?.user?.is_admin!==true;
+      if(this.h?.user?.is_admin!==true)main.append(create('p',this.t('Per creare la dashboard è necessario un utente amministratore.')));
       const tools=create('div');tools.className='actions';
       const json=JSON.stringify(cfg,null,2);
       const copy=this.button(this.t('Copia configurazione'),async()=>{try{await navigator.clipboard.writeText(json);this.status(this.t('Configurazione copiata. Incollala nell’editor grezzo della dashboard di destinazione.'));}catch{this.status(this.t('Seleziona e copia il testo nel campo sottostante.'));area.hidden=false;area.select();}});
@@ -3902,8 +3910,8 @@ const tr=globalThis.ARGlassI18n.t;
       finally{this.busy=false;button.disabled=false;}
     }
     async replaceWizard(config,button){
-      if(this.busy||!this.currentPath)return;
-      const path=this.currentPath;
+      if(this.busy||!this.currentPath||this.h?.user?.is_admin!==true)return;
+      const path=this.currentPath;if(location.pathname.split('/').filter(Boolean)[0]!==path)return;
       if(!window.confirm(this.t('Completare la configurazione e sostituire la card di configurazione guidata?')))return;
       this.busy=true;button.disabled=true;
       this.status(this.t('Salvataggio della dashboard…'));
@@ -3917,7 +3925,7 @@ const tr=globalThis.ARGlassI18n.t;
       finally{this.busy=false;button.disabled=false;}
     }
     async createDashboard(config,button){
-      if(this.busy)return;
+      if(this.busy||this.h?.user?.is_admin!==true)return;
       this.busy=true;button.disabled=true;const path=this.model.path,title=this.model.name.trim();
       this.status(this.t('Creazione della dashboard…'));
       try{
@@ -4269,6 +4277,8 @@ const tr=globalThis.ARGlassI18n.t;
     }[c])
   );
 
+  // Only HA-hosted map images. Do not fetch arbitrary URLs or follow redirects.
+  const localMap=raw=>{try{if(typeof raw!=='string'||!raw)return '';const u=new URL(raw,location.origin);return u.origin===location.origin&&!u.username&&!u.password&&/^\/(?:api\/(?:image_proxy|camera_proxy)|local)\//.test(u.pathname)?u.pathname+u.search:'';}catch{return '';}};
   class ARGlassVacuum extends HTMLElement {
 
     constructor() {
@@ -4279,7 +4289,17 @@ const tr=globalThis.ARGlassI18n.t;
       this.expanded = false;
       this.busy = false;
       this.message = '';
+      this.zoneGeneration=0;
     }
+
+    resetZone(){
+      this.zoneGeneration++;this.zoneAbort?.abort();this.zoneAbort=null;
+      if(this.zoneMap?.url)URL.revokeObjectURL(this.zoneMap.url);
+      this.zoneMap=null;this.zoneRect=null;this.zoneDragging=false;this.zoneLoading=false;this.zoneChecking=false;
+    }
+
+    connectedCallback(){this.render();}
+    disconnectedCallback(){this.resetZone();this.signature=null;}
 
     static getStubConfig() {
       return {...defaults};
@@ -4331,6 +4351,7 @@ const tr=globalThis.ARGlassI18n.t;
     }
 
     setConfig(config) {
+      this.resetZone();
       this.c = {...config};
       if (!this.c.ecovacs_zones) this.area = "auto";
       this.selected.clear();
@@ -4380,7 +4401,22 @@ const tr=globalThis.ARGlassI18n.t;
     }
 
     async service(domain, action, data) {
-      if (this.busy) return;
+      if (this.busy||!this.h?.callService||!this.c) return;
+      const id=data?.entity_id,e=this.h.states?.[id],robot=this.state('entity');
+      if(typeof id!=='string'||!id.startsWith(domain+'.')||!e||['unavailable','unknown'].includes(e.state))return;
+      if(!robot||!/^vacuum\.[a-z0-9_]+$/.test(this.c.entity||'')||['unknown','unavailable'].includes(robot.state))return;
+      if(domain==='vacuum'){
+        const flags={start:8192,pause:4,stop:8,return_to_base:16,set_fan_speed:32,send_command:256};
+        if(id!==this.c.entity||!Object.hasOwn(flags,action)||!(Number(e.attributes?.supported_features)&flags[action]))return;
+        if(action==='set_fan_speed'&&!e.attributes?.fan_speed_list?.includes(data.fan_speed))return;
+        if(action==='send_command'&&(!this.c.ecovacs_zones||!['custom_area','spot_area'].includes(data.command)))return;
+      }else if(domain==='select'){
+        if(action!=='select_option'||![this.c.water,this.c.work_mode].includes(id)||!e.attributes?.options?.includes(data.option))return;
+      }else if(domain==='number'){
+        if(action!=='set_value'||![this.c.clean_count,this.c.mop_interval].includes(id)||!Number.isFinite(data.value)||data.value<Number(e.attributes?.min)||data.value>Number(e.attributes?.max))return;
+      }else if(domain==='switch'){
+        if(!['turn_on','turn_off'].includes(action)||![this.c.advanced,this.c.preference].includes(id)||!['on','off'].includes(e.state))return;
+      }else return;
       this.busy = true;
       this.message = '';
       this.render();
@@ -4407,20 +4443,23 @@ const tr=globalThis.ARGlassI18n.t;
 
     /* AR_VACUUM_120 */
 
-    async readZoneMap() {
+    async readZoneMap(signal) {
       const m = this.state('map');
-      const url = m?.attributes?.entity_picture;
+      const url = localMap(m?.attributes?.entity_picture);
 
       if (!url) throw new Error(tr(this,"Mappa non disponibile"));
 
       const response = await fetch(url, {
-        cache: 'no-store'
+        cache: 'no-store',credentials:'same-origin',redirect:'error',signal
       });
 
       if (!response.ok)
         throw new Error(tr(this,"Mappa HTTP ") + response.status);
 
+      const limit=8*1024*1024;
+      if(Number(response.headers?.get('content-length'))>limit)throw new Error(tr(this,"Mappa troppo grande"));
       const text = await response.text();
+      if(text.length>limit)throw new Error(tr(this,"Mappa troppo grande"));
 
       const svg = new DOMParser()
         .parseFromString(text, 'image/svg+xml')
@@ -4447,13 +4486,15 @@ const tr=globalThis.ARGlassI18n.t;
     async loadZone() {
       if (this.zoneLoading) return;
 
+      const generation=++this.zoneGeneration;this.zoneAbort?.abort();const controller=this.zoneAbort=new AbortController();
       this.zoneLoading = true;
       this.zoneRect = null;
       this.message = '';
       this.render();
 
       try {
-        const map = await this.readZoneMap();
+        const map = await this.readZoneMap(controller.signal);
+        if(generation!==this.zoneGeneration)return;
 
         if (this.zoneMap?.url)
           URL.revokeObjectURL(this.zoneMap.url);
@@ -4467,11 +4508,12 @@ const tr=globalThis.ARGlassI18n.t;
         this.zoneMap = map;
 
       } catch(e) {
+        if(generation!==this.zoneGeneration)return;
+        if(this.zoneMap?.url)URL.revokeObjectURL(this.zoneMap.url);
         this.zoneMap = null;
         this.message = e.message;
       } finally {
-        this.zoneLoading = false;
-        this.render();
+        if(generation===this.zoneGeneration){this.zoneAbort=null;this.zoneLoading = false;this.render();}
       }
     }
 
@@ -4672,11 +4714,13 @@ const tr=globalThis.ARGlassI18n.t;
       if (!coordinates || this.busy ||
           this.zoneChecking || !this.zoneMap) return;
 
+      const generation=++this.zoneGeneration;this.zoneAbort?.abort();const controller=this.zoneAbort=new AbortController(),zone=this.zoneMap,config=this.c;
       this.zoneChecking = true;
       this.render();
 
       try {
-        const latest = await this.readZoneMap();
+        const latest = await this.readZoneMap(controller.signal);
+        if(generation!==this.zoneGeneration||this.c!==config||this.zoneMap!==zone||JSON.stringify(coordinates)!==JSON.stringify(this.zoneCoordinates()))return;
 
         if (latest.name !== this.zoneMap.name ||
             JSON.stringify(latest.box) !==
@@ -4711,10 +4755,9 @@ const tr=globalThis.ARGlassI18n.t;
         });
 
       } catch(e) {
-        this.message = e.message;
+        if(generation===this.zoneGeneration)this.message = e.message;
       } finally {
-        this.zoneChecking = false;
-        this.render();
+        if(generation===this.zoneGeneration){this.zoneAbort=null;this.zoneChecking = false;this.render();}
       }
     }
 
@@ -4870,8 +4913,7 @@ const tr=globalThis.ARGlassI18n.t;
         `;
       };
 
-      const map = this.state('map')
-        ?.attributes?.entity_picture;
+      const map = localMap(this.state('map')?.attributes?.entity_picture);
 
       const stat = (key,title,unit='') => `
         <div class="stat">

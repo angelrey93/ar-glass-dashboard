@@ -121,6 +121,13 @@ const path=require('node:path');
       assert(layout.scroll<=layout.client+2,selector+' horizontal overflow at '+width+': '+JSON.stringify(layout));
     }
   }
+  // Room icon and temperature remain legible on a narrow phone card and scale up on tablet.
+  const narrow=page.locator('#narrow-room');
+  assert.equal(await narrow.locator('#icon').evaluate(e=>getComputedStyle(e).getPropertyValue('--mdc-icon-size').trim()),'28px');
+  assert.equal(await narrow.locator('#temperature').evaluate(e=>getComputedStyle(e).fontSize),'14px');
+  await narrow.evaluate(e=>{e.style.width='310px';});
+  assert.equal(await narrow.locator('#icon').evaluate(e=>getComputedStyle(e).getPropertyValue('--mdc-icon-size').trim()),'34px');
+  assert.equal(await narrow.locator('#temperature').evaluate(e=>parseFloat(getComputedStyle(e).fontSize))>=19,true);
   assert.deepEqual(errors,[]);
   console.log('PASS',locale);
   await page.close();

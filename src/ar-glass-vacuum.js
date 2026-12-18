@@ -51,6 +51,8 @@ const tr=globalThis.ARGlassI18n.t;
     }[c])
   );
 
+  // Only HA-hosted map images. Do not fetch arbitrary URLs or follow redirects.
+  const localMap=raw=>{try{if(typeof raw!=='string'||!raw)return '';const u=new URL(raw,location.origin);return u.origin===location.origin&&!u.username&&!u.password&&/^\/(?:api\/(?:image_proxy|camera_proxy)|local)\//.test(u.pathname)?u.pathname+u.search:'';}catch{return '';}};
   class ARGlassVacuum extends HTMLElement {
 
     constructor() {
@@ -61,7 +63,17 @@ const tr=globalThis.ARGlassI18n.t;
       this.expanded = false;
       this.busy = false;
       this.message = '';
+      this.zoneGeneration=0;
     }
+
+    resetZone(){
+      this.zoneGeneration++;this.zoneAbort?.abort();this.zoneAbort=null;
+      if(this.zoneMap?.url)URL.revokeObjectURL(this.zoneMap.url);
+      this.zoneMap=null;this.zoneRect=null;this.zoneDragging=false;this.zoneLoading=false;this.zoneChecking=false;
+    }
+
+    connectedCallback(){this.render();}
+    disconnectedCallback(){this.resetZone();this.signature=null;}
 
     static getStubConfig() {
       return {...defaults};
@@ -113,6 +125,7 @@ const tr=globalThis.ARGlassI18n.t;
     }
 
     setConfig(config) {
+      this.resetZone();
       this.c = {...config};
       if (!this.c.ecovacs_zones) this.area = "auto";
       this.selected.clear();
@@ -162,7 +175,22 @@ const tr=globalThis.ARGlassI18n.t;
     }
 
     async service(domain, action, data) {
-      if (this.busy) return;
+      if (this.busy||!this.h?.callService||!this.c) return;
+      const id=data?.entity_id,e=this.h.states?.[id],robot=this.state('entity');
+      if(typeof id!=='string'||!id.startsWith(domain+'.')||!e||['unavailable','unknown'].includes(e.state))return;
+      if(!robot||!/^vacuum\.[a-z0-9_]+$/.test(this.c.entity||'')||['unknown','unavailable'].includes(robot.state))return;
+      if(domain==='vacuum'){
+        const flags={start:8192,pause:4,stop:8,return_to_base:16,set_fan_speed:32,send_command:256};
+        if(id!==this.c.entity||!Object.hasOwn(flags,action)||!(Number(e.attributes?.supported_features)&flags[action]))return;
+        if(action==='set_fan_speed'&&!e.attributes?.fan_speed_list?.includes(data.fan_speed))return;
+        if(action==='send_command'&&(!this.c.ecovacs_zones||!['custom_area','spot_area'].includes(data.command)))return;
+      }else if(domain==='select'){
+        if(action!=='select_option'||![this.c.water,this.c.work_mode].includes(id)||!e.attributes?.options?.includes(data.option))return;
+      }else if(domain==='number'){
+        if(action!=='set_value'||![this.c.clean_count,this.c.mop_interval].includes(id)||!Number.isFinite(data.value)||data.value<Number(e.attributes?.min)||data.value>Number(e.attributes?.max))return;
+      }else if(domain==='switch'){
+        if(!['turn_on','turn_off'].includes(action)||![this.c.advanced,this.c.preference].includes(id)||!['on','off'].includes(e.state))return;
+      }else return;
       this.busy = true;
       this.message = '';
       this.render();
@@ -189,20 +217,23 @@ const tr=globalThis.ARGlassI18n.t;
 
     /* AR_VACUUM_120 */
 
-    async readZoneMap() {
+    async readZoneMap(signal) {
       const m = this.state('map');
-      const url = m?.attributes?.entity_picture;
+      const url = localMap(m?.attributes?.entity_picture);
 
       if (!url) throw new Error(tr(this,"Mappa non disponibile"));
 
       const response = await fetch(url, {
-        cache: 'no-store'
+        cache: 'no-store',credentials:'same-origin',redirect:'error',signal
       });
 
       if (!response.ok)
         throw new Error(tr(this,"Mappa HTTP ") + response.status);
 
+      const limit=8*1024*1024;
+      if(Number(response.headers?.get('content-length'))>limit)throw new Error(tr(this,"Mappa troppo grande"));
       const text = await response.text();
+      if(text.length>limit)throw new Error(tr(this,"Mappa troppo grande"));
 
       const svg = new DOMParser()
         .parseFromString(text, 'image/svg+xml')
@@ -229,13 +260,15 @@ const tr=globalThis.ARGlassI18n.t;
     async loadZone() {
       if (this.zoneLoading) return;
 
+      const generation=++this.zoneGeneration;this.zoneAbort?.abort();const controller=this.zoneAbort=new AbortController();
       this.zoneLoading = true;
       this.zoneRect = null;
       this.message = '';
       this.render();
 
       try {
-        const map = await this.readZoneMap();
+        const map = await this.readZoneMap(controller.signal);
+        if(generation!==this.zoneGeneration)return;
 
         if (this.zoneMap?.url)
           URL.revokeObjectURL(this.zoneMap.url);
@@ -249,11 +282,12 @@ const tr=globalThis.ARGlassI18n.t;
         this.zoneMap = map;
 
       } catch(e) {
+        if(generation!==this.zoneGeneration)return;
+        if(this.zoneMap?.url)URL.revokeObjectURL(this.zoneMap.url);
         this.zoneMap = null;
         this.message = e.message;
       } finally {
-        this.zoneLoading = false;
-        this.render();
+        if(generation===this.zoneGeneration){this.zoneAbort=null;this.zoneLoading = false;this.render();}
       }
     }
 
@@ -454,11 +488,13 @@ const tr=globalThis.ARGlassI18n.t;
       if (!coordinates || this.busy ||
           this.zoneChecking || !this.zoneMap) return;
 
+      const generation=++this.zoneGeneration;this.zoneAbort?.abort();const controller=this.zoneAbort=new AbortController(),zone=this.zoneMap,config=this.c;
       this.zoneChecking = true;
       this.render();
 
       try {
-        const latest = await this.readZoneMap();
+        const latest = await this.readZoneMap(controller.signal);
+        if(generation!==this.zoneGeneration||this.c!==config||this.zoneMap!==zone||JSON.stringify(coordinates)!==JSON.stringify(this.zoneCoordinates()))return;
 
         if (latest.name !== this.zoneMap.name ||
             JSON.stringify(latest.box) !==
@@ -493,10 +529,9 @@ const tr=globalThis.ARGlassI18n.t;
         });
 
       } catch(e) {
-        this.message = e.message;
+        if(generation===this.zoneGeneration)this.message = e.message;
       } finally {
-        this.zoneChecking = false;
-        this.render();
+        if(generation===this.zoneGeneration){this.zoneAbort=null;this.zoneChecking = false;this.render();}
       }
     }
 
@@ -652,8 +687,7 @@ const tr=globalThis.ARGlassI18n.t;
         `;
       };
 
-      const map = this.state('map')
-        ?.attributes?.entity_picture;
+      const map = localMap(this.state('map')?.attributes?.entity_picture);
 
       const stat = (key,title,unit='') => `
         <div class="stat">

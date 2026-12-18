@@ -58,13 +58,14 @@ const tr=globalThis.ARGlassI18n.t;
       this.$('ha-card').onclick=()=>this.activate();
       this.$('ha-card').onkeydown=e=>{if(e.target===this.$('ha-card')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();this.activate();}};
     }
-    setConfig(c){this.c=c;this.linkedId=undefined;this.linkReadAt=0;this.render();this.refreshLinked();}
+    setConfig(c){this.c=c;this.linkedId=undefined;this.linkReadAt=0;this.render();this.refreshLinked();if(this.isConnected)this.scheduleRefresh();}
     set hass(h){this.h=h;globalThis.ARGlassI18n.sync(this);this.render();this.refreshLinked();}
-    connectedCallback(){this.timer=setInterval(()=>{this.render();this.refreshLinked();},15000);this.refreshLinked();}
-    disconnectedCallback(){clearInterval(this.timer);}
+    scheduleRefresh(){if(this.timer)clearInterval(this.timer);this.timer=null;if(this.c?.mode==='header'||airLink(this.c))this.timer=setInterval(()=>{if(this.c?.mode==='header')this.render();this.refreshLinked();},15000);}
+    connectedCallback(){this.scheduleRefresh();this.refreshLinked();}
+    disconnectedCallback(){if(this.timer)clearInterval(this.timer);this.timer=null;}
     refreshLinked(){const link=airLink(this.c),h=this.h;if(!link||!h?.callWS||this.linkPending||Date.now()-(this.linkReadAt||0)<10000)return;
       this.linkReadAt=Date.now();const config=this.c;this.linkPending=true;
-      return readDashboard(h,link.root).then(data=>{if(this.c!==config)return;const card=findAirCard(data?.views?.find(v=>v.path===link.view));this.linkedId=card?(card[link.field]||''):undefined;this.render();}).catch(()=>{}).finally(()=>{this.linkPending=false;});
+      return readDashboard(h,link.root).then(data=>{if(this.c!==config||this.isConnected===false)return;const card=findAirCard(data?.views?.find(v=>v.path===link.view));this.linkedId=card?(card[link.field]||''):undefined;this.render();}).catch(()=>{}).finally(()=>{this.linkPending=false;});
     }
     effectiveEntity(){const c=this.c,states=this.h?.states||{};if(c.mode==='header'){if(typeof c.entity==='string'&&c.entity.startsWith('weather.'))return c.entity;if(c.weather_auto===false)return '';const ids=Object.keys(states).filter(id=>id.startsWith('weather.'));return ids.length===1?ids[0]:'';}
       if(airLink(c)&&this.linkedId!==undefined)return this.linkedId;return c.entity;

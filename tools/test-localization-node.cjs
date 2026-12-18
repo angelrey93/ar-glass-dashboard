@@ -325,9 +325,39 @@ const gather=e=>[e.textContent,...e.children.flatMap(gather)].join(' ');
   assert(!JSON.stringify(audit.counts).includes('Private house'));assert(!JSON.stringify(audit.counts).includes('light.'));
   let reads=0;mgr.hass={...mgr.h,states:auditStates,callWS:async req=>{assert.equal(req.type,'lovelace/config');assert.equal(req.url_path,path);reads++;return auditCfg;}};
   mgr.step=0;await mgr.runDiagnostics();assert.equal(reads,1);assert.equal(mgr.diagnosticResult.counts.missing,1);assert.equal(saves.length,1);assert(gather(mgr.element('main')).includes(mgr.t('Copia riepilogo anonimo')));
+  // Safety regression: the Security center must match Home confirmation and native PIN rules.
+  const sec=new (tags.get('ar-glass-universal-security'))(),secCalls=[],secEvents=[];
+  sec.render=()=>{};sec.dispatchEvent=ev=>secEvents.push(ev);
+  const secId='alarm_control_panel.test',secState={state:'disarmed',attributes:{supported_features:3,code_arm_required:false}};
+  sec.setConfig({ring:secId,blink:'switch.bad',blink_camera:'camera.test',blink_snapshot:true});
+  sec.hass={locale:{language:locale},states:{[secId]:secState,'camera.test':{state:'idle'},'alarm_control_panel.other':secState},services:{blink:{trigger_camera:{}}},callService:async(...a)=>secCalls.push(a)};
+  ctx.window.confirm=()=>false;await sec.service('alarm_control_panel','alarm_arm_home',secId);assert.equal(secCalls.length,0);
+  ctx.window.confirm=()=>true;await sec.service('alarm_control_panel','alarm_arm_home',secId);assert.equal(secCalls.length,1);
+  await sec.service('alarm_control_panel','alarm_disarm',secId);await sec.service('alarm_control_panel','alarm_arm_home','alarm_control_panel.other');assert.equal(secCalls.length,1);
+  secState.attributes.code_arm_required=true;await sec.service('alarm_control_panel','alarm_arm_away',secId);assert.equal(secEvents.length,1);assert.equal(secCalls.length,1);
+  assert.equal(sec._c.blink,'');
+  // No dashboard writes without an affirmative admin flag.
+  const noAdmin=new Setup();noAdmin.h={user:{is_admin:false},callWS:async()=>{throw Error('unauthorized write');}};noAdmin.currentPath='ar-test';
+  await noAdmin.createDashboard({},{});await noAdmin.replaceWizard({},{});
+  // Vacuum actions must match current selected entities, capabilities and values.
+  const vac=new (tags.get('ar-glass-universal-vacuum'))(),vacCalls=[];vac.render=()=>{};
+  vac.setConfig({entity:'vacuum.test',water:'select.water',map:'image.map'});
+  vac.h={states:{'vacuum.test':{state:'docked',attributes:{supported_features:8192}},'select.water':{state:'low',attributes:{options:['low','high']}},'image.map':{state:'idle',attributes:{entity_picture:'https://example.invalid/map.svg'}}},callService:async(...a)=>vacCalls.push(a)};
+  await vac.service('vacuum','start',{entity_id:'vacuum.test'});assert.equal(vacCalls.length,1);
+  await vac.service('vacuum','send_command',{entity_id:'vacuum.test',command:'custom_area'});await vac.service('select','select_option',{entity_id:'select.water',option:'bad'});assert.equal(vacCalls.length,1);
+  await vac.service('select','select_option',{entity_id:'select.water',option:'high'});assert.equal(vacCalls.length,2);
+  ctx.URL=URL;ctx.location.origin='https://ha.example';ctx.fetch=async()=>{throw Error('external map requested');};
+  await assert.rejects(vac.readZoneMap(),e=>!e.message.includes('external map requested'));
+  vac.h.states['image.map'].attributes.entity_picture='/api/image_proxy/image.map?token=demo';
+  let fetchArgs;ctx.fetch=async(...args)=>{fetchArgs=args;return {ok:true,headers:{get:()=>null},text:async()=>'<svg viewBox="0 0 100 100"/>'};};ctx.DOMParser=class{parseFromString(){return {documentElement:{localName:'svg',getAttribute:()=> '0 0 100 100'}};}};
+  await vac.readZoneMap();assert.equal(fetchArgs[0],'/api/image_proxy/image.map?token=demo');assert.equal(fetchArgs[1].redirect,'error');
+  // Non-linked metrics have no interval; linked/header intervals are released.
+  let timers=0,cleared=0;ctx.setInterval=()=>++timers;ctx.clearInterval=()=>cleared++;
+  const metric=new Overview();metric.setConfig({mode:'metric',entity:'sensor.demo'});metric.connectedCallback();assert.equal(timers,0);metric.setConfig({mode:'header'});metric.connectedCallback();assert.equal(timers,1);metric.disconnectedCallback();assert.equal(cleared,1);
   ctx.location=previousLocation;
   const roomCard=new (tags.get('ar-glass-universal-room'))();roomCard.setConfig({profile:'cucina'});roomCard.hass={locale:{language:locale},states:{}};
   assert.equal(roomCard.$('name').textContent,room);
+  roomCard.setConfig({profile:'cucina',temperature_entity:'sensor.temp'});roomCard.hass={locale:{language:locale},states:{'sensor.temp':{state:'72.5',attributes:{unit_of_measurement:'°F'}}}};assert(roomCard.$('temperature').textContent.endsWith(' °F'));
   ui.nameTouched=true;ui.model.name='My custom home';ui.hass={...ui.h,locale:{language:'it'}};assert.equal(ui.model.name,'My custom home');
   console.log('PASS',locale,'18 card metadata;',forms.length,'forms; switch, wizard, room and weather');
  }

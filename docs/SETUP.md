@@ -52,6 +52,10 @@ Apri **Impostazioni → Casa → Verifica dashboard salvata**. La diagnostica le
 
 Espandi le categorie per vedere le segnalazioni locali e **Copia riepilogo anonimo** per ottenere esclusivamente i conteggi. Non inviare screenshot contenenti ID o indirizzi privati. Il risultato riguarda la dashboard salvata, non le modifiche in bozza.
 
+### Collaudo release candidate
+
+Prima di passare alla 1.0 stabile, segui la [checklist](RELEASE-CHECKLIST.md). Mantieni la v0.9.0 o altra versione già collaudata sulla dashboard operativa; prova la candidata su una dashboard separata. Il backup della dashboard contiene ID e configurazione e non va condiviso pubblicamente.
+
 ### Dashboard già esistente e aggiornamenti
 
 - Prima di aggiornare, esporta la configurazione grezza della dashboard in un backup locale. Non cancellare quella principale.
@@ -108,6 +112,10 @@ Open **Settings → Continue → Rooms → Find new devices**. Expand a room to 
 ### Dashboard diagnostics (v0.9.0)
 
 Open **Settings → Home → Check saved dashboard**. This read-only audit checks saved AR cards, visible entity states, internal links and selected optional configuration fields. It sends no device commands or writes. An entity absent from states may be inaccessible or not loaded, rather than deleted. Unknown button/event states are not considered faults. External cards, integration health and real command execution are outside this check. Expand issue categories locally; **Copy anonymous summary** copies counts only. Avoid sharing screenshots containing private IDs or addresses. Results refer to the saved dashboard, not draft changes.
+
+### Release candidate testing
+
+Follow the [release checklist](RELEASE-CHECKLIST.md) before adopting 1.0 stable. Keep a previously tested release on the operational dashboard and test the candidate separately. Dashboard backups contain entity IDs and configuration; do not share them publicly.
 
 ### Updating and editing existing dashboards
 

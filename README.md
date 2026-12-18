@@ -7,7 +7,7 @@
 
 A glass-style, customizable dashboard and card collection for Home Assistant.
 
-![Status: beta](https://img.shields.io/badge/status-public%20beta-orange)
+![Status: release candidate](https://img.shields.io/badge/status-release%20candidate-orange)
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue)
 ![Languages: IT EN](https://img.shields.io/badge/languages-IT%20%7C%20EN-7dd3fc)
 
@@ -32,7 +32,7 @@ Anteprime illustrative basate sul design della dashboard, con entità e valori f
 
 ## English
 
-> **Public beta v0.9.0.** Automated simulated checks passed. The complete real-device and multi-household test is pending. Start with a separate test dashboard and non-critical devices. The project is independent and not affiliated with Home Assistant, its Marketplace or HACS.
+> **Release candidate v1.0.0-rc.1 (development branch).** Automated simulated checks passed. The complete real-device and multi-household test is pending. Start with a separate test dashboard and non-critical devices. The project is independent and not affiliated with Home Assistant, its Marketplace or HACS.
 
 ### Features
 
@@ -70,10 +70,10 @@ This is a custom repository, not a listing in the default HACS catalog. See the 
 
 ### Manual installation
 
-1. Download `ar-glass-dashboard.js` from the repository at the [published release tag](https://github.com/angelrey93/ar-glass-dashboard/releases/latest).
+1. Download `ar-glass-dashboard.js` from the repository at the [published release tag](https://github.com/angelrey93/ar-glass-dashboard/releases).
 2. Copy it to `/config/www/ar-glass-dashboard/ar-glass-dashboard.js` on Home Assistant (create the directory if needed).
 3. Open **Settings → Dashboards → Resources** (enable advanced mode in your profile if necessary).
-4. Add `/local/ar-glass-dashboard/ar-glass-dashboard.js?v=0.9.0` as a **JavaScript module**. Reload the browser.
+4. Add `/local/ar-glass-dashboard/ar-glass-dashboard.js?v=1.0.0-rc.1` as a **JavaScript module**. Reload the browser.
 5. Update an older Universal installation by replacing its existing resource rather than loading both bundles. Existing card IDs remain compatible.
 
 ### Guided setup
@@ -94,6 +94,8 @@ New in v0.8.0: scan Home Assistant areas for eligible unassigned controls, revie
 
 New in v0.9.0: read-only dashboard diagnostics, anonymous aggregate report and improved narrow-card layouts. See [setup](docs/SETUP.md).
 
+New in v1.0.0-rc.1: larger room icons and temperatures, Fahrenheit display support, consistent alarm confirmation, restricted robot map requests and reduced idle rendering. The [release checklist](docs/RELEASE-CHECKLIST.md) distinguishes automated coverage from required real-device testing.
+
 ### Requirements and dependencies
 
 Only Home Assistant and the AR Glass Dashboard JavaScript module are required for the core dashboard. Marketplace (Home Assistant 2026.11+) or HACS (older versions) is recommended for installation; manual installation remains available. The basic cards do not require any additional custom-card libraries. Devices must already be integrated in Home Assistant. The optional audio intercom is the exception: it requires a compatible WebRTC Camera/go2rtc setup and the necessary browser permissions.
@@ -103,7 +105,7 @@ Only Home Assistant and the AR Glass Dashboard JavaScript module are required fo
 - The project does not implement analytics, advertising, telemetry, an AR Glass account, or an AR Glass cloud backend.
 - The wizard reads the areas, devices and entities available to the logged-in Home Assistant user and stores the selected dashboard configuration in that user's Home Assistant instance, using its existing authorization. Linked Home air indicators also read their own dashboard configuration; no extra configuration is sent outside Home Assistant. Copying the configuration to the clipboard is a user-initiated action.
 - The project package contains generic examples only; there are no personal floor plans, private household entity IDs, private server addresses or embedded credentials.
-- Optional integrations can communicate with their own services. Robot map images are retrieved from the configured Home Assistant entity's image URL. The intercom uses the configured WebRTC stream and requests the microphone only when the call is started; microphone tracks are stopped when the call ends. No additional analytics or export to an AR Glass service is implemented.
+- Optional integrations can communicate with their own services. Robot map images are restricted to the same Home Assistant origin and recognized image-proxy/local paths; zone-map fetches do not follow redirects. The intercom uses the configured WebRTC stream and requests the microphone only when the call is started; microphone tracks are stopped when the call ends. No additional analytics or export to an AR Glass service is implemented.
 - Dashboard access and retention are managed by Home Assistant and its integrations. Do not share private URLs, names, tokens, maps, camera images or unredacted configurations in public GitHub issues.
 - This is a source-code review of the beta, not a security certification or a guarantee about third-party integrations.
 
@@ -119,7 +121,7 @@ See [quick start and updates](docs/SETUP.md), [Ring Intercom](docs/INTERCOM.md),
 
 ## Italiano
 
-> **Beta pubblica v0.9.0.** I controlli automatici simulati sono riusciti. Il collaudo completo su dispositivi reali e abitazioni diverse è ancora da effettuare. Inizia con una dashboard di prova separata e dispositivi non critici. Progetto indipendente, non affiliato a Home Assistant, al suo Marketplace o a HACS.
+> **Release candidate v1.0.0-rc.1 (ramo di sviluppo).** I controlli automatici simulati sono riusciti. Il collaudo completo su dispositivi reali e abitazioni diverse è ancora da effettuare. Inizia con una dashboard di prova separata e dispositivi non critici. Progetto indipendente, non affiliato a Home Assistant, al suo Marketplace o a HACS.
 
 ### Funzioni
 
@@ -157,10 +159,10 @@ Il progetto è predisposto come repository personalizzato; non è ancora present
 
 ### Installazione manuale
 
-1. Scarica `ar-glass-dashboard.js` dal repository alla [versione pubblicata](https://github.com/angelrey93/ar-glass-dashboard/releases/latest).
+1. Scarica `ar-glass-dashboard.js` dal repository alla [versione pubblicata](https://github.com/angelrey93/ar-glass-dashboard/releases).
 2. Copialo in `/config/www/ar-glass-dashboard/ar-glass-dashboard.js` (crea la cartella se mancante).
 3. In Home Assistant apri **Impostazioni → Dashboard → Risorse** (se necessario abilita la modalità avanzata nel profilo).
-4. Aggiungi `/local/ar-glass-dashboard/ar-glass-dashboard.js?v=0.9.0` come **Modulo JavaScript**. Ricarica il browser.
+4. Aggiungi `/local/ar-glass-dashboard/ar-glass-dashboard.js?v=1.0.0-rc.1` come **Modulo JavaScript**. Ricarica il browser.
 5. Se possiedi una precedente installazione Universal, sostituisci la risorsa esistente. Gli ID tecnici delle card rimangono compatibili.
 
 ### Configurazione guidata
@@ -181,6 +183,8 @@ Novità v0.8.0: ricerca di dispositivi per area, verifica delle nuove entità, d
 
 Novità v0.9.0: diagnostica in sola lettura, riepilogo anonimo aggregato e layout delle card migliorato per schermi stretti. Consulta la [guida](docs/SETUP.md).
 
+Novità v1.0.0-rc.1: icone e temperature delle stanze più grandi, visualizzazione Fahrenheit, conferme allarme uniformi, richieste mappe robot limitate e aggiornamenti grafici ridotti. La [checklist release](docs/RELEASE-CHECKLIST.md) distingue test automatici e prove reali necessarie.
+
 ### Requisiti e dipendenze
 
 Per la dashboard base servono soltanto Home Assistant e il modulo JavaScript di AR Glass Dashboard. Si consiglia il Marketplace (Home Assistant 2026.11+) oppure HACS (versioni precedenti); resta disponibile l'installazione manuale. Non occorrono altre custom card. I dispositivi devono già essere integrati in Home Assistant. Fa eccezione il citofono audio facoltativo, che richiede WebRTC Camera/go2rtc compatibili e le relative autorizzazioni del browser.
@@ -190,7 +194,7 @@ Per la dashboard base servono soltanto Home Assistant e il modulo JavaScript di 
 - Il progetto non implementa pubblicità, analytics, telemetria, account AR Glass o un servizio cloud AR Glass.
 - La configurazione guidata legge le aree, i dispositivi e le entità accessibili all'utente collegato a Home Assistant; salva la configurazione selezionata nella sua istanza, usando le autorizzazioni esistenti. Gli indicatori Aria collegati leggono anche la configurazione della stessa dashboard; non inviano configurazioni a servizi AR Glass. La copia della configurazione negli appunti viene avviata dall'utente.
 - Il pacchetto contiene esempi generici: niente planimetrie personali, ID delle entità domestiche private, indirizzi privati del server o credenziali incorporate.
-- Le integrazioni facoltative possono comunicare con i propri servizi. Le mappe del robot sono recuperate dall'URL immagine dell'entità configurata. Il citofono usa lo stream WebRTC configurato e richiede il microfono all'avvio della chiamata; le tracce audio del microfono vengono fermate al termine. Non è implementato un invio aggiuntivo a servizi AR Glass.
+- Le integrazioni facoltative possono comunicare con i propri servizi. Le mappe del robot sono limitate ai percorsi locali o proxy immagini della stessa origine Home Assistant; le richieste della mappa a zone non seguono reindirizzamenti. Il citofono usa lo stream WebRTC configurato e richiede il microfono all'avvio della chiamata; le tracce audio del microfono vengono fermate al termine. Non è implementato un invio aggiuntivo a servizi AR Glass.
 - Accessi e conservazione delle configurazioni sono gestiti da Home Assistant e dalle sue integrazioni. Non condividere URL privati, nomi, token, mappe, immagini delle telecamere o configurazioni non anonimizzate nelle issue pubbliche di GitHub.
 - Il controllo del codice della beta non costituisce una certificazione di sicurezza né una garanzia relativa alle integrazioni di terzi.
 

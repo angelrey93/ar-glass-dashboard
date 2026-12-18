@@ -1,5 +1,7 @@
 (() => {
 const en={
+  "Inserisci solo il nome dello stream go2rtc.":"Enter only the go2rtc stream name.",
+  "Mappa troppo grande":"Map is too large",
   "Impostazioni AR Glass":"AR Glass settings",
   "Confermi l’attivazione dell’allarme?": "Confirm arming the alarm?",
   "Discreta": "Fair",

@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.0.0-rc.1 — Release candidate hardening
+- Increase room icons (34 px standard, 28 px compact) and temperature labels (15–22 px standard, 14 px very narrow); display Celsius and Fahrenheit.
+- Require consistent confirmation and current capabilities for Security center arming; no direct disarm or PIN bypass. Require affirmative admin status for wizard writes.
+- Limit robot commands to configured entities and supported values; restrict map URLs, cancel outdated map requests and release object URLs.
+- Restrict intercom input to configured go2rtc stream names; clean up overview timers and avoid rebuilding unchanged security and floorplan content.
+- Extend simulated test coverage and document remaining real-device compatibility checks. This is a release candidate, not an independently certified stable release.
+
 ## v0.9.0 — Responsive and Diagnostics
 - Read-only diagnostics from Settings: check saved AR cards, entity availability, incomplete optional features and internal navigation.
 - Copy a counts-only anonymous report; entity IDs, view names and URLs remain visible locally only.
