@@ -128,6 +128,30 @@ const path=require('node:path');
   await narrow.evaluate(e=>{e.style.width='310px';});
   assert.equal(await narrow.locator('#icon').evaluate(e=>getComputedStyle(e).getPropertyValue('--mdc-icon-size').trim()),'34px');
   assert.equal(await narrow.locator('#temperature').evaluate(e=>parseFloat(getComputedStyle(e).fontSize))>=19,true);
+  // Visual floor plan editor: upload to HA, select a marker and tap the image.
+  await page.route('https://ha.example/**',async route=>{
+    await route.fulfill({status:200,contentType:'image/png',body:Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jR1sAAAAASUVORK5CYII=','base64')});
+  });
+  await page.evaluate(locale=>{
+    const base=document.createElement('base');base.href='https://ha.example/';document.head.append(base);
+    const e=document.createElement('ar-glass-universal-floorplan-editor');e.style.width='280px';document.body.append(e);
+    e.hass={locale:{language:locale},user:{is_admin:true},states:{'light.demo':{state:'on',attributes:{friendly_name:'Test light'}}},fetchWithAuth:async (url,options)=>{
+      e.dataset.upload=url+' '+options.method;return {ok:true,json:async()=>({id:'a'.repeat(32)})};
+    }};
+    e.setConfig({image:'/local/test.png',markers:[]});
+    e.addEventListener('config-changed',ev=>{e.dataset.last=JSON.stringify(ev.detail.config);});
+  },locale);
+  const editor=page.locator('ar-glass-universal-floorplan-editor').last();
+  await editor.getByRole('button',{name:locale.startsWith('it')?'Aggiungi indicatore':'Add marker',exact:true}).click();
+  await editor.locator('ha-form').evaluate(e=>e.dispatchEvent(new CustomEvent('value-changed',{detail:{value:{entity:'light.demo'}},bubbles:true,composed:true})));
+  await editor.locator('.layer').waitFor({state:'visible'});
+  const rect=await editor.locator('.layer').boundingBox();
+  await editor.locator('.layer').click({position:{x:rect.width*.25,y:rect.height*.3}});
+  let edited=JSON.parse(await editor.getAttribute('data-last'));assert.equal(edited.markers[0].entity,'light.demo');assert(Math.abs(edited.markers[0].x-25)<2);assert(Math.abs(edited.markers[0].y-30)<2);
+  await editor.locator('input[type=file]').first().setInputFiles({name:'plan.png',mimeType:'image/png',buffer:Buffer.from([1,2,3])});
+  await page.waitForFunction(()=>document.querySelector('ar-glass-universal-floorplan-editor').dataset.upload);
+  await page.waitForFunction(()=>JSON.parse(document.querySelector('ar-glass-universal-floorplan-editor').dataset.last).image.startsWith('/api/image/serve/'));
+  edited=JSON.parse(await editor.getAttribute('data-last'));assert.equal(edited.image,'/api/image/serve/'+'a'.repeat(32)+'/original');assert.equal(edited.markers.length,1);
   assert.deepEqual(errors,[]);
   console.log('PASS',locale);
   await page.close();

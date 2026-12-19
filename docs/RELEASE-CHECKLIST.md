@@ -1,6 +1,6 @@
 # Release candidate checklist / Checklist release candidate
 
-## v1.0.0-rc.1
+## v1.0.0-rc.2
 
 The project remains independent and experimental until the real-device checks below are completed. / Il progetto resta indipendente e sperimentale finché non vengono completate le prove reali.
 
@@ -24,6 +24,7 @@ The project remains independent and experimental until the real-device checks be
 | Another household / different integrations | Suggested rooms/entities, lights, switches, covers, HVAC, unavailable states / dispositivi diversi | Pending |
 | Heating and vacuum | Supported commands only; canceled/invalid action sends nothing; maps and stream cleanup / verifica supervisionata | Pending |
 | Security and intercom | Cancel confirmation first; native PIN/disarm; supervised non-critical checks; microphone stops / annullamento e test supervisionati | Pending |
+| Floor plan upload and placement | Upload PNG/JPG, verify marker positions after reload and day/night switching; verify existing local image / Caricamento, posizioni, cambio giorno/notte | Pending |
 | Energy and diagnostics | Correct sensor units, missing data and anonymized summary / unità e diagnostica | Pending |
 | Upgrade and rollback | Backup, install/rollback module, retain dashboard config and native controls / ripristino | Pending |
 

@@ -32,7 +32,7 @@ Anteprime illustrative basate sul design della dashboard, con entità e valori f
 
 ## English
 
-> **Release candidate v1.0.0-rc.1 (development branch).** Automated simulated checks passed. The complete real-device and multi-household test is pending. Start with a separate test dashboard and non-critical devices. The project is independent and not affiliated with Home Assistant, its Marketplace or HACS.
+> **Release candidate v1.0.0-rc.2 (development branch).** Automated simulated checks passed. The complete real-device and multi-household test is pending. Start with a separate test dashboard and non-critical devices. The project is independent and not affiliated with Home Assistant, its Marketplace or HACS.
 
 ### Features
 
@@ -73,7 +73,7 @@ This is a custom repository, not a listing in the default HACS catalog. See the 
 1. Download `ar-glass-dashboard.js` from the repository at the [published release tag](https://github.com/angelrey93/ar-glass-dashboard/releases).
 2. Copy it to `/config/www/ar-glass-dashboard/ar-glass-dashboard.js` on Home Assistant (create the directory if needed).
 3. Open **Settings → Dashboards → Resources** (enable advanced mode in your profile if necessary).
-4. Add `/local/ar-glass-dashboard/ar-glass-dashboard.js?v=1.0.0-rc.1` as a **JavaScript module**. Reload the browser.
+4. Add `/local/ar-glass-dashboard/ar-glass-dashboard.js?v=1.0.0-rc.2` as a **JavaScript module**. Reload the browser.
 5. Update an older Universal installation by replacing its existing resource rather than loading both bundles. Existing card IDs remain compatible.
 
 ### Guided setup
@@ -96,6 +96,8 @@ New in v0.9.0: read-only dashboard diagnostics, anonymous aggregate report and i
 
 New in v1.0.0-rc.1: larger room icons and temperatures, Fahrenheit display support, consistent alarm confirmation, restricted robot map requests and reduced idle rendering. The [release checklist](docs/RELEASE-CHECKLIST.md) distinguishes automated coverage from required real-device testing.
 
+New in v1.0.0-rc.2: native image upload and visual marker placement in the floor plan editor and guided setup. [Floor plan guide](docs/FLOORPLAN.md).
+
 ### Requirements and dependencies
 
 Only Home Assistant and the AR Glass Dashboard JavaScript module are required for the core dashboard. Marketplace (Home Assistant 2026.11+) or HACS (older versions) is recommended for installation; manual installation remains available. The basic cards do not require any additional custom-card libraries. Devices must already be integrated in Home Assistant. The optional audio intercom is the exception: it requires a compatible WebRTC Camera/go2rtc setup and the necessary browser permissions.
@@ -112,7 +114,7 @@ Only Home Assistant and the AR Glass Dashboard JavaScript module are required fo
 ### Compatibility and safety
 
 - Requires Home Assistant with Sections dashboards and Lovelace resources. No minimum version is claimed until real installations are tested.
-- The dedicated energy center accepts existing period energy/cost sensors, optional total power and a cumulative energy meter for Recorder statistics. The wizard filters by period and unit, suggests candidates and supports multiple per-device sensors; selections can also be edited later. See [Energy center configuration and migration](docs/ENERGY.md). Floor plan images are provided by you; upload them to your own `www` directory.
+- The dedicated energy center accepts existing period energy/cost sensors, optional total power and a cumulative energy meter for Recorder statistics. The wizard filters by period and unit, suggests candidates and supports multiple per-device sensors; selections can also be edited later. See [Energy center configuration and migration](docs/ENERGY.md). Floor plan images can be uploaded directly to Home Assistant or selected using an existing local path; see [Floor plan guide](docs/FLOORPLAN.md).
 - Intercom audio requires a compatible configured WebRTC/go2rtc integration with browser permissions and HTTPS. Vendor-specific features need compatible entities; test basic controls first.
 - Security actions need compatible alarm entities. PIN entry is delegated to Home Assistant; do not use the beta as the sole security interface.
 - Test heating, opening controls and appliance switches carefully. Test with monitoring only before enabling device commands. Back up the dashboard; never install on a primary control panel without validating first.
@@ -121,7 +123,7 @@ See [quick start and updates](docs/SETUP.md), [Ring Intercom](docs/INTERCOM.md),
 
 ## Italiano
 
-> **Release candidate v1.0.0-rc.1 (ramo di sviluppo).** I controlli automatici simulati sono riusciti. Il collaudo completo su dispositivi reali e abitazioni diverse è ancora da effettuare. Inizia con una dashboard di prova separata e dispositivi non critici. Progetto indipendente, non affiliato a Home Assistant, al suo Marketplace o a HACS.
+> **Release candidate v1.0.0-rc.2 (ramo di sviluppo).** I controlli automatici simulati sono riusciti. Il collaudo completo su dispositivi reali e abitazioni diverse è ancora da effettuare. Inizia con una dashboard di prova separata e dispositivi non critici. Progetto indipendente, non affiliato a Home Assistant, al suo Marketplace o a HACS.
 
 ### Funzioni
 
@@ -162,7 +164,7 @@ Il progetto è predisposto come repository personalizzato; non è ancora present
 1. Scarica `ar-glass-dashboard.js` dal repository alla [versione pubblicata](https://github.com/angelrey93/ar-glass-dashboard/releases).
 2. Copialo in `/config/www/ar-glass-dashboard/ar-glass-dashboard.js` (crea la cartella se mancante).
 3. In Home Assistant apri **Impostazioni → Dashboard → Risorse** (se necessario abilita la modalità avanzata nel profilo).
-4. Aggiungi `/local/ar-glass-dashboard/ar-glass-dashboard.js?v=1.0.0-rc.1` come **Modulo JavaScript**. Ricarica il browser.
+4. Aggiungi `/local/ar-glass-dashboard/ar-glass-dashboard.js?v=1.0.0-rc.2` come **Modulo JavaScript**. Ricarica il browser.
 5. Se possiedi una precedente installazione Universal, sostituisci la risorsa esistente. Gli ID tecnici delle card rimangono compatibili.
 
 ### Configurazione guidata
@@ -185,6 +187,8 @@ Novità v0.9.0: diagnostica in sola lettura, riepilogo anonimo aggregato e layou
 
 Novità v1.0.0-rc.1: icone e temperature delle stanze più grandi, visualizzazione Fahrenheit, conferme allarme uniformi, richieste mappe robot limitate e aggiornamenti grafici ridotti. La [checklist release](docs/RELEASE-CHECKLIST.md) distingue test automatici e prove reali necessarie.
 
+Novità v1.0.0-rc.2: caricamento immagini e posizionamento visuale degli indicatori nell'editor e nella configurazione guidata. [Guida planimetria](docs/FLOORPLAN.md).
+
 ### Requisiti e dipendenze
 
 Per la dashboard base servono soltanto Home Assistant e il modulo JavaScript di AR Glass Dashboard. Si consiglia il Marketplace (Home Assistant 2026.11+) oppure HACS (versioni precedenti); resta disponibile l'installazione manuale. Non occorrono altre custom card. I dispositivi devono già essere integrati in Home Assistant. Fa eccezione il citofono audio facoltativo, che richiede WebRTC Camera/go2rtc compatibili e le relative autorizzazioni del browser.
@@ -201,7 +205,7 @@ Per la dashboard base servono soltanto Home Assistant e il modulo JavaScript di 
 ### Compatibilità e sicurezza
 
 - Richiede Home Assistant con dashboard a sezioni e risorse Lovelace. La versione minima non è ancora certificata.
-- Il nuovo centro energia usa sensori di consumo/costo per periodo, potenza totale facoltativa e un contatore cumulativo per le statistiche Recorder. Il wizard filtra per periodo e unità, suggerisce i sensori e permette la selezione multipla per dispositivo; le scelte si possono modificare anche nell’editor. [Configurazione e migrazione del centro energia](docs/ENERGY.md). Le immagini della planimetria sono fornite dall'utente nella propria cartella `www`.
+- Il nuovo centro energia usa sensori di consumo/costo per periodo, potenza totale facoltativa e un contatore cumulativo per le statistiche Recorder. Il wizard filtra per periodo e unità, suggerisce i sensori e permette la selezione multipla per dispositivo; le scelte si possono modificare anche nell’editor. [Configurazione e migrazione del centro energia](docs/ENERGY.md). Le immagini della planimetria si possono caricare direttamente in Home Assistant oppure selezionare tramite percorso locale; consulta la [guida planimetria](docs/FLOORPLAN.md).
 - Citofono audio: integrazione WebRTC/go2rtc compatibile, HTTPS e permessi del browser. Le funzioni specifiche dei produttori richiedono entità compatibili; prima provare i controlli base.
 - PIN e disarmo restano gestiti dal pannello nativo di Home Assistant. Non usare la beta come unica interfaccia di sicurezza.
 - Prima verificare la sola visualizzazione e poi i comandi, soprattutto per riscaldamento, aperture e prese. Conservare un backup e non sostituire la dashboard operativa senza collaudo.

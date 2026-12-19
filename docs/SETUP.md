@@ -22,7 +22,11 @@
 | Citofono | Evento di chiamata o Ding, pulsante di apertura esplicito, audio facoltativo; [guida Ring](INTERCOM.md). |
 | Pulizia | Entità `vacuum.*`; funzioni avanzate dipendono dall'integrazione. |
 | Batterie | Centro automatico, verificare che le entità siano effettive batterie. |
-| Planimetria | Facoltativa; aggiungi una tua immagine in `/config/www/` e gli indicatori nell'editor. |
+| Planimetria | Facoltativa; carica l'immagine o usa `/local/`, poi scegli e posiziona gli indicatori. [Guida](FLOORPLAN.md). |
+
+### Planimetria visuale (v1.0.0-rc.2)
+
+Nella fase **Funzioni** attiva Planimetria. Carica un'immagine PNG/JPG/GIF dal dispositivo, aggiungi un indicatore, scegli l'entità e tocca la posizione sulla mappa. L'immagine notturna è facoltativa. Puoi usare gli stessi controlli da **Impostazioni → Funzioni** o dall'editor della card Planimetria sulla Home. Le immagini locali già presenti in `/local/` restano compatibili. Leggi la [guida completa](FLOORPLAN.md) per formati, privacy, salvataggio e risoluzione dei problemi.
 
 ### Centro configurazione permanente (v0.7.0)
 
@@ -97,7 +101,11 @@ Se non usi la pagina Aria, imposta esplicitamente l'entità del sensore con l'ed
 5. **Features:** enable only the centers you want. Air, Security and Intercom fields are shown when those centers are enabled. Use Customize features or Full setup for extra options. Switching modes retains choices.
 6. **Review:** check selections and create the dashboard. The wizard only replaces an otherwise empty setup dashboard; it does not overwrite existing dashboards. If saving fails, copy the proposed configuration to a new dashboard.
 
-Air: select distinct air-quality, humidity, PM2.5 and TVOC sensors. Energy: consult [ENERGY.md](ENERGY.md). Security: select an `alarm_control_panel.*`; available modes depend on capabilities, PIN is native and disarm always opens the native panel. Intercom: follow [INTERCOM.md](INTERCOM.md). Cleaning: `vacuum.*`. Batteries: check automatic detection. Floor plan: provide your own image and markers.
+Air: select distinct air-quality, humidity, PM2.5 and TVOC sensors. Energy: consult [ENERGY.md](ENERGY.md). Security: select an `alarm_control_panel.*`; available modes depend on capabilities, PIN is native and disarm always opens the native panel. Intercom: follow [INTERCOM.md](INTERCOM.md). Cleaning: `vacuum.*`. Batteries: check automatic detection. Floor plan: upload your image and visually place markers; see [guide](FLOORPLAN.md).
+
+### Visual floor plan (v1.0.0-rc.2)
+
+Enable Floor plan in **Features**. Upload a PNG/JPG/GIF image, add an entity marker and tap its position. Night image is optional. The same editor is available in **Settings → Features** and from the Home floor plan card editor. Existing `/local/` images remain supported. See [full guide](FLOORPLAN.md).
 
 ### Permanent configuration center (v0.7.0)
 

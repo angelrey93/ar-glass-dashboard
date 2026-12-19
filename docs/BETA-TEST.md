@@ -27,6 +27,7 @@ Keep a backup; use a separate dashboard. / Conserva un backup; usa una dashboard
 | Custom settings path / URL impostazioni | Rename settings URL, then open and save; reject multiple management cards / Rinomina URL, salvataggio, blocco card multiple |
 | Diagnostics / Diagnostica | Check saved config, missing/unavailable entities and dangling internal links; anonymous summary contains only counts, no names/IDs/URLs; no commands or writes / Controllo sola lettura, riepilogo anonimo |
 | Narrow cards / Card strette | Test long names, monetary values and room temperature at 320, 390, 768 and 1100 px; no horizontal overflow / Verifica su smartphone e tablet, senza sbordamenti |
+| Visual floor plan / Planimetria | Upload valid local image, reject invalid/remote paths, visually position markers, preserve existing map on managed save; day/night preview and phone tap / Caricamento, posizionamento, conservazione mappa |
 | Restart / Riavvio | Dashboard still opens and edits persist / Configurazione persistente |
 
 Report HA version, installation method (Marketplace, HACS or manual), browser/device, card type, language, steps, expected and observed behavior. Redact personal data and never share credentials, private URL, camera images or maps. / Indicare versione HA, metodo di installazione (Marketplace, HACS o manuale), dispositivo/browser, card, lingua, passaggi ed esito. Non condividere dati personali o credenziali.

@@ -349,7 +349,7 @@ const tr=globalThis.ARGlassI18n.t;
       for(const [key,value] of [['device_giorno_entities',model.energyDeviceDay],['device_settimana_entities',model.energyDeviceWeek],['device_mese_entities',model.energyDeviceMonth],['device_anno_entities',model.energyDeviceYear],['device_power_entities',model.energyDevicePower]]){const ids=sensorList(value);if(ids.length)card[key]=ids;}
       pages.push(view(t('Energia'),'energia',[grid([card],2)]));
     }
-    if(f.floorplan)extras.push({type:prefix+'floorplan',image:'',markers:[]});
+    if(f.floorplan)extras.push({type:prefix+'floorplan',image:'',markers:[],...floorplanFields(model.floorplan)});
     if(f.battery){
       extras.push({type:prefix+'battery',profile:'all',display:'summary',auto_detect:true,navigation_path:'/'+root+'/batterie',grid_options:{columns:6,rows:'auto'}});
       pages.push({title:t('Centro batterie'),path:'batterie',subview:true,type:'panel',cards:[{type:prefix+'battery',profile:'all',display:'detail',auto_detect:true,warning:50,critical:20}]});
@@ -386,6 +386,19 @@ const tr=globalThis.ARGlassI18n.t;
   }
 
   const Manager=globalThis.ARGlassManager;
+  function floorplanFields(c){const out={};for(const k of ['image','night_image','markers'])if(c&&Object.hasOwn(c,k))out[k]=Manager.clone(c[k]);return out;}
+  function homeFloorplans(cfg){const h=cfg?.views?.find(v=>v.path==='home');return [...(h?.cards||[]),...(h?.sections||[]).flatMap(s=>s.cards||[])].filter(c=>c.type===prefix+'floorplan');}
+  // Adopt only the three editable floorplan fields from the actual saved card.
+  // Concurrent changes are still rejected by the normal full-config comparison.
+  function adoptFloorplan(model,baseline,live){
+    const from=homeFloorplans(live),to=homeFloorplans(baseline);
+    if(from.length===1&&to.length===1&&model.features.floorplan){
+      model.floorplan=floorplanFields(from[0]);
+      for(const k of ['image','night_image','markers']){if(Object.hasOwn(from[0],k))to[0][k]=Manager.clone(from[0][k]);else delete to[0][k];}
+      return true;
+    }
+    return from.length===0&&to.length===0;
+  }
   function prepareModel(model){
     const m=Manager.clone(model);m.destination='current';
     const used=new Set(['home','aria','energia','batterie','pulizia','sicurezza','configurazione',m.settingsPath].filter(Boolean));
@@ -507,6 +520,7 @@ const tr=globalThis.ARGlassI18n.t;
           this.model=Manager.infer(cfg,path,languageOf(this.h));this.model=prepareModel(this.model);this.baseline=buildConfig(this.model,this.h.states||{});this.imported=true;
         }
         if(!Array.isArray(this.model.rooms)||!this.model.features||this.model.path!==path)throw Error('not-generated');
+        this.floorplanManaged=adoptFloorplan(this.model,this.baseline,cfg);
         this.model.settingsPath=entry.view.path;
         if((this.baseline.views||[]).some(v=>v.path===entry.view.path))throw Error('not-generated');
         this.model.destination='current';this.nameTouched=true;this.pathTouched=true;this.destinationTouched=true;
@@ -998,6 +1012,18 @@ const tr=globalThis.ARGlassI18n.t;
         checks.append(this.check(label,f[key],v=>{f[key]=v;if(v)this.suggestFeature(key);this.render();}));
       }
       main.append(checks);
+      if(f.floorplan){
+        const section=create('section');section.className='room-panel spaced';
+        section.append(create('h3',this.t('Planimetria')));
+        if(this.manage&&this.floorplanManaged===false)section.append(create('p',tr(this,'Modifica la planimetria esistente direttamente dalla card Home.')));
+        else{
+          const editor=create('ar-glass-universal-floorplan-editor');
+          editor.hass=this.h;editor.setConfig(this.model.floorplan||{image:'',markers:[]});
+          editor.addEventListener('config-changed',e=>{e.stopPropagation();this.model.floorplan=floorplanFields(e.detail.config);});
+          section.append(editor);
+        }
+        main.append(section);
+      }
       if(f.air){const airFields=create('div');airFields.className='fields spaced';
         for(const [k,label] of [['air',this.t('Qualità dell’aria')],['humidity',this.t('Umidità')],['pm','PM2.5'],['tvoc','TVOC']])airFields.append(this.entityField(label,this.model[k],v=>this.model[k]=v,id=>id===this.model[k]||globalThis.ARGlassAir.matches(id,this.h?.states?.[id],k)));
         main.append(create('h3',this.t('Qualità dell’aria')),airFields);

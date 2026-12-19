@@ -1,5 +1,27 @@
 (() => {
 const en={
+  "Immagini della planimetria":"Floor plan images",
+  "Carica una foto o un disegno direttamente in Home Assistant. La mappa notturna è facoltativa.":"Upload a photo or drawing directly to Home Assistant. The night image is optional.",
+  "Giorno":"Day",
+  "Notte (facoltativa)":"Night (optional)",
+  "Carica immagine":"Upload image",
+  "Immagine selezionata":"Image selected",
+  "Percorso immagine non valido":"Invalid image path",
+  "Rimuovi immagine":"Remove image",
+  "Usa un percorso esistente":"Use an existing path",
+  "Percorso locale immagine":"Local image path",
+  "Le immagini restano su Home Assistant: non condividere i loro URL. I percorsi immagine possono essere accessibili a chi conosce il link.":"Images stay on Home Assistant: do not share their URLs. Image paths may be accessible to anyone who knows the link.",
+  "Caricamento non disponibile: accedi come amministratore oppure usa un percorso locale.":"Upload unavailable: sign in as an administrator or use a local path.",
+  "Posiziona gli indicatori":"Position markers",
+  "Aggiungi un indicatore, scegli l’entità e tocca la mappa nel punto desiderato. Tocca un indicatore per spostarlo.":"Add a marker, select its entity, and tap the desired location on the map. Tap a marker to move it.",
+  "Carica un’immagine per vedere l’anteprima.":"Upload an image to see the preview.",
+  "Immagine non caricata. Verifica il percorso.":"Image could not load. Check the path.",
+  "Posizione precisa (facoltativa)":"Precise position (optional)",
+  "Scegli PNG, JPG o GIF fino a 9 MB.":"Choose PNG, JPG or GIF up to 9 MB.",
+  "Caricamento immagine…":"Uploading image…",
+  "Immagine caricata. Salva la dashboard per utilizzarla.":"Image uploaded. Save the dashboard to use it.",
+  "Caricamento non riuscito. Usa un percorso /local/ già disponibile.":"Upload failed. Use an existing /local/ path.",
+  "Modifica la planimetria esistente direttamente dalla card Home.":"Edit the existing floor plan directly from the Home card.",
   "Inserisci solo il nome dello stream go2rtc.":"Enter only the go2rtc stream name.",
   "Mappa troppo grande":"Map is too large",
   "Impostazioni AR Glass":"AR Glass settings",
@@ -1484,36 +1506,84 @@ window.customCards=window.customCards||[];if(!window.customCards.some(c=>c.type=
 })();
 (() => {
 const tr=globalThis.ARGlassI18n.t;
-
   const TAG='ar-glass-universal-floorplan';
   const node=(name,text)=>{const e=document.createElement(name);if(text!==undefined)e.textContent=text;return e;};
+  const point=v=>Math.round(Math.max(0,Math.min(100,Number.isFinite(Number(v))?Number(v):50))*10)/10;
+  const copy=c=>({...c,markers:Array.isArray(c?.markers)?c.markers.filter(m=>m&&typeof m==='object').map(m=>({...m,x:point(m.x),y:point(m.y)})):[]});
+  function imagePath(raw){
+    if(typeof raw!=='string')return '';
+    const p=raw.trim(),media=/^media-source:\/\/image_upload\/([a-f0-9]{32})$/i.exec(p);
+    if(media)return '/api/image/serve/'+media[1]+'/original';
+    if(/^\/api\/image\/serve\/[a-f0-9]{32}\/original$/i.test(p))return p;
+    if(!/^\/local\/[^?#]+$/.test(p))return '';
+    try{const d=decodeURIComponent(p);if(/[\\\u0000-\u001f]/.test(d)||d.split('/').some(v=>v==='..'||v==='.')||!/^\/local\/[^/]/.test(d))return '';return p;}catch{return '';}
+  }
   class FloorplanEditor extends HTMLElement {
     constructor(){
-      super();this.attachShadow({mode:'open'});
-      this.form=node('ha-form');
-      this.form.schema=[{name:'image',selector:{text:{}}},{name:'night_image',selector:{text:{}}}];
-      this.form.computeLabel=f=>({image:tr(this,"Immagine diurna (/local/...)"),night_image:tr(this,"Immagine notturna (facoltativa)")})[f.name];
-      this.form.addEventListener('value-changed',e=>this.save({...this.c,...e.detail.value}));
-      this.list=node('section');
-      const add=node('button',tr(this,"Aggiungi indicatore"));add.setAttribute('data-ar-text','Aggiungi indicatore');add.onclick=()=>this.save({...this.c,markers:[...(this.c.markers||[]),{x:50,y:50}]});
-      const style=node('style','section{display:grid;gap:10px;margin:12px 0}fieldset{border:1px solid var(--divider-color);border-radius:10px}button{padding:10px;color:inherit;background:var(--card-background-color);border:1px solid var(--divider-color);border-radius:9px;cursor:pointer}');
-      this.shadowRoot.append(style,this.form,this.list,add);
+      super();this.attachShadow({mode:'open'});this.selected=-1;this.preview='image';this.uploading=false;
+      this.styleNode=node('style',`
+      :host{display:block;min-width:0;color:var(--primary-text-color,#f1f5f9)}*{box-sizing:border-box}[hidden]{display:none!important}
+      section{display:grid;gap:10px;margin:12px 0;min-width:0}h3,p{margin:0}p,.muted{font-size:13px;line-height:1.45;color:var(--secondary-text-color,#b4c3d6);overflow-wrap:anywhere}
+      button,input{font:inherit;color:inherit;min-width:0;max-width:100%}button{border:1px solid var(--divider-color,#ffffff30);border-radius:11px;padding:10px;min-height:44px;background:var(--card-background-color,#ffffff0b);cursor:pointer;overflow-wrap:anywhere}button:disabled{opacity:.5;cursor:default}button.active{border-color:#7dd3fc;color:#7dd3fc}button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid #7dd3fc;outline-offset:2px}
+      .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.row>button{flex:1 1 125px}.images{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px}.file{border:1px solid var(--divider-color,#ffffff30);border-radius:12px;padding:10px;display:grid;gap:8px}.file input[type=file]{width:100%;font-size:13px}.path{display:grid;gap:6px;margin-top:8px}.path input,.coords input{border:1px solid var(--divider-color,#ffffff30);border-radius:8px;background:var(--card-background-color,#17283c);padding:10px;width:100%}
+      .preview{position:relative;width:100%;border-radius:12px;overflow:hidden;background:#132335;min-width:0}.preview img{display:block;width:100%;height:auto}.layer{position:absolute;inset:0}.layer[aria-disabled=false]{cursor:crosshair}.pin{position:absolute;transform:translate(-50%,-50%);flex:none!important;width:32px;height:32px;min-height:32px;padding:0;border-radius:50%;background:#102137;color:#f1f5f9;border:1px solid #ffffff99;box-shadow:0 2px 6px #0007}.pin.active{color:#102137;background:#7dd3fc;border:2px solid white}.pin:focus-visible{outline-offset:1px}.list{display:flex;gap:6px;flex-wrap:wrap}.list button{font-size:13px;min-height:38px;flex:0 1 auto}.coords{display:grid;grid-template-columns:1fr 1fr;gap:8px}.coords label{display:grid;gap:4px;font-size:12px}.status{color:#fbbf24;overflow-wrap:anywhere}.settings{border:1px solid var(--divider-color,#ffffff30);border-radius:12px;padding:10px;min-width:0}.settings ha-form{display:block;min-width:0}summary{cursor:pointer;padding:7px 0}.empty{padding:18px;text-align:center}.hint{padding:8px;border-radius:8px;background:#7dd3fc14}
+      `);this.shadowRoot.append(this.styleNode);
+      this.body=node('section');this.shadowRoot.append(this.body);
     }
-    set hass(h){const changed=this._arLocale!==globalThis.ARGlassI18n.language(h);this.h=h;globalThis.ARGlassI18n.sync(this);if(changed&&this.c)this.setConfig(this.c);this.form.hass=h;for(const f of this.list.querySelectorAll('ha-form'))f.hass=h;}
-    setConfig(c){
-      this.c=c;this.form.data={image:c.image||'',night_image:c.night_image||''};
-      this.list.replaceChildren();
-      (c.markers||[]).forEach((marker,i)=>{
-        const group=node('fieldset');group.append(node('legend',tr(this,"Indicatore ")+(i+1)));
-        const form=node('ha-form');form.hass=this.h;form.data=marker;
-        form.schema=[{name:'entity',selector:{entity:{}}},{name:'icon',selector:{icon:{}}},{name:'x',selector:{number:{min:0,max:100,step:0.5,mode:'box'}}},{name:'y',selector:{number:{min:0,max:100,step:0.5,mode:'box'}}},{name:'show_value',selector:{boolean:{}}}];
-        form.computeLabel=f=>({entity:tr(this,"Entità"),icon:tr(this,"Icona"),x:tr(this,"Posizione orizzontale %"),y:tr(this,"Posizione verticale %"),show_value:tr(this,"Mostra valore del sensore")})[f.name];
-        form.addEventListener('value-changed',e=>{const markers=[...this.c.markers];markers[i]=e.detail.value;this.save({...this.c,markers});});
-        const remove=node('button',tr(this,"Rimuovi indicatore"));remove.onclick=()=>this.save({...this.c,markers:this.c.markers.filter((_,index)=>index!==i)});
-        group.append(form,remove);this.list.append(group);
-      });
+    t(key){return tr(this,key);}
+    set hass(h){const changed=this._arLocale!==globalThis.ARGlassI18n.language(h);const prevAdmin=this.h?.user?.is_admin;this.h=h;globalThis.ARGlassI18n.sync(this);if(this.c&&(changed||prevAdmin!==h?.user?.is_admin))this.render();else if(this.markerForm)this.markerForm.hass=h;}
+    setConfig(c){this.c=copy(c||{});if(this.selected>=this.c.markers.length)this.selected=this.c.markers.length-1;this.render();}
+    save(c,redraw=true){this.c=copy(c);if(this.selected>=this.c.markers.length)this.selected=this.c.markers.length-1;if(redraw)this.render();this.dispatchEvent(new CustomEvent('config-changed',{detail:{config:copy(this.c)},bubbles:true,composed:true}));}
+    button(label,fn,active=false){const b=node('button',this.t(label));b.type='button';b.onclick=fn;if(active)b.className='active';return b;}
+    async upload(key,file){
+      if(!file||this.uploading||this.h?.user?.is_admin!==true||typeof this.h.fetchWithAuth!=='function')return;
+      if(!['image/png','image/jpeg','image/gif'].includes(file.type)||file.size>9*1024*1024){this.message=this.t('Scegli PNG, JPG o GIF fino a 9 MB.');this.render();return;}
+      this.uploading=true;this.message=this.t('Caricamento immagine…');const previous=this.c[key];this.render();
+      try{
+        const data=new FormData();data.append('file',file);
+        const response=await this.h.fetchWithAuth('/api/image/upload',{method:'POST',body:data});
+        if(!response.ok)throw Error('upload');const result=await response.json();
+        if(!/^[a-f0-9]{32}$/i.test(result?.id||''))throw Error('id');
+        if(this.isConnected===false||this.c[key]!==previous)return;
+        this.preview=key;this.message=this.t('Immagine caricata. Salva la dashboard per utilizzarla.');
+        this.save({...this.c,[key]:'/api/image/serve/'+result.id+'/original'},false);
+      }catch{this.message=this.t('Caricamento non riuscito. Usa un percorso /local/ già disponibile.');}
+      finally{this.uploading=false;if(this.isConnected!==false)this.render();}
     }
-    save(c){this.setConfig(c);this.dispatchEvent(new CustomEvent('config-changed',{detail:{config:c},bubbles:true,composed:true}));}
+    move(x,y){if(this.selected<0||!this.c.markers[this.selected])return;const markers=[...this.c.markers];markers[this.selected]={...markers[this.selected],x:point(x),y:point(y)};this.save({...this.c,markers});}
+    render(){
+      if(!this.c)return;const c=this.c,root=this.body;this.markerForm=null;root.replaceChildren();
+      root.append(node('h3',this.t('Immagini della planimetria')),node('p',this.t('Carica una foto o un disegno direttamente in Home Assistant. La mappa notturna è facoltativa.')));
+      const images=node('div');images.className='images';
+      for(const [key,label] of [['image','Giorno'],['night_image','Notte (facoltativa)']]){
+        const box=node('div');box.className='file';box.append(node('strong',this.t(label)));
+        const input=node('input');input.type='file';input.accept='image/png,image/jpeg,image/gif';input.setAttribute('aria-label',this.t('Carica immagine')+' · '+this.t(label));
+        input.disabled=this.uploading||this.h?.user?.is_admin!==true||typeof this.h?.fetchWithAuth!=='function';
+        input.onchange=()=>{const file=input.files?.[0];if(file)this.upload(key,file);};box.append(input);
+        if(c[key]){const status=node('p',imagePath(c[key])?this.t('Immagine selezionata'):this.t('Percorso immagine non valido'));box.append(status,this.button('Rimuovi immagine',()=>{this.message='';this.save({...this.c,[key]:''});}));}
+        const advanced=node('details');advanced.append(node('summary',this.t('Usa un percorso esistente')));const field=node('label');field.className='path';field.append(node('span',this.t('Percorso locale immagine')));const path=node('input');path.type='text';path.placeholder='/local/ar-floorplan/giorno.webp';path.value=c[key]||'';path.onchange=()=>{const val=path.value.trim();if(val&&!imagePath(val)){this.message=this.t('Percorso immagine non valido');this.render();return;}this.message='';this.preview=key;this.save({...this.c,[key]:val});};field.append(path);advanced.append(field);box.append(advanced);images.append(box);
+      }
+      root.append(images,node('p',this.t('Le immagini restano su Home Assistant: non condividere i loro URL. I percorsi immagine possono essere accessibili a chi conosce il link.')));
+      if(this.h?.user?.is_admin!==true||typeof this.h?.fetchWithAuth!=='function')root.append(node('p',this.t('Caricamento non disponibile: accedi come amministratore oppure usa un percorso locale.')));
+      const status=node('p',this.message||'');status.className='status';status.setAttribute('role','status');root.append(status);
+      root.append(node('h3',this.t('Posiziona gli indicatori')));
+      const tabs=node('div');tabs.className='row';tabs.append(this.button('Giorno',()=>{this.preview='image';this.render();},this.preview==='image'),this.button('Notte (facoltativa)',()=>{this.preview='night_image';this.render();},this.preview==='night_image'));root.append(tabs);
+      root.append(node('p',this.t('Aggiungi un indicatore, scegli l’entità e tocca la mappa nel punto desiderato. Tocca un indicatore per spostarlo.')));
+      const stage=node('div');stage.className='preview';const path=imagePath(c[this.preview]||c.image);const img=node('img');img.alt=this.t('Planimetria della casa');const layer=node('div');layer.className='layer';layer.setAttribute('aria-disabled',String(this.selected<0));const empty=node('p',this.t('Carica un’immagine per vedere l’anteprima.'));empty.className='empty';img.hidden=true;layer.hidden=true;empty.hidden=false;
+      img.onload=()=>{img.hidden=false;layer.hidden=false;empty.hidden=true;};img.onerror=()=>{img.hidden=true;layer.hidden=true;empty.hidden=false;empty.textContent=this.t('Immagine non caricata. Verifica il percorso.');};
+      layer.onclick=event=>{if(this.selected<0||event.target!==layer)return;const rect=layer.getBoundingClientRect();if(rect.width&&rect.height)this.move((event.clientX-rect.left)*100/rect.width,(event.clientY-rect.top)*100/rect.height);};
+      c.markers.forEach((m,index)=>{const pin=node('button',String(index+1));pin.type='button';pin.className='pin'+(index===this.selected?' active':'');pin.style.left=m.x+'%';pin.style.top=m.y+'%';pin.setAttribute('aria-label',this.t('Indicatore ')+(index+1));pin.onclick=e=>{e.stopPropagation();this.selected=index;this.render();};layer.append(pin);});
+      stage.append(img,layer,empty);if(path)img.src=path;root.append(stage);
+      const add=this.button('Aggiungi indicatore',()=>{this.selected=c.markers.length;this.save({...c,markers:[...c.markers,{x:50,y:50}]});});root.append(add);
+      const list=node('div');list.className='list';c.markers.forEach((m,index)=>{const name=this.h?.states?.[m.entity]?.attributes?.friendly_name||m.entity||this.t('Indicatore ')+(index+1);const b=this.button(name,()=>{this.selected=index;this.render();},this.selected===index);list.append(b);});root.append(list);
+      const m=c.markers[this.selected];if(!m)return;
+      const panel=node('section');panel.className='settings';panel.append(node('strong',this.t('Indicatore ')+(this.selected+1)));
+      const form=this.markerForm=node('ha-form');form.hass=this.h;form.data={...m};form.schema=[{name:'entity',selector:{entity:{}}},{name:'icon',selector:{icon:{}}},{name:'show_value',selector:{boolean:{}}}];form.computeLabel=f=>({entity:this.t('Entità'),icon:this.t('Icona'),show_value:this.t('Mostra valore del sensore')})[f.name];
+      form.addEventListener('value-changed',e=>{const markers=[...this.c.markers];if(!markers[this.selected])return;markers[this.selected]={...markers[this.selected],...e.detail.value};this.save({...this.c,markers});});panel.append(form);
+      const advanced=node('details');advanced.append(node('summary',this.t('Posizione precisa (facoltativa)')));const coords=node('div');coords.className='coords';
+      for(const [k,label] of [['x','Posizione orizzontale %'],['y','Posizione verticale %']]){const l=node('label');l.append(node('span',this.t(label)));const input=node('input');input.type='number';input.min='0';input.max='100';input.step='0.1';input.value=String(m[k]);input.onchange=()=>{if(input.value!=='')this.move(k==='x'?input.value:m.x,k==='y'?input.value:m.y);};l.append(input);coords.append(l);}advanced.append(coords);panel.append(advanced);
+      panel.append(this.button('Rimuovi indicatore',()=>{const index=this.selected;this.selected=Math.min(index,c.markers.length-2);this.save({...c,markers:c.markers.filter((_,n)=>n!==index)});}));root.append(panel);
+    }
   }
   class Floorplan extends HTMLElement{
     static getStubConfig(){return {image:'',markers:[]};}
@@ -1529,15 +1599,18 @@ const tr=globalThis.ARGlassI18n.t;
     render(){
       if(!this.c)return;const c=this.c,root=this.shadowRoot;
       const image=this.h?.states?.['sun.sun']?.state==='below_horizon'&&c.night_image?c.night_image:c.image;
-      const usable=typeof image==='string'&&/^\/local\//.test(image);
-      const img=root.querySelector('img');img.hidden=!usable;root.querySelector('.empty').hidden=usable;
-      if(usable&&img.getAttribute('src')!==image)img.src=image;
-      const markers=root.querySelector('.markers');markers.replaceChildren();
+      const path=imagePath(image)||imagePath(c.image),usable=!!path;
+      const img=root.querySelector('img'),empty=root.querySelector('.empty');
+      img.onload=()=>{if(this._mapPath!==path)return;this._mapLoaded=true;img.hidden=false;empty.hidden=true;root.querySelector('.markers').hidden=false;};
+      img.onerror=()=>{if(this._mapPath!==path)return;this._mapLoaded=false;img.hidden=true;empty.hidden=false;empty.textContent=tr(this,'Immagine non caricata. Verifica il percorso.');root.querySelector('.markers').hidden=true;};
+      if(this._mapPath!==path){this._mapPath=path;this._mapLoaded=false;img.hidden=true;empty.hidden=false;empty.textContent=tr(this,usable?'Caricamento immagine…':'Configura la tua immagine e gli indicatori.');if(usable)img.src=path;else img.removeAttribute('src');}
+      if(!usable){img.hidden=true;empty.hidden=false;empty.textContent=tr(this,'Configura la tua immagine e gli indicatori.');}
+      const markers=root.querySelector('.markers');markers.hidden=!usable||img.hidden;markers.replaceChildren();
       if(!usable)return;
       for(const m of c.markers||[]){
         if(!m||typeof m.entity!=='string')continue;
         const e=this.h?.states?.[m.entity];if(!e)continue;
-        const b=node('button');b.style.left=Math.max(0,Math.min(100,Number(m.x)||0))+'%';b.style.top=Math.max(0,Math.min(100,Number(m.y)||0))+'%';
+        const b=node('button');b.style.left=point(m.x)+'%';b.style.top=point(m.y)+'%';
         b.title=e.attributes?.friendly_name||m.entity;b.setAttribute('aria-label',b.title);
         if(m.show_value)b.textContent=e.state+(e.attributes?.unit_of_measurement?' '+e.attributes.unit_of_measurement:'');
         else {const i=node('ha-icon');i.setAttribute('icon',m.icon||e.attributes?.icon||'mdi:circle');b.append(i);}
@@ -1548,6 +1621,7 @@ const tr=globalThis.ARGlassI18n.t;
     }
     getGridOptions(){return {columns:12,rows:'auto',min_columns:6};}
   }
+  globalThis.ARGlassFloorplan={imagePath,point};
   customElements.define(TAG+'-editor',FloorplanEditor);
   customElements.define(TAG,Floorplan);
   (window.customCards ||= []).push({type:TAG,get name(){return "AR Glass Dashboard · "+tr(null,"Planimetria");},get description(){return tr(null,"Immagini personali giorno e notte e indicatori posizionabili.");}});
@@ -3146,7 +3220,7 @@ const tr=globalThis.ARGlassI18n.t;
       for(const [key,value] of [['device_giorno_entities',model.energyDeviceDay],['device_settimana_entities',model.energyDeviceWeek],['device_mese_entities',model.energyDeviceMonth],['device_anno_entities',model.energyDeviceYear],['device_power_entities',model.energyDevicePower]]){const ids=sensorList(value);if(ids.length)card[key]=ids;}
       pages.push(view(t('Energia'),'energia',[grid([card],2)]));
     }
-    if(f.floorplan)extras.push({type:prefix+'floorplan',image:'',markers:[]});
+    if(f.floorplan)extras.push({type:prefix+'floorplan',image:'',markers:[],...floorplanFields(model.floorplan)});
     if(f.battery){
       extras.push({type:prefix+'battery',profile:'all',display:'summary',auto_detect:true,navigation_path:'/'+root+'/batterie',grid_options:{columns:6,rows:'auto'}});
       pages.push({title:t('Centro batterie'),path:'batterie',subview:true,type:'panel',cards:[{type:prefix+'battery',profile:'all',display:'detail',auto_detect:true,warning:50,critical:20}]});
@@ -3183,6 +3257,19 @@ const tr=globalThis.ARGlassI18n.t;
   }
 
   const Manager=globalThis.ARGlassManager;
+  function floorplanFields(c){const out={};for(const k of ['image','night_image','markers'])if(c&&Object.hasOwn(c,k))out[k]=Manager.clone(c[k]);return out;}
+  function homeFloorplans(cfg){const h=cfg?.views?.find(v=>v.path==='home');return [...(h?.cards||[]),...(h?.sections||[]).flatMap(s=>s.cards||[])].filter(c=>c.type===prefix+'floorplan');}
+  // Adopt only the three editable floorplan fields from the actual saved card.
+  // Concurrent changes are still rejected by the normal full-config comparison.
+  function adoptFloorplan(model,baseline,live){
+    const from=homeFloorplans(live),to=homeFloorplans(baseline);
+    if(from.length===1&&to.length===1&&model.features.floorplan){
+      model.floorplan=floorplanFields(from[0]);
+      for(const k of ['image','night_image','markers']){if(Object.hasOwn(from[0],k))to[0][k]=Manager.clone(from[0][k]);else delete to[0][k];}
+      return true;
+    }
+    return from.length===0&&to.length===0;
+  }
   function prepareModel(model){
     const m=Manager.clone(model);m.destination='current';
     const used=new Set(['home','aria','energia','batterie','pulizia','sicurezza','configurazione',m.settingsPath].filter(Boolean));
@@ -3304,6 +3391,7 @@ const tr=globalThis.ARGlassI18n.t;
           this.model=Manager.infer(cfg,path,languageOf(this.h));this.model=prepareModel(this.model);this.baseline=buildConfig(this.model,this.h.states||{});this.imported=true;
         }
         if(!Array.isArray(this.model.rooms)||!this.model.features||this.model.path!==path)throw Error('not-generated');
+        this.floorplanManaged=adoptFloorplan(this.model,this.baseline,cfg);
         this.model.settingsPath=entry.view.path;
         if((this.baseline.views||[]).some(v=>v.path===entry.view.path))throw Error('not-generated');
         this.model.destination='current';this.nameTouched=true;this.pathTouched=true;this.destinationTouched=true;
@@ -3795,6 +3883,18 @@ const tr=globalThis.ARGlassI18n.t;
         checks.append(this.check(label,f[key],v=>{f[key]=v;if(v)this.suggestFeature(key);this.render();}));
       }
       main.append(checks);
+      if(f.floorplan){
+        const section=create('section');section.className='room-panel spaced';
+        section.append(create('h3',this.t('Planimetria')));
+        if(this.manage&&this.floorplanManaged===false)section.append(create('p',tr(this,'Modifica la planimetria esistente direttamente dalla card Home.')));
+        else{
+          const editor=create('ar-glass-universal-floorplan-editor');
+          editor.hass=this.h;editor.setConfig(this.model.floorplan||{image:'',markers:[]});
+          editor.addEventListener('config-changed',e=>{e.stopPropagation();this.model.floorplan=floorplanFields(e.detail.config);});
+          section.append(editor);
+        }
+        main.append(section);
+      }
       if(f.air){const airFields=create('div');airFields.className='fields spaced';
         for(const [k,label] of [['air',this.t('Qualità dell’aria')],['humidity',this.t('Umidità')],['pm','PM2.5'],['tvoc','TVOC']])airFields.append(this.entityField(label,this.model[k],v=>this.model[k]=v,id=>id===this.model[k]||globalThis.ARGlassAir.matches(id,this.h?.states?.[id],k)));
         main.append(create('h3',this.t('Qualità dell’aria')),airFields);

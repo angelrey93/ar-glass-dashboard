@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.0.0-rc.2 — Visual floor plan setup
+- Upload PNG, JPEG or GIF images directly to Home Assistant using its image upload endpoint (administrator, up to 9 MB); keep local-path compatibility, including existing WebP images.
+- Preview day/night images and position entity markers by clicking or tapping; optional numeric position fields remain available.
+- Use the same editor in guided setup and managed settings; adopt existing saved map images and marker fields without overwriting other customizations.
+- Local image validation, visible errors, and no external image URLs. Added bilingual floor plan guide and regression tests.
+
 ## v1.0.0-rc.1 — Release candidate hardening
 - Increase room icons (34 px standard, 28 px compact) and temperature labels (15–22 px standard, 14 px very narrow); display Celsius and Fahrenheit.
 - Require consistent confirmation and current capabilities for Security center arming; no direct disarm or PIN bypass. Require affirmative admin status for wizard writes.

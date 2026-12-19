@@ -354,6 +354,25 @@ const gather=e=>[e.textContent,...e.children.flatMap(gather)].join(' ');
   // Non-linked metrics have no interval; linked/header intervals are released.
   let timers=0,cleared=0;ctx.setInterval=()=>++timers;ctx.clearInterval=()=>cleared++;
   const metric=new Overview();metric.setConfig({mode:'metric',entity:'sensor.demo'});metric.connectedCallback();assert.equal(timers,0);metric.setConfig({mode:'header'});metric.connectedCallback();assert.equal(timers,1);metric.disconnectedCallback();assert.equal(cleared,1);
+  // Floor plan: safe local/HA-upload URLs and adoption of already edited map fields.
+  const fp=ctx.ARGlassFloorplan;const imageId='a'.repeat(32);
+  assert.equal(fp.imagePath('/local/ar-floorplan/giorno.webp'),'/local/ar-floorplan/giorno.webp');
+  assert.equal(fp.imagePath('media-source://image_upload/'+imageId),'/api/image/serve/'+imageId+'/original');
+  assert.equal(fp.imagePath('https://outside.example/map.png'),'');assert.equal(fp.imagePath('/local/%2e%2e/config'),'');assert.equal(fp.point(105),100);assert.equal(fp.point(22.345),22.3);
+  const mapModel=Manager.clone(oldSettings.managed_model);mapModel.features.floorplan=true;
+  const mapConfig=Setup.buildConfig(mapModel,ui.h.states);
+  const savedMap=mapConfig.views[0].sections.flatMap(s=>s.cards).find(c=>c.type==='custom:ar-glass-universal-floorplan');
+  savedMap.image='/local/old.webp';savedMap.markers=[{entity:'light.demo',x:20,y:30}];savedMap.custom_setting='keep';
+  const mapSetup=new Setup();mapSetup.setConfig(Manager.settingsCard(mapConfig));mapSetup.hass={...ui.h,user:{is_admin:true},callWS:async req=>{
+    if(req.type==='lovelace/dashboards/list')return [{url_path:path,mode:'storage'}];
+    if(req.type==='lovelace/config')return Manager.clone(mapConfig);
+    return ui.h.callWS(req);
+  }};await mapSetup.startPromise;assert(mapSetup.ready);assert.equal(mapSetup.model.floorplan.image,'/local/old.webp');
+  mapSetup.model.floorplan.markers[0].x=67;
+  const mapNext=Setup.buildConfig(mapSetup.targetModel(),ui.h.states);
+  const mapMerged=Manager.plan(mapSetup.baseline,mapConfig,mapNext,Manager.settingsCard(mapNext));
+  const mergedMap=mapMerged.views[0].sections.flatMap(s=>s.cards).find(c=>c.type==='custom:ar-glass-universal-floorplan');
+  assert.equal(mergedMap.image,'/local/old.webp');assert.equal(mergedMap.markers[0].x,67);assert.equal(mergedMap.custom_setting,'keep');
   ctx.location=previousLocation;
   const roomCard=new (tags.get('ar-glass-universal-room'))();roomCard.setConfig({profile:'cucina'});roomCard.hass={locale:{language:locale},states:{}};
   assert.equal(roomCard.$('name').textContent,room);
