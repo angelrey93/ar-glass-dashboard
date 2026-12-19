@@ -10,6 +10,7 @@ A glass-style, customizable dashboard and card collection for Home Assistant.
 ![Status: release candidate](https://img.shields.io/badge/status-release%20candidate-orange)
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue)
 ![Languages: IT EN](https://img.shields.io/badge/languages-IT%20%7C%20EN-7dd3fc)
+[![Support via PayPal](https://img.shields.io/badge/Support%20the%20project-PayPal-0070BA?logo=paypal&logoColor=white)](https://www.paypal.me/reitanoangelo)
 
 [English](#english) · [Italiano](#italiano) · [Quick start / Guida rapida](docs/SETUP.md) · [Ring Intercom](docs/INTERCOM.md) · [Energy / Energia](docs/ENERGY.md)
 </div>
@@ -227,4 +228,11 @@ node tools/test-localization-node.cjs
 
 The dependency-free test exercises catalog registration, editor schemas, guided setup, localization, switch state and selected visual states. It does not operate real devices. Optional browser tests: install Playwright with Chromium and run `node tools/test-localization.cjs`.
 
-License: [MIT](LICENSE). Contributions and reproducible beta reports are welcome. Donations will be configured later.
+License: [MIT](LICENSE). Contributions and reproducible beta reports are welcome.
+
+## Support the project / Sostieni il progetto
+
+AR Glass Dashboard is free and open source. If you find it useful and wish to support ongoing development, documentation and testing, you can make a voluntary donation via [PayPal.Me](https://www.paypal.me/reitanoangelo). Donations are entirely optional and do not unlock features, subscriptions or priority support.
+
+AR Glass Dashboard è gratuito e open source. Se desideri sostenere lo sviluppo, la documentazione e i test, puoi effettuare una donazione volontaria tramite [PayPal.Me](https://www.paypal.me/reitanoangelo). Le donazioni sono facoltative e non sbloccano funzionalità, abbonamenti o assistenza prioritaria.
+
