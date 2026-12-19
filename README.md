@@ -32,7 +32,7 @@ Anteprime illustrative basate sul design della dashboard, con entità e valori f
 
 ## English
 
-> **Release candidate v1.0.0-rc.2 (development branch).** Automated simulated checks passed. The complete real-device and multi-household test is pending. Start with a separate test dashboard and non-critical devices. The project is independent and not affiliated with Home Assistant, its Marketplace or HACS.
+> **Release candidate v1.0.0-rc.3 (development branch).** Automated simulated checks passed. The complete real-device and multi-household test is pending. Start with a separate test dashboard and non-critical devices. The project is independent and not affiliated with Home Assistant, its Marketplace or HACS.
 
 ### Features
 
@@ -73,7 +73,7 @@ This is a custom repository, not a listing in the default HACS catalog. See the 
 1. Download `ar-glass-dashboard.js` from the repository at the [published release tag](https://github.com/angelrey93/ar-glass-dashboard/releases).
 2. Copy it to `/config/www/ar-glass-dashboard/ar-glass-dashboard.js` on Home Assistant (create the directory if needed).
 3. Open **Settings → Dashboards → Resources** (enable advanced mode in your profile if necessary).
-4. Add `/local/ar-glass-dashboard/ar-glass-dashboard.js?v=1.0.0-rc.2` as a **JavaScript module**. Reload the browser.
+4. Add `/local/ar-glass-dashboard/ar-glass-dashboard.js?v=1.0.0-rc.3` as a **JavaScript module**. Reload the browser.
 5. Update an older Universal installation by replacing its existing resource rather than loading both bundles. Existing card IDs remain compatible.
 
 ### Guided setup
@@ -97,6 +97,8 @@ New in v0.9.0: read-only dashboard diagnostics, anonymous aggregate report and i
 New in v1.0.0-rc.1: larger room icons and temperatures, Fahrenheit display support, consistent alarm confirmation, restricted robot map requests and reduced idle rendering. The [release checklist](docs/RELEASE-CHECKLIST.md) distinguishes automated coverage from required real-device testing.
 
 New in v1.0.0-rc.2: native image upload and visual marker placement in the floor plan editor and guided setup. [Floor plan guide](docs/FLOORPLAN.md).
+
+New in v1.0.0-rc.3: temperature markers can open a selected room; other markers keep the native entity panel. [Floor plan guide](docs/FLOORPLAN.md).
 
 ### Requirements and dependencies
 
@@ -123,7 +125,7 @@ See [quick start and updates](docs/SETUP.md), [Ring Intercom](docs/INTERCOM.md),
 
 ## Italiano
 
-> **Release candidate v1.0.0-rc.2 (ramo di sviluppo).** I controlli automatici simulati sono riusciti. Il collaudo completo su dispositivi reali e abitazioni diverse è ancora da effettuare. Inizia con una dashboard di prova separata e dispositivi non critici. Progetto indipendente, non affiliato a Home Assistant, al suo Marketplace o a HACS.
+> **Release candidate v1.0.0-rc.3 (ramo di sviluppo).** I controlli automatici simulati sono riusciti. Il collaudo completo su dispositivi reali e abitazioni diverse è ancora da effettuare. Inizia con una dashboard di prova separata e dispositivi non critici. Progetto indipendente, non affiliato a Home Assistant, al suo Marketplace o a HACS.
 
 ### Funzioni
 
@@ -164,7 +166,7 @@ Il progetto è predisposto come repository personalizzato; non è ancora present
 1. Scarica `ar-glass-dashboard.js` dal repository alla [versione pubblicata](https://github.com/angelrey93/ar-glass-dashboard/releases).
 2. Copialo in `/config/www/ar-glass-dashboard/ar-glass-dashboard.js` (crea la cartella se mancante).
 3. In Home Assistant apri **Impostazioni → Dashboard → Risorse** (se necessario abilita la modalità avanzata nel profilo).
-4. Aggiungi `/local/ar-glass-dashboard/ar-glass-dashboard.js?v=1.0.0-rc.2` come **Modulo JavaScript**. Ricarica il browser.
+4. Aggiungi `/local/ar-glass-dashboard/ar-glass-dashboard.js?v=1.0.0-rc.3` come **Modulo JavaScript**. Ricarica il browser.
 5. Se possiedi una precedente installazione Universal, sostituisci la risorsa esistente. Gli ID tecnici delle card rimangono compatibili.
 
 ### Configurazione guidata
@@ -188,6 +190,8 @@ Novità v0.9.0: diagnostica in sola lettura, riepilogo anonimo aggregato e layou
 Novità v1.0.0-rc.1: icone e temperature delle stanze più grandi, visualizzazione Fahrenheit, conferme allarme uniformi, richieste mappe robot limitate e aggiornamenti grafici ridotti. La [checklist release](docs/RELEASE-CHECKLIST.md) distingue test automatici e prove reali necessarie.
 
 Novità v1.0.0-rc.2: caricamento immagini e posizionamento visuale degli indicatori nell'editor e nella configurazione guidata. [Guida planimetria](docs/FLOORPLAN.md).
+
+Novità v1.0.0-rc.3: gli indicatori temperatura possono aprire la stanza associata; gli altri mantengono il pannello nativo. [Guida planimetria](docs/FLOORPLAN.md).
 
 ### Requisiti e dipendenze
 

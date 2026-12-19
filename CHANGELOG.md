@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.0.0-rc.3 — Temperature room navigation
+- Link temperature markers to existing AR Glass room pages without YAML; suggest the room automatically when the configured sensor matches exactly one room.
+- Store a dashboard-relative room path and show a localized live temperature; keep the native entity panel for other indicators and unlinked temperature markers.
+- Preserve existing maps, add Italian/English guides and browser navigation tests.
+
 ## v1.0.0-rc.2 — Visual floor plan setup
 - Upload PNG, JPEG or GIF images directly to Home Assistant using its image upload endpoint (administrator, up to 9 MB); keep local-path compatibility, including existing WebP images.
 - Preview day/night images and position entity markers by clicking or tapping; optional numeric position fields remain available.

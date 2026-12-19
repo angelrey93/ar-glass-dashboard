@@ -24,9 +24,9 @@
 | Batterie | Centro automatico, verificare che le entità siano effettive batterie. |
 | Planimetria | Facoltativa; carica l'immagine o usa `/local/`, poi scegli e posiziona gli indicatori. [Guida](FLOORPLAN.md). |
 
-### Planimetria visuale (v1.0.0-rc.2)
+### Planimetria visuale (v1.0.0-rc.2 e successive)
 
-Nella fase **Funzioni** attiva Planimetria. Carica un'immagine PNG/JPG/GIF dal dispositivo, aggiungi un indicatore, scegli l'entità e tocca la posizione sulla mappa. L'immagine notturna è facoltativa. Puoi usare gli stessi controlli da **Impostazioni → Funzioni** o dall'editor della card Planimetria sulla Home. Le immagini locali già presenti in `/local/` restano compatibili. Leggi la [guida completa](FLOORPLAN.md) per formati, privacy, salvataggio e risoluzione dei problemi.
+Nella fase **Funzioni** attiva Planimetria. Carica un'immagine PNG/JPG/GIF dal dispositivo, aggiungi un indicatore, scegli l'entità e tocca la posizione sulla mappa. L'immagine notturna è facoltativa. Puoi usare gli stessi controlli da **Impostazioni → Funzioni** o dall'editor della card Planimetria sulla Home. Le immagini locali già presenti in `/local/` restano compatibili. Dalla rc.3 seleziona un sensore temperatura e la stanza da aprire al tocco; gli altri indicatori mantengono il pannello nativo. Leggi la [guida completa](FLOORPLAN.md) per formati, privacy, salvataggio e risoluzione dei problemi.
 
 ### Centro configurazione permanente (v0.7.0)
 
@@ -103,9 +103,9 @@ Se non usi la pagina Aria, imposta esplicitamente l'entità del sensore con l'ed
 
 Air: select distinct air-quality, humidity, PM2.5 and TVOC sensors. Energy: consult [ENERGY.md](ENERGY.md). Security: select an `alarm_control_panel.*`; available modes depend on capabilities, PIN is native and disarm always opens the native panel. Intercom: follow [INTERCOM.md](INTERCOM.md). Cleaning: `vacuum.*`. Batteries: check automatic detection. Floor plan: upload your image and visually place markers; see [guide](FLOORPLAN.md).
 
-### Visual floor plan (v1.0.0-rc.2)
+### Visual floor plan (v1.0.0-rc.2 and later)
 
-Enable Floor plan in **Features**. Upload a PNG/JPG/GIF image, add an entity marker and tap its position. Night image is optional. The same editor is available in **Settings → Features** and from the Home floor plan card editor. Existing `/local/` images remain supported. See [full guide](FLOORPLAN.md).
+Enable Floor plan in **Features**. Upload a PNG/JPG/GIF image, add an entity marker and tap its position. Night image is optional. The same editor is available in **Settings → Features** and from the Home floor plan card editor. Existing `/local/` images remain supported. Since rc.3, temperature markers can open their selected room. See [full guide](FLOORPLAN.md).
 
 ### Permanent configuration center (v0.7.0)
 

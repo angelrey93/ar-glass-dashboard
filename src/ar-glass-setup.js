@@ -1018,6 +1018,8 @@ const tr=globalThis.ARGlassI18n.t;
         if(this.manage&&this.floorplanManaged===false)section.append(create('p',tr(this,'Modifica la planimetria esistente direttamente dalla card Home.')));
         else{
           const editor=create('ar-glass-universal-floorplan-editor');
+          const model=prepareModel(this.targetModel());
+          editor.roomOptions=model.rooms.filter(r=>r.selected&&r.name.trim()).map(r=>({path:r.pagePath,name:r.name,temperature:r.temperature||''}));
           editor.hass=this.h;editor.setConfig(this.model.floorplan||{image:'',markers:[]});
           editor.addEventListener('config-changed',e=>{e.stopPropagation();this.model.floorplan=floorplanFields(e.detail.config);});
           section.append(editor);

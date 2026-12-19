@@ -356,6 +356,13 @@ const gather=e=>[e.textContent,...e.children.flatMap(gather)].join(' ');
   const metric=new Overview();metric.setConfig({mode:'metric',entity:'sensor.demo'});metric.connectedCallback();assert.equal(timers,0);metric.setConfig({mode:'header'});metric.connectedCallback();assert.equal(timers,1);metric.disconnectedCallback();assert.equal(cleared,1);
   // Floor plan: safe local/HA-upload URLs and adoption of already edited map fields.
   const fp=ctx.ARGlassFloorplan;const imageId='a'.repeat(32);
+  const ts={state:'21.2',attributes:{device_class:'temperature',unit_of_measurement:'°C'}};
+  assert.equal(fp.roomDestination({entity:'sensor.temp',room_path:'cucina'},ts,'/ar-test/home'),'/ar-test/cucina');
+  assert.equal(fp.roomDestination({entity:'light.demo',room_path:'cucina'},ts,'/ar-test/home'),'');
+  assert.equal(fp.roomDestination({entity:'sensor.temp',room_path:'https://outside.example'},ts,'/ar-test/home'),'');
+  assert.equal(fp.roomDestination({entity:'sensor.temp',room_path:'../settings'},ts,'/ar-test/home'),'');
+  const rooms=fp.roomOptionsFromConfig({views:[{path:'home',cards:[{type:'custom:ar-glass-universal-room',name:'Kitchen',navigation_path:'/ar-test/cucina',temperature_entity:'sensor.temp'},{type:'custom:ar-glass-universal-room',name:'Broken',navigation_path:'/ar-test/missing'}]},{path:'cucina'}]},'ar-test');
+  assert.equal(rooms.length,1);assert.equal(rooms[0].temperature,'sensor.temp');
   assert.equal(fp.imagePath('/local/ar-floorplan/giorno.webp'),'/local/ar-floorplan/giorno.webp');
   assert.equal(fp.imagePath('media-source://image_upload/'+imageId),'/api/image/serve/'+imageId+'/original');
   assert.equal(fp.imagePath('https://outside.example/map.png'),'');assert.equal(fp.imagePath('/local/%2e%2e/config'),'');assert.equal(fp.point(105),100);assert.equal(fp.point(22.345),22.3);

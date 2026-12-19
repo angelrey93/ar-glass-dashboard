@@ -1,5 +1,10 @@
 (() => {
 const en={
+  "Apri stanza al tocco":"Open room on tap",
+  "Pannello entità (predefinito)":"Entity panel (default)",
+  "Stanza non rilevata":"Room not detected",
+  "Solo gli indicatori di temperatura possono aprire una stanza.":"Only temperature markers can open a room.",
+  "Nessuna stanza rilevata. Configura le stanze nella procedura guidata.":"No rooms detected. Configure rooms in guided setup.",
   "Immagini della planimetria":"Floor plan images",
   "Carica una foto o un disegno direttamente in Home Assistant. La mappa notturna è facoltativa.":"Upload a photo or drawing directly to Home Assistant. The night image is optional.",
   "Giorno":"Day",

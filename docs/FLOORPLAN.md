@@ -20,7 +20,14 @@
 2. Scegli l'entità (luce, sensore, clima ecc.) e facoltativamente l'icona. Abilita **Mostra valore del sensore** per visualizzarne lo stato.
 3. Tocca o clicca sulla mappa per posizionare l'indicatore. Tocca un indicatore numerato o sceglilo dalla lista per riposizionarlo. Per una regolazione via tastiera usa **Posizione precisa** (X/Y in percentuale).
 4. Ripeti per ogni dispositivo. Salva nel riepilogo del wizard o nel normale editor Home Assistant.
-5. In visualizzazione, il tocco di un indicatore apre il pannello nativo dell'entità, senza inviare automaticamente comandi.
+5. In visualizzazione, il tocco apre il pannello nativo dell'entità per gli indicatori non associati a una stanza. Nessun comando viene inviato automaticamente.
+
+### Temperatura che apre la stanza (v1.0.0-rc.3)
+
+- Seleziona un sensore di temperatura (classe temperatura o unità °C/°F). Compare **Apri stanza al tocco**. Scegli la stanza; se il sensore corrisponde esattamente a una sola stanza configurata, viene proposta automaticamente.
+- Il valore rimane visibile sulla mappa. Toccalo per aprire la pagina della stanza nella stessa dashboard. Seleziona **Pannello entità (predefinito)** per mantenere il comportamento precedente.
+- Il collegamento usa il percorso stabile della stanza, non il suo nome. Se elimini una stanza, controlla o rimuovi l'associazione nella mappa. Se il configuratore non rileva stanze, configura prima le stanze o usa Impostazioni → Funzioni.
+- Gli altri indicatori continuano ad aprire il pannello nativo; nessuna accensione, spegnimento o modifica di dispositivo viene effettuata.
 
 ### Privacy e problemi
 
@@ -34,7 +41,7 @@ Enable **Floor plan** under **Features** during guided setup, or open **Settings
 
 - Upload a PNG, JPEG or GIF image (up to 9 MB) from your device; optional night image should use identical dimensions/aspect ratio. The image is uploaded to Home Assistant, not an AR Glass server. Alternatively use **Use an existing path**, e.g. `/local/ar-floorplan/day.webp`. Native uploaded-image references are supported. External URLs are rejected.
 - Press **Add marker**, choose its entity and optional icon/value, then click or tap the desired position on the preview. Select a numbered pin or list item to move it. **Precise position** provides keyboard-accessible numeric X/Y fields. Save in the wizard review or HA card editor.
-- In normal view a marker opens the native entity panel; it does not automatically send commands.
+- In normal view, unlinked markers open the native entity panel and never send commands. Since v1.0.0-rc.3, temperature sensors (temperature class or °C/°F unit) expose **Open room on tap**. Select a room; a unique matching room sensor is suggested automatically. The live value opens that room in the same dashboard. Choose **Entity panel (default)** to restore native behavior. Links use stable relative room paths; review associations after deleting a room. Other marker types retain the native panel.
 - Upload needs an administrator and HA's image service. If unavailable, use a local path. Images served via HA upload/local URLs may be accessible without authentication to anyone who knows the URL. Do not share private floor plans, URLs or unredacted backups. Uploading stores the file immediately; cancelling the dashboard or removing the reference does not delete the uploaded file. Manage unused files via HA, checking other references first.
 - If an image fails to load, check format, size, permissions and path. Convert WebP/HEIC to PNG/JPEG for upload, or use a WebP already in `/local/`. Back up your dashboard and images.
 
