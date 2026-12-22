@@ -9,9 +9,9 @@
 1. Installa AR Glass tramite il metodo adatto alla tua versione di Home Assistant, descritto nel [README](../README.md). Accedi come amministratore. Integra i dispositivi in HA prima di procedere; assegna loro le aree in Impostazioni → Aree, etichette e zone / Dispositivi e servizi.
 2. Crea una dashboard nuova e vuota, distinta da quella operativa. Aggiungi la scheda **AR Glass Dashboard · Configurazione guidata**. Se serve, usa il tipo manuale `custom:ar-glass-universal-setup` oppure [setup-dashboard.yaml](../setup-dashboard.yaml) solo in una dashboard vuota.
 3. **Casa:** modalità rapida predefinita. Imposta nome e scegli il meteo da un'entità `weather.*`. Se ce n'è una sola viene proposta; puoi cambiarla oppure ometterla. La modalità completa espone URL, layout, colori e icone. Se la dashboard contiene altre card, il wizard non la sovrascrive: crea una nuova dashboard.
-4. **Stanze:** conferma le aree rilevate e apri solo quelle da modificare. I dispositivi sono raggruppati per dispositivo fisico; le entità tecniche sono nascoste di default. Cerca per nome, area o ID, usa i filtri di categoria e, se necessario, mostra le entità avanzate. Le entità senza area o di un'altra stanza si aggiungono manualmente. Verifica eventuali gruppi di luci per evitare doppioni.
+4. **Stanze:** conferma le aree rilevate e apri solo quelle da modificare. I dispositivi sono raggruppati per dispositivo fisico; le entità tecniche sono nascoste di default. Cerca per nome, area o ID, usa i filtri di categoria e, se necessario, mostra le entità avanzate. Le entità senza area sono visibili nella stanza e si aggiungono manualmente. **Mostra tutte le entità visibili** rimuove i filtri di area e categoria. Verifica eventuali gruppi di luci per evitare doppioni.
 5. **Funzioni:** seleziona i centri che desideri. I campi Aria, Sicurezza e Citofono sono subito accessibili; dettagli aggiuntivi sono sotto «Personalizza le funzioni» o nella modalità completa. Puoi cambiare modalità senza perdere le selezioni.
-6. **Riepilogo:** controlla le stanze e le funzioni. Crea la nuova dashboard oppure sostituisci la sola procedura guidata se la destinazione è vuota. Se il salvataggio non riesce, il wizard permette di copiare la configurazione per una nuova dashboard.
+6. **Riepilogo:** controlla le stanze e le funzioni. Lascia **Crea nuova dashboard** per usare la destinazione separata proposta. Se hai preparato una dashboard con la sola scheda di configurazione, puoi sceglierla esplicitamente come destinazione. Se il salvataggio non riesce, il wizard permette di copiare la configurazione per una nuova dashboard.
 
 | Funzione | Cosa selezionare |
 |---|---|
@@ -23,6 +23,8 @@
 | Pulizia | Entità `vacuum.*`; funzioni avanzate dipendono dall'integrazione. |
 | Batterie | Centro automatico, verificare che le entità siano effettive batterie. |
 | Planimetria | Facoltativa; carica l'immagine o usa `/local/`, poi scegli e posiziona gli indicatori. [Guida](FLOORPLAN.md). |
+
+Se un dispositivo manca, cerca prima il suo nome in **Impostazioni → Dispositivi e servizi → Entità** di Home Assistant. Se è presente, apri una stanza in AR Glass e cerca per nome o ID. Se non ha un'area, puoi sceglierlo comunque. Le entità disabilitate o nascoste restano escluse. Se un registro non risponde, il configuratore usa quelli che sono disponibili e la ricerca manuale resta attiva.
 
 ### Planimetria visuale (v1.0.0-rc.2 e successive)
 
@@ -97,11 +99,13 @@ Se non usi la pagina Aria, imposta esplicitamente l'entità del sensore con l'ed
 1. Install the JavaScript module as described in the [README](../README.md); sign in to HA as an administrator. Devices must already be integrated; organize their areas in HA.
 2. Create a separate empty test dashboard and add **AR Glass Dashboard · Guided setup** (manual type: `custom:ar-glass-universal-setup`). The [setup YAML](../setup-dashboard.yaml) is for an empty dashboard only.
 3. **Home:** default Quick setup asks for essential choices; select the home name and `weather.*` entity. A single weather entity is suggested. Full setup adds URL, layout, colors and icons.
-4. **Rooms:** confirm detected areas. Open room details only to customize; devices are grouped by physical device and technical entities hidden by default. Search across areas by entity/device name, use categories or advanced filters and manually add incorrectly assigned or unassigned entities. Check group-versus-individual controls to avoid duplicates.
+4. **Rooms:** confirm detected areas. Open room details only to customize; devices are grouped by physical device and technical entities hidden by default. Search across areas by entity/device name. Unassigned entities are shown for manual selection, and **Show all visible entities** clears area and category filters. Check group-versus-individual controls to avoid duplicates.
 5. **Features:** enable only the centers you want. Air, Security and Intercom fields are shown when those centers are enabled. Use Customize features or Full setup for extra options. Switching modes retains choices.
-6. **Review:** check selections and create the dashboard. The wizard only replaces an otherwise empty setup dashboard; it does not overwrite existing dashboards. If saving fails, copy the proposed configuration to a new dashboard.
+6. **Review:** check selections and create the dashboard. A separate dashboard is the default destination. You can explicitly replace the guided setup card on a dedicated dashboard containing only that card. If saving fails, copy the proposed configuration to a new dashboard.
 
 Air: select distinct air-quality, humidity, PM2.5 and TVOC sensors. Energy: consult [ENERGY.md](ENERGY.md). Security: select an `alarm_control_panel.*`; available modes depend on capabilities, PIN is native and disarm always opens the native panel. Intercom: follow [INTERCOM.md](INTERCOM.md). Cleaning: `vacuum.*`. Batteries: check automatic detection. Floor plan: upload your image and visually place markers; see [guide](FLOORPLAN.md).
+
+If a device is missing, first check **Settings → Devices & services → Entities** in Home Assistant. If the entity exists, open a room in AR Glass and search by name or ID. You can add entities without an area manually. Disabled or hidden entities remain excluded. If a registry is unavailable, the wizard uses the remaining registry data and manual search still works.
 
 ### Visual floor plan (v1.0.0-rc.2 and later)
 

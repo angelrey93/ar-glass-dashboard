@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.0.0-rc.4
+
+- Default to a separate dashboard. Reusing the current wizard dashboard requires an explicit selection and confirmation with its URL.
+- Keep available registry results when another registry fails. Show unassigned entities for manual selection and provide a control to show all visible entities.
+- Warn in the review when no entities are associated with the selected rooms.
+
 ## v1.0.0-rc.3 — Temperature room navigation
 - Link temperature markers to existing AR Glass room pages without YAML; suggest the room automatically when the configured sensor matches exactly one room.
 - Store a dashboard-relative room path and show a localized live temperature; keep the native entity panel for other indicators and unlinked temperature markers.

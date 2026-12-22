@@ -1,6 +1,6 @@
 # Release candidate checklist / Checklist release candidate
 
-## v1.0.0-rc.3
+## v1.0.0-rc.4
 
 The project remains independent and experimental until the real-device checks below are completed. / Il progetto resta indipendente e sperimentale finché non vengono completate le prove reali.
 

@@ -2920,6 +2920,11 @@ window.customCards=window.customCards||[];if(!window.customCards.some(c=>c.type=
 const tr=globalThis.ARGlassI18n.t;
 
   const translations={
+  "Nessuna entità associata alle stanze. Torna a Stanze per aggiungere i dispositivi.":"No entities are assigned to rooms. Go back to Rooms to add devices.",
+  "Sostituisci la scheda di configurazione su questa dashboard":"Replace the setup card on this dashboard",
+  "Alcuni registri non sono disponibili. Puoi comunque cercare le entità visibili a Home Assistant.":"Some registries are unavailable. You can still search the entities visible to Home Assistant.",
+  "Mostra tutte le entità visibili":"Show all visible entities",
+  "Sostituire la scheda di configurazione nella dashboard /{path}?":"Replace the setup card in the /{path} dashboard?",
   "Diagnostica dashboard":"Dashboard diagnostics",
   "Verifica dashboard salvata":"Check saved dashboard",
   "Analisi in corso…":"Checking…",
@@ -3337,12 +3342,14 @@ const tr=globalThis.ARGlassI18n.t;
   function wizardOnly(config){
     const views=config?.views;
     if(!Array.isArray(views)||views.length!==1)return false;
-    const v=views[0];
-    if(v.badges?.length||v.header?.card||v.footer?.card)return false;
-    const cards=[...(v.cards||[]),...(v.sections||[]).flatMap(section=>section.cards||[])];
-    // A Sections dashboard can contain an automatically generated section heading.
-    const content=cards.filter(card=>card.type!=='heading');
-    return content.length===1&&content[0].type===prefix+'setup';
+    if(Object.keys(config).some(key=>!['views','title'].includes(key)))return false;
+    const view=views[0], sections=view.sections||[];
+    if(view.badges?.length||view.header||view.footer||view.background||view.theme||view.visibility?.length)return false;
+    if(sections.length>1||sections.some(section=>section.visibility?.length||section.badges?.length))return false;
+    const cards=[...(view.cards||[]),...sections.flatMap(section=>section.cards||[])];
+    // HA can create this placeholder automatically in a new Sections view.
+    const content=cards.filter(card=>card.type!=='heading'||!['New section','Nuova sezione'].includes(card.heading));
+    return content.length===1&&content[0].type===prefix+'setup'&&content[0].mode!=='manage';
   }
   const controls=new Set(['light','cover','climate','switch','fan','media_player','vacuum','input_boolean']);
   const energyModes=[
@@ -3440,7 +3447,7 @@ const tr=globalThis.ARGlassI18n.t;
         this.floorplanManaged=adoptFloorplan(this.model,this.baseline,cfg);
         this.model.settingsPath=entry.view.path;
         if((this.baseline.views||[]).some(v=>v.path===entry.view.path))throw Error('not-generated');
-        this.model.destination='current';this.nameTouched=true;this.pathTouched=true;this.destinationTouched=true;
+        this.model.destination='current';this.nameTouched=true;this.pathTouched=true;
         this.manualCount=this.model.rooms.reduce((n,r)=>Math.max(n,Number(/^manual-(\d+)$/.exec(r.id||'')?.[1]||0)),0);
         await this.discover();
       }catch(e){this.manageError=this.t(e.message==='admin'?'Gestione disponibile solo per amministratori e dashboard gestite dall’interfaccia.':'Impossibile gestire questa dashboard. Usa la procedura guidata su una dashboard generata da AR Glass o creane una nuova.');this.render();}
@@ -3457,7 +3464,6 @@ const tr=globalThis.ARGlassI18n.t;
         const config=await this.currentConfig(path);
         if(!wizardOnly(config))return;
         this.currentPath=path;
-        if(this.step===0&&!this.destinationTouched)this.model.destination='current';
       }catch{/* Manual import or new dashboard remains available. */}
       finally{this.destinationLoading=false;if(this.ready&&this.step===0)this.render();}
     }
@@ -3465,20 +3471,21 @@ const tr=globalThis.ARGlassI18n.t;
       const h=this.h;
       this.discoveryFailed=false;
       try{
-        const [areas,entities,devices]=await Promise.all([
-          h.callWS({type:'config/area_registry/list'}),
-          h.callWS({type:'config/entity_registry/list'}),
-          h.callWS({type:'config/device_registry/list'})
-        ]);
-        const dev=new Map(devices.map(d=>[d.id,d.area_id]));
-        this.areaNames=new Map(areas.map(a=>[a.area_id,a.name]));
-        this.deviceNames=new Map(devices.map(d=>[d.id,d.name_by_user||d.name||'']));
-        this.catalog=new Map(entities.map(e=>[e.entity_id,e]));
-        this.areaIndex=new Map(entities.map(e=>[e.entity_id,e.area_id||dev.get(e.device_id)||'']));
-        for(const area of areas){
+        const requests=['area','entity','device'].map(registry=>Promise.resolve().then(()=>h.callWS({type:'config/'+registry+'_registry/list'})));
+        const results=await Promise.allSettled(requests);
+        const [areas,entities,devices]=results.map(result=>result.status==='fulfilled'&&Array.isArray(result.value)?result.value:null);
+        this.discoveryReady=!!(areas&&entities&&devices);
+        this.discoveryFailed=!this.discoveryReady;
+        if(areas)this.areaNames=new Map(areas.map(area=>[area.area_id,area.name]));
+        if(entities)this.catalog=new Map(entities.map(entity=>[entity.entity_id,entity]));
+        if(devices){
+          this.deviceNames=new Map(devices.map(device=>[device.id,device.name_by_user||device.name||'']));
+          this.deviceAreas=new Map(devices.map(device=>[device.id,device.area_id]));
+        }
+        this.areaIndex=new Map([...this.catalog.values()].map(entity=>[entity.entity_id,entity.area_id||this.deviceAreas?.get(entity.device_id)||'']));
+        for(const area of areas||[]){
+          if(this.model.rooms.some(room=>room.id===area.area_id))continue;
           if(this.manage){
-            const existing=this.model.rooms.find(r=>r.id===area.area_id);
-            if(existing)continue;
             const imported=this.model.rooms.filter(r=>r.id.startsWith('imported-')&&normalize(r.name)===normalize(area.name));
             if(imported.length===1){imported[0].id=area.area_id;continue;}
           }
@@ -3488,8 +3495,7 @@ const tr=globalThis.ARGlassI18n.t;
             temperature:this.suggestTemperature(eligible),
             humidity:eligible.filter(id=>this.roomRecommended(id)&&this.h.states[id]?.attributes?.device_class==='humidity').length===1?eligible.find(id=>this.roomRecommended(id)&&this.h.states[id]?.attributes?.device_class==='humidity'):''});
         }
-        this.discoveryReady=true;
-      }catch{this.discoveryFailed=true;}
+      }catch{this.discoveryReady=false;this.discoveryFailed=true;}
       if(!this.manage&&!this.model.weather){const weather=this.ids().filter(id=>domain(id)==='weather');if(weather.length===1)this.model.weather=weather[0];}
       this.ready=true;
       if(!this.model.rooms.length)this.addRoom(this.t('Soggiorno'));
@@ -3658,8 +3664,8 @@ const tr=globalThis.ARGlassI18n.t;
       if(this.destinationLoading)main.append(create('p',this.t('Verifica della dashboard corrente…')));
       if(this.currentPath&&!this.manage){
         fields.append(this.field(this.t('Destinazione'),this.model.destination,value=>{
-          this.destinationTouched=true;this.model.destination=value;this.render();
-        },[['current',this.t('Utilizza questa dashboard')],['new',this.t('Crea una nuova dashboard')]]));
+          this.model.destination=value;this.render();
+        },[['new',this.t('Crea una nuova dashboard')],['current',this.t('Sostituisci la scheda di configurazione su questa dashboard')]]));
       }
       if(this.model.destination==='new'){
         if(!this.quick)fields.append(this.field(this.t('URL della nuova dashboard'),this.model.path,v=>{this.pathTouched=true;this.model.path=v;}));
@@ -3679,7 +3685,7 @@ const tr=globalThis.ARGlassI18n.t;
 
     }
     renderRooms(main){
-      main.append(create('p',this.discoveryFailed?this.t('Aggiungi le stanze manualmente.'):this.t(this.quick?'Conferma le stanze rilevate automaticamente. Tocca una stanza solo se vuoi modificarla.':'Scegli quali stanze includere, poi tocca una stanza per configurare i suoi dispositivi.')));
+      main.append(create('p',this.discoveryFailed?this.t('Alcuni registri non sono disponibili. Puoi comunque cercare le entità visibili a Home Assistant.'):this.t('Scegli quali stanze includere, poi tocca una stanza per configurare i suoi dispositivi.')));
       const rooms=this.model.rooms;
       const selected=rooms.filter(room=>room.selected);
       const active=selected.find(room=>room.id===this.activeRoomId)||selected[0];
@@ -3712,7 +3718,7 @@ const tr=globalThis.ARGlassI18n.t;
         info.append(title,count);open.append(icon,info);
         const include=this.check('',room.selected,v=>{
           room.selected=v;
-          if(v)this.activeRoomId=room.id;
+          if(v){this.activeRoomId=room.id;if(!room.entities.length)this.expandedRoomId=room.id;}
           this.render();
         });
         include.className='room-include';
@@ -3761,7 +3767,7 @@ const tr=globalThis.ARGlassI18n.t;
 
       if(!this.roomFilters.has(active.id))this.roomFilters.set(active.id,{
         all:!this.areaIndex.size||active.id.startsWith('manual-'),
-        selectedOnly:false,unassigned:false,technical:false,query:'',category:''
+        selectedOnly:false,unassigned:true,technical:false,query:'',category:''
       });
       const state=this.roomFilters.get(active.id);
       const filter=create('input');filter.type='search';filter.placeholder=this.t('Cerca nome o ID entità');filter.setAttribute('aria-label',this.t('Cerca dispositivi'));filter.value=state.query;
@@ -3814,7 +3820,12 @@ const tr=globalThis.ARGlassI18n.t;
         this.check(this.t('Anche altre aree'),state.all,v=>{state.all=v;draw();}),
         this.check(this.t('Includi dispositivi senza area'),state.unassigned,v=>{state.unassigned=v;draw();}),
         this.check(this.t('Mostra entità avanzate'),state.technical,v=>{state.technical=v;draw();}));
-      panel.append(filters,create('p',this.t('Principali dispositivi e sensori ambientali. Cerca o apri le categorie per vedere anche le entità tecniche.')),create('p',this.t('La ricerca include tutta la casa. Le entità di altre aree o senza area richiedono una selezione manuale.')),toggles,results,list);main.append(panel);draw();
+      const showAll=this.button(this.t('Mostra tutte le entità visibili'),()=>{
+        Object.assign(state,{all:true,technical:true,selectedOnly:false,category:'',query:''});
+        this.render();
+      });showAll.className='small';
+      panel.append(filters,create('p',this.t('La ricerca include tutta la casa. Le entità di altre aree o senza area richiedono una selezione manuale.')),toggles,showAll,results,list);
+      main.append(panel);draw();
     }
     energyCandidates(mode,kind,state={},selected=[],device=false){
       const terms=normalize(state.query).split(/\s+/).filter(Boolean);
@@ -3975,7 +3986,11 @@ const tr=globalThis.ARGlassI18n.t;
       try{cfg=managedConfig(this.targetModel(),this.h?.states||{},this.manage?this.baseline:undefined);}catch(e){main.append(create('p',e.message));return;}
       const summary=create('div');summary.className='summary';
       summary.append(create('h3',this.model.name),create('p','URL: /'+this.targetModel().path),create('p',this.t('{n} sottopagine',{n:cfg.views.length-1})));
-      for(const room of this.model.rooms.filter(r=>r.selected&&r.name.trim()))summary.append(create('div',room.name+' · '+this.t('{n} dispositivi',{n:room.entities.length})));
+      const selectedRooms=this.model.rooms.filter(r=>r.selected&&r.name.trim());
+      for(const room of selectedRooms)summary.append(create('div',room.name+' · '+this.t('{n} dispositivi',{n:room.entities.length})));
+      if(!selectedRooms.some(room=>room.entities.length||room.temperature||room.humidity)){
+        summary.append(create('p',this.t('Nessuna entità associata alle stanze. Torna a Stanze per aggiungere i dispositivi.')));
+      }
       if(this.model.features.energy&&!energyModes.some(m=>m.totals.some(([key])=>this.model[key])))summary.append(create('p',this.t('Energia: nessun sensore totale selezionato. Configuralo ora o più avanti.')));
       if(this.manage){this.renderManagedReview(main,summary,cfg);return;}
       const useCurrent=this.model.destination==='current';
@@ -4059,8 +4074,9 @@ const tr=globalThis.ARGlassI18n.t;
     }
     async replaceWizard(config,button){
       if(this.busy||!this.currentPath||this.h?.user?.is_admin!==true)return;
-      const path=this.currentPath;if(location.pathname.split('/').filter(Boolean)[0]!==path)return;
-      if(!window.confirm(this.t('Completare la configurazione e sostituire la card di configurazione guidata?')))return;
+      const path=this.currentPath;
+      if(this.model.destination!=='current'||location.pathname.split('/').filter(Boolean)[0]!==path)return;
+      if(!window.confirm(this.t('Sostituire la scheda di configurazione nella dashboard /{path}?',{path})))return;
       this.busy=true;button.disabled=true;
       this.status(this.t('Salvataggio della dashboard…'));
       try{

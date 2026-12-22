@@ -12,7 +12,7 @@ const path=require('node:path');
   await page.addScriptTag({path:path.join(__dirname,'../ar-glass-dashboard.js')});
   await page.evaluate(locale=>{
    const setup=document.querySelector('ar-glass-universal-setup');
-   setup.hass={locale:{language:locale},user:{is_admin:true},states:{'light.demo':{state:'off',attributes:{friendly_name:'Luce utente'}}},callWS:async ({type})=>({
+   setup.hass={locale:{language:locale},user:{is_admin:true},states:{'light.demo':{state:'off',attributes:{friendly_name:'Luce utente'}},'switch.unassigned':{state:'off',attributes:{friendly_name:'Unassigned plug'}},'sensor.measurement':{state:'5',attributes:{friendly_name:'Measurement'}}},callWS:async ({type})=>({
     'config/area_registry/list':[{area_id:'test',name:'Cucina personale'}],
     'config/entity_registry/list':[{entity_id:'light.demo',area_id:'test'}],
     'config/device_registry/list':[],
@@ -27,6 +27,11 @@ const path=require('node:path');
   assert.equal(await setup.locator('.selection-count').count(),0,'Quick setup must keep room details closed');
   await setup.locator('.room-open').click();
   assert.equal(await setup.locator('.selection-count').innerText(),locale.startsWith('it')?'1 selezionati':'1 selected');
+  assert.equal(await setup.locator('.device-option').filter({hasText:'Unassigned plug'}).count(),1);
+  assert.equal(await setup.locator('.device-option').filter({hasText:'Unassigned plug'}).locator('input').isChecked(),false);
+  assert.equal(await setup.locator('.device-option').filter({hasText:'Measurement'}).count(),0);
+  await setup.getByRole('button',{name:locale.startsWith('it')?'Mostra tutte le entità visibili':'Show all visible entities',exact:true}).click();
+  assert.equal(await setup.locator('.device-option').filter({hasText:'Measurement'}).count(),1);
   await setup.locator('.room-open').click();
   assert.equal(await setup.locator('.selection-count').count(),0);
   await setup.getByRole('button',{name:continueLabel,exact:true}).click();

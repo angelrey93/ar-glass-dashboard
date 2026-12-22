@@ -88,7 +88,7 @@ const gather=e=>[e.textContent,...e.children.flatMap(gather)].join(' ');
   assert.equal(filter.selectedOnly,false);
   assert.deepEqual(Array.from(kitchen.entities),['switch.assigned']);
   const choices=(overrides)=>Array.from(discovery.roomChoices(kitchen,{...filter,...overrides}));
-  assert(!choices({}).includes('sensor.frigo'));assert(choices({technical:true}).includes('sensor.frigo'));assert(choices({query:'frigo'}).includes('sensor.frigo'));assert(!choices({}).includes('light.kitchen'));
+  assert(!choices({}).includes('sensor.frigo'));assert(choices({technical:true}).includes('sensor.frigo'));assert(choices({query:'frigo'}).includes('sensor.frigo'));assert(choices({}).includes('light.kitchen'));assert(!choices({unassigned:false}).includes('light.kitchen'));
   assert.deepEqual(choices({query:'luce cucina'}),['light.kitchen']);
   assert.deepEqual(choices({query:'forno cucina'}),['switch.oven']);
   assert.deepEqual(choices({query:'lampada'}),['light.living']);
@@ -97,6 +97,29 @@ const gather=e=>[e.textContent,...e.children.flatMap(gather)].join(' ');
   assert.deepEqual(choices({query:'forno',selectedOnly:true}),[]);
   assert.deepEqual(choices({query:'forno',category:'light'}),[]);
   assert.deepEqual(Array.from(kitchen.entities),['switch.assigned']);
+  // A partial registry response retains areas and visible entities, without auto-selecting unassigned devices.
+  const isolated=new Setup();
+  const setupOnly={views:[{type:'sections',sections:[{type:'grid',cards:[{type:'heading',heading:'New section'},{type:'custom:ar-glass-universal-setup'}]}]}]};
+  assert(Setup.wizardOnly(setupOnly));
+  assert(!Setup.wizardOnly({views:[{...setupOnly.views[0],background:'example'}]}));
+  assert(!Setup.wizardOnly({views:[{cards:[{type:'custom:ar-glass-universal-setup',mode:'manage'}]}]}));
+  assert(!Setup.wizardOnly({views:[{cards:[{type:'heading',heading:'My custom heading'},{type:'custom:ar-glass-universal-setup'}]}]}));
+  const setupUrl=ctx.location.pathname.split('/')[1];
+  isolated.hass={...discovery.h,callWS:async ({type})=>{
+    if(type==='config/device_registry/list')throw Error('registry not available');
+    if(type==='lovelace/dashboards/list')return [{url_path:setupUrl,mode:'storage'}];
+    if(type==='lovelace/config')return setupOnly;
+    return discovery.h.callWS({type});
+  }};
+  await isolated.startPromise;
+  assert.equal(isolated.currentPath,setupUrl);
+  assert.equal(isolated.model.destination,'new');
+  assert.equal(isolated.discoveryFailed,true);
+  const detected=isolated.model.rooms.find(room=>room.id==='living');
+  assert(detected.selected);
+  assert(isolated.roomChoices(detected,{query:'',unassigned:true}).includes('switch.oven'));
+  assert(!detected.entities.includes('switch.oven'));
+  assert(!isolated.ids().includes('light.hidden'));
   // Guided energy discovery: units, period, search and multiple device selections.
   Object.assign(discovery.h.states,{
     'sensor.demo_total_day':{state:'3',attributes:{unit_of_measurement:'kWh'}},
