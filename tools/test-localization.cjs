@@ -130,7 +130,7 @@ const path=require('node:path');
   assert.equal(await vacuum.locator('[data-area="zone"]').isVisible(),false);
   await vacuum.locator('.map-details summary').click();
   assert.deepEqual(await vacuum.locator('.stat strong').allTextContents(),[
-    locale.startsWith('it')?'220,14 h':'220.14 h','18 min'
+    locale==='en-US'?'220.14 h':'220,14 h','18 min'
   ]);
   await vacuum.locator('[data-select="active_map"]').selectOption('floor_2');
   await page.waitForFunction(()=>document.querySelector('ar-glass-universal-vacuum').dataset.lastCall);
