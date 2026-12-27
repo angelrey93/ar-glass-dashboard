@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Format cleaning statistics using the dashboard locale and at most two decimal places. Preserve sensor units and omit redundant trailing zeros.
+
 ## v1.0.0-rc.4
 
 - Show the robot name, localized status and battery on Home. Link optional cleaning, map and maintenance controls from guided setup or dashboard settings.

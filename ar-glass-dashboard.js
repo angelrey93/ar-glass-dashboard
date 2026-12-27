@@ -5192,7 +5192,11 @@ const tr=globalThis.ARGlassI18n.t;
         if (!this.c[key]) return '';
         const value = this.value(key);
         const displayUnit = value === tr(this, 'N/D') ? '' : this.state(key)?.attributes?.unit_of_measurement || unit;
-        return `<div class="stat"><small>${title}</small><strong>${escape(value)} ${escape(displayUnit)}</strong></div>`;
+        const number = String(value).trim() === '' ? NaN : Number(value);
+        const displayValue = Number.isFinite(number)
+          ? number.toLocaleString(locale.locale(this), {maximumFractionDigits: 2})
+          : value;
+        return `<div class="stat"><small>${title}</small><strong>${escape(displayValue)}${displayUnit ? ' ' + escape(displayUnit) : ''}</strong></div>`;
       };
       const advancedControls = [
         switchControl('advanced',tr(this,"Modalità avanzata")),

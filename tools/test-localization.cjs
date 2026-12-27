@@ -107,14 +107,16 @@ const path=require('node:path');
      'select.demo_water':{state:'low',attributes:{options:['low','high']}},
      'select.demo_map':{state:'floor_1',attributes:{options:['floor_1','floor_2']}},
      'binary_sensor.demo_mop':{state:'on',attributes:{}},
-     'sensor.demo_duration':{state:'10',attributes:{unit_of_measurement:'h'}}
+     'sensor.demo_duration':{state:'220.137222222222',attributes:{unit_of_measurement:'h'}},
+     'sensor.demo_last_duration':{state:'18.0',attributes:{unit_of_measurement:'min'}}
    }};
    const summary=document.createElement('ar-glass-universal-overview');summary.id='robot-summary';summary.style.width='140px';
    summary.setConfig({mode:'metric',name:'Centro pulizia',icon:'mdi:robot-vacuum-variant',entity:'vacuum.demo',battery:'sensor.demo_battery',navigation_path:'/ar-test/pulizia'});
    summary.hass=hass;document.body.append(summary);
    const vacuum=document.createElement('ar-glass-universal-vacuum');
    vacuum.setConfig({entity:'vacuum.demo',work_mode:'select.demo_mode',water:'select.demo_water',
-     active_map:'select.demo_map',mop_mounted:'binary_sensor.demo_mop',total_duration:'sensor.demo_duration'});
+     active_map:'select.demo_map',mop_mounted:'binary_sensor.demo_mop',total_duration:'sensor.demo_duration',
+     last_duration:'sensor.demo_last_duration'});
    vacuum.hass={...hass,callService:async(...args)=>{vacuum.dataset.lastCall=JSON.stringify(args);}};
    document.body.append(vacuum);
   },locale);
@@ -127,7 +129,9 @@ const path=require('node:path');
   assert.equal(await vacuum.locator('[data-select="water"]').count(),1);
   assert.equal(await vacuum.locator('[data-area="zone"]').isVisible(),false);
   await vacuum.locator('.map-details summary').click();
-  assert((await vacuum.locator('.map-details').innerText()).includes('10 h'));
+  assert.deepEqual(await vacuum.locator('.stat strong').allTextContents(),[
+    locale.startsWith('it')?'220,14 h':'220.14 h','18 min'
+  ]);
   await vacuum.locator('[data-select="active_map"]').selectOption('floor_2');
   await page.waitForFunction(()=>document.querySelector('ar-glass-universal-vacuum').dataset.lastCall);
   assert.deepEqual(JSON.parse(await vacuum.getAttribute('data-last-call')),['select','select_option',{entity_id:'select.demo_map',option:'floor_2'}]);
