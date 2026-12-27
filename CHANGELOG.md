@@ -2,6 +2,8 @@
 
 ## v1.0.0-rc.4
 
+- Show the robot name, localized status and battery on Home. Link optional cleaning, map and maintenance controls from guided setup or dashboard settings.
+
 - Default to a separate dashboard. Reusing the current wizard dashboard requires an explicit selection and confirmation with its URL.
 - Keep available registry results when another registry fails. Show unassigned entities for manual selection and provide a control to show all visible entities.
 - Warn in the review when no entities are associated with the selected rooms.

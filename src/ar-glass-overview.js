@@ -35,12 +35,12 @@ const tr=globalThis.ARGlassI18n.t;
     static getStubConfig(){return {mode:'metric',name:tr(this,"Sensore"),icon:'mdi:chart-line',accent:'#7dd3fc'};}
     static getEditorForm(){return {schema:[
       {name:'mode',selector:{select:{options:[{value:'header',label:tr(this,"Intestazione e meteo")},{value:'room_header',label:tr(this,"Intestazione stanza")},{value:'metric',label:tr(this,"Indicatore")}]}}},
-      {name:'name',selector:{text:{}}},{name:'icon',selector:{icon:{}}},{name:'entity',selector:{entity:{}}},
+      {name:'name',selector:{text:{}}},{name:'icon',selector:{icon:{}}},{name:'entity',selector:{entity:{}}},{name:'battery',selector:{entity:{filter:[{domain:'sensor'}]}}},
       {name:'accent',selector:{text:{}}},{name:'surface',selector:{text:{}}},{name:'glass',selector:{select:{options:[{value:'soft',label:tr(this,"Leggero")},{value:'classic',label:tr(this,"Classico")},{value:'strong',label:tr(this,"Intenso")}]}}},{name:'subtitle',selector:{text:{}}},{name:'navigation_path',selector:{text:{}}}
-    ],computeLabel:f=>tr(this,({mode:'Modalità di visualizzazione',name:'Nome visualizzato',icon:'Icona',entity:'Entità',accent:'Colore icona',surface:'Colore sfondo',glass:'Effetto Glass',subtitle:'Sottotitolo',navigation_path:'Percorso pagina'})[f.name]||f.name)};}
+    ],computeLabel:f=>tr(this,({mode:'Modalità di visualizzazione',name:'Nome visualizzato',icon:'Icona',entity:'Entità',battery:'Batteria',accent:'Colore icona',surface:'Colore sfondo',glass:'Effetto Glass',subtitle:'Sottotitolo',navigation_path:'Percorso pagina'})[f.name]||f.name)};}
     static getConfigElement(){
       const editor=document.createElement('ar-glass-universal-color-editor');
-      editor.setDefinition(this.getEditorForm(),config=>({accent:'#7dd3fc',surface:config.mode==='metric'?'#25384e':'#233b55'}),(schema,config)=>schema.map(f=>f.name==='entity'&&config.mode==='header'?{...f,selector:{entity:{domain:'weather'}}}:f));
+      editor.setDefinition(this.getEditorForm(),config=>({accent:'#7dd3fc',surface:config.mode==='metric'?'#25384e':'#233b55'}),(schema,config)=>schema.filter(f=>f.name!=='battery'||config.mode==='metric'&&typeof config.entity==='string'&&config.entity.startsWith('vacuum.')).map(f=>f.name==='entity'&&config.mode==='header'?{...f,selector:{entity:{domain:'weather'}}}:f));
       return editor;
     }
     constructor(){
@@ -53,7 +53,9 @@ const tr=globalThis.ARGlassI18n.t;
         .right{min-width:0;flex:0 1 auto}.weather{flex-wrap:wrap}.weather span{overflow-wrap:anywhere}
         @container(max-width:370px){ha-card.header{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px}.header>.right{grid-column:2;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}.header .clock{font-size:22px;text-align:left}.header .weather{justify-content:flex-start;text-align:left}.header ha-icon{--mdc-icon-size:26px}.room-header .clock{padding:7px 10px}}
         @container(max-width:220px){ha-card:not(.header){display:grid;grid-template-columns:minmax(0,1fr);gap:5px;padding:11px;align-content:center}.name{font-size:13px}.value{font-size:clamp(15px,9cqi,20px)}ha-icon{--mdc-icon-size:25px}.alarm-actions{grid-template-columns:repeat(auto-fit,minmax(min(100%,65px),1fr))}}
-      </style><ha-card tabindex="0"><ha-icon></ha-icon><div class="text"><div class="name"></div><div class="value"></div></div><div class="right" hidden><div class="clock"></div><div class="weather"><ha-icon id="weather-icon"></ha-icon><span id="weather-text"></span></div></div><div class="alarm-actions" hidden></div><div class="alarm-note" role="status" hidden></div></ha-card>`;
+        ha-card.robot-summary{display:grid;grid-template-columns:30px minmax(0,1fr);align-content:center;gap:7px;background:linear-gradient(140deg,var(--ar-glass-surface,#20584e88),rgba(18,30,49,.92))}
+        .robot-summary>.text{grid-column:1/-1}.robot-summary .value{font-size:12px;font-weight:500;color:#b4c3d6}.robot-summary>.robot-meta{display:flex;justify-content:flex-end;align-items:center;gap:4px;min-width:0;color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}.robot-meta ha-icon{--mdc-icon-size:16px}.robot-summary>ha-icon{--mdc-icon-size:28px}
+      </style><ha-card tabindex="0"><ha-icon></ha-icon><div class="robot-meta" hidden><span class="robot-battery"></span><ha-icon class="robot-link" icon="mdi:arrow-top-right" aria-hidden="true"></ha-icon></div><div class="text"><div class="name"></div><div class="value"></div></div><div class="right" hidden><div class="clock"></div><div class="weather"><ha-icon id="weather-icon"></ha-icon><span id="weather-text"></span></div></div><div class="alarm-actions" hidden></div><div class="alarm-note" role="status" hidden></div></ha-card>`;
       this.$=s=>this.shadowRoot.querySelector(s);
       this.$('ha-card').onclick=()=>this.activate();
       this.$('ha-card').onkeydown=e=>{if(e.target===this.$('ha-card')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();this.activate();}};
@@ -101,14 +103,21 @@ const tr=globalThis.ARGlassI18n.t;
       this.$('ha-icon').setAttribute('icon',c.icon||(header?'mdi:home-automation':'mdi:chart-line'));
       const locale=this.h?.locale?.language||this.h?.language||globalThis.navigator?.language||'en',it=locale.toLowerCase().startsWith('it');
       const t=(italian,english)=>it?italian:english;
-      this.$('.name').textContent=header?(c.name||t('Seleziona il nome','Choose a name')):(c.name||a.friendly_name||t('Indicatore','Metric'));
+      const Vacuum=customElements.get('ar-glass-universal-vacuum');
+      const robot=c.mode==='metric'&&typeof c.entity==='string'&&c.entity.startsWith('vacuum.')&&c.icon==='mdi:robot-vacuum-variant';
+      this.$('ha-card').classList.toggle('robot-summary',!!robot);
+      this.$('.robot-meta').hidden=!robot;
+      this.$('.robot-link').hidden=!c.navigation_path;
+      this.$('.robot-battery').textContent=robot?Vacuum?.batteryLabel(this.h,c)||'':'';
+      const metricName=c.name||a.friendly_name||t('Indicatore','Metric');
+      this.$('.name').textContent=header?(c.name||t('Seleziona il nome','Choose a name')):robot?(a.friendly_name||metricName):metricName;
       this.$('.right').hidden=!(header||roomHeader);
       const known=e&&!['unknown','unavailable',''].includes(e.state);
       const translated=it?{good:'Buona',fair:'Discreta',medium:'Media',moderate:'Moderata',poor:'Scarsa',bad:'Scarsa',unhealthy:'Insalubre',very_poor:'Molto scarsa',very_bad:'Molto scarsa',excellent:'Ottima'}:{good:'Good',fair:'Fair',medium:'Medium',moderate:'Moderate',poor:'Poor',bad:'Poor',unhealthy:'Unhealthy',very_poor:'Very poor',very_bad:'Very poor',excellent:'Excellent'};
       const unit=a.unit_of_measurement||'';let formatted=known?(translated[e.state]||e.state)+(unit?' '+unit:''):'—';
       if(known&&String(e.state).trim()!==''&&Number.isFinite(Number(e.state))){const n=Number(e.state);formatted=['EUR','€'].includes(unit)?n.toLocaleString(locale,{style:'currency',currency:'EUR'}):n.toLocaleString(locale,{maximumFractionDigits:2})+(unit?' '+unit:'');}
       const date=new Date();
-      this.$('.value').textContent=roomHeader?(c.subtitle||t('Controlli della stanza','Room controls')):header?date.toLocaleDateString(locale,{weekday:'long',day:'numeric',month:'long'}):formatted;
+      this.$('.value').textContent=roomHeader?(c.subtitle||t('Controlli della stanza','Room controls')):header?date.toLocaleDateString(locale,{weekday:'long',day:'numeric',month:'long'}):robot?[Vacuum?.statusLabel(this,e?.state)||formatted, c.name].filter(Boolean).join(' · '):formatted;
       this.renderAlarm(e,it);
       this.$('.clock').textContent=roomHeader?formatted:date.toLocaleTimeString(locale,{hour:'2-digit',minute:'2-digit'});
       const conditions={

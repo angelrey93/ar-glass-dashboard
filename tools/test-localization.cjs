@@ -99,6 +99,38 @@ const path=require('node:path');
   const alarm=page.locator('#alarm-metric');assert.equal(await alarm.locator('.alarm-actions button').count(),3);
   assert.equal(await alarm.locator('.value').innerText(),locale.startsWith('it')?'Disattivato':'Disarmed');
   await alarm.locator('.alarm-actions button').first().click();assert.equal(await alarm.getAttribute('data-native'),'alarm_control_panel.demo');
+  await page.evaluate(locale=>{
+   const hass={locale:{language:locale},states:{
+     'vacuum.demo':{state:'docked',attributes:{friendly_name:'Ambrogio',battery_level:91,supported_features:8192}},
+     'sensor.demo_battery':{state:'100',attributes:{device_class:'battery'}},
+     'select.demo_mode':{state:'vacuum',attributes:{options:['vacuum','mop']}},
+     'select.demo_water':{state:'low',attributes:{options:['low','high']}},
+     'select.demo_map':{state:'floor_1',attributes:{options:['floor_1','floor_2']}},
+     'binary_sensor.demo_mop':{state:'on',attributes:{}},
+     'sensor.demo_duration':{state:'10',attributes:{unit_of_measurement:'h'}}
+   }};
+   const summary=document.createElement('ar-glass-universal-overview');summary.id='robot-summary';summary.style.width='140px';
+   summary.setConfig({mode:'metric',name:'Centro pulizia',icon:'mdi:robot-vacuum-variant',entity:'vacuum.demo',battery:'sensor.demo_battery',navigation_path:'/ar-test/pulizia'});
+   summary.hass=hass;document.body.append(summary);
+   const vacuum=document.createElement('ar-glass-universal-vacuum');
+   vacuum.setConfig({entity:'vacuum.demo',work_mode:'select.demo_mode',water:'select.demo_water',
+     active_map:'select.demo_map',mop_mounted:'binary_sensor.demo_mop',total_duration:'sensor.demo_duration'});
+   vacuum.hass={...hass,callService:async(...args)=>{vacuum.dataset.lastCall=JSON.stringify(args);}};
+   document.body.append(vacuum);
+  },locale);
+  const robot=page.locator('#robot-summary'),vacuum=page.locator('ar-glass-universal-vacuum');
+  assert.equal(await robot.locator('.name').innerText(),'Ambrogio');
+  assert.equal(await robot.locator('.robot-battery').innerText(),(1).toLocaleString(locale,{style:'percent'}));
+  assert((await robot.locator('.value').innerText()).startsWith(locale.startsWith('it')?'In base':'Docked'));
+  assert(await robot.evaluate(e=>{const c=e.shadowRoot.querySelector('ha-card');return c.scrollWidth<=c.clientWidth+2;}));
+  assert.equal(await vacuum.locator('[data-mode]').count(),2);
+  assert.equal(await vacuum.locator('[data-select="water"]').count(),1);
+  assert.equal(await vacuum.locator('[data-area="zone"]').isVisible(),false);
+  await vacuum.locator('.map-details summary').click();
+  assert((await vacuum.locator('.map-details').innerText()).includes('10 h'));
+  await vacuum.locator('[data-select="active_map"]').selectOption('floor_2');
+  await page.waitForFunction(()=>document.querySelector('ar-glass-universal-vacuum').dataset.lastCall);
+  assert.deepEqual(JSON.parse(await vacuum.getAttribute('data-last-call')),['select','select_option',{entity_id:'select.demo_map',option:'floor_2'}]);
   // Real browser layout check at phone and tablet widths (optional Playwright test).
   await page.evaluate(locale=>{
    const e=document.createElement('ar-glass-universal-energy');document.body.append(e);

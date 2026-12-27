@@ -3,6 +3,9 @@
 const tr=globalThis.ARGlassI18n.t;
 
   const translations={
+  "Entità del robot":"Robot entities",
+  "Mostra entità di altri dispositivi":"Show entities from other devices",
+  "Collega le entità che la tua integrazione espone per il robot.":"Link the entities your integration exposes for the robot.",
   "Nessuna entità associata alle stanze. Torna a Stanze per aggiungere i dispositivi.":"No entities are assigned to rooms. Go back to Rooms to add devices.",
   "Sostituisci la scheda di configurazione su questa dashboard":"Replace the setup card on this dashboard",
   "Alcuni registri non sono disponibili. Puoi comunque cercare le entità visibili a Home Assistant.":"Some registries are unavailable. You can still search the entities visible to Home Assistant.",
@@ -360,9 +363,14 @@ const tr=globalThis.ARGlassI18n.t;
       pages.push({title:t('Centro batterie'),path:'batterie',subview:true,type:'panel',cards:[{type:prefix+'battery',profile:'all',display:'detail',auto_detect:true,warning:50,critical:20}]});
     }
     if(f.robot){
-      const fields=validId(model.robot)?{entity:model.robot}:{};
-      extras.push(overview(t('Centro pulizia'),'mdi:robot-vacuum-variant',{...fields,navigation_path:'/'+root+'/pulizia',accent:'#5eead4'}));
-      pages.push(view(t('Centro pulizia'),'pulizia',[grid([{type:prefix+'vacuum',name:t('Robot aspirapolvere'),...fields,ecovacs_zones:false}])]));
+      const fields=validId(model.robot)&&domain(model.robot)==='vacuum'?{entity:model.robot}:{};
+      const options=fields.entity?robotOptions(model.robotOptions):{};
+      extras.push(overview(t('Centro pulizia'),'mdi:robot-vacuum-variant',{
+        ...fields,...(options.battery?{battery:options.battery}:{}),navigation_path:'/'+root+'/pulizia',accent:'#5eead4'
+      }));
+      pages.push(view(t('Centro pulizia'),'pulizia',[grid([{
+        type:prefix+'vacuum',name:t('Robot aspirapolvere'),...fields,...options,ecovacs_zones:options.ecovacs_zones===true
+      }])]));
     }
     if(f.security){
       extras.push(overview(t('Sicurezza'),'mdi:shield-home',{...(validId(model.alarm)?{entity:model.alarm}:{}),navigation_path:'/'+root+'/sicurezza'}));
@@ -403,6 +411,34 @@ const tr=globalThis.ARGlassI18n.t;
       return true;
     }
     return from.length===0&&to.length===0;
+  }
+  const vacuumClass=()=>customElements.get('ar-glass-universal-vacuum');
+  function robotOptions(value){
+    const options={};
+    for(const [key,d] of vacuumClass()?.options||[]){
+      const id=value?.[key];
+      if(validId(id)&&domain(id)===d)options[key]=id;
+    }
+    if(value?.ecovacs_zones===true)options.ecovacs_zones=true;
+    return options;
+  }
+  function robotCards(config){
+    const view=config?.views?.find(view=>view.path==='pulizia');
+    return [...(view?.cards||[]),...(view?.sections||[]).flatMap(section=>section.cards||[])]
+      .filter(card=>card.type===prefix+'vacuum');
+  }
+  function adoptRobotOptions(model, baseline, current){
+    const [before,live]=[robotCards(baseline),robotCards(current)];
+    if(!model.features.robot||before.length!==1||live.length!==1||
+      before[0].entity!==model.robot||live[0].entity!==model.robot)return;
+    const options=robotOptions(live[0]);
+    model.robotOptions=options;
+    for(const [key] of vacuumClass()?.options||[]){
+      if(Object.hasOwn(options,key))before[0][key]=options[key];
+      else delete before[0][key];
+    }
+    if(Object.hasOwn(live[0],'ecovacs_zones'))before[0].ecovacs_zones=options.ecovacs_zones===true;
+    else delete before[0].ecovacs_zones;
   }
   function prepareModel(model){
     const m=Manager.clone(model);m.destination='current';
@@ -528,6 +564,7 @@ const tr=globalThis.ARGlassI18n.t;
         }
         if(!Array.isArray(this.model.rooms)||!this.model.features||this.model.path!==path)throw Error('not-generated');
         this.floorplanManaged=adoptFloorplan(this.model,this.baseline,cfg);
+        adoptRobotOptions(this.model,this.baseline,cfg);
         this.model.settingsPath=entry.view.path;
         if((this.baseline.views||[]).some(v=>v.path===entry.view.path))throw Error('not-generated');
         this.model.destination='current';this.nameTouched=true;this.pathTouched=true;
@@ -997,8 +1034,42 @@ const tr=globalThis.ARGlassI18n.t;
     suggestFeature(key){
       const ids=this.ids(),unique=list=>list.length===1?list[0]:'';
       if(key==='air')for(const field of ['air','humidity','pm','tvoc'])if(this.model[field]===undefined){const list=ids.filter(id=>globalThis.ARGlassAir.matches(id,this.h?.states?.[id],field));if(list.length===1)this.model[field]=list[0];}
-      if(key==='robot'&&!this.model.robot)this.model.robot=unique(ids.filter(id=>domain(id)==='vacuum'));
+      if(key==='robot'&&!this.model.robot)this.selectRobot(unique(ids.filter(id=>domain(id)==='vacuum')));
       if(key==='security'&&!this.model.alarm)this.model.alarm=unique(ids.filter(id=>domain(id)==='alarm_control_panel'));
+    }
+    selectRobot(id){
+      if(this.model.robot===id)return;
+      this.model.robot=id;
+      this.model.robotOptions={};
+      const device=this.catalog.get(id)?.device_id;
+      if(!device)return;
+      const batteries=this.ids().filter(entity=>domain(entity)==='sensor'&&
+        this.catalog.get(entity)?.device_id===device&&this.h.states[entity]?.attributes?.device_class==='battery');
+      if(batteries.length===1)this.model.robotOptions.battery=batteries[0];
+    }
+    renderRobot(main){
+      main.append(create('h3',this.t('Centro pulizia')),
+        this.entityField(this.t('Robot'),this.model.robot,id=>{this.selectRobot(id);this.render();},id=>domain(id)==='vacuum'));
+      const Vacuum=vacuumClass();
+      if(!this.model.robot||!Vacuum)return;
+      const options=this.model.robotOptions||={};
+      const device=this.catalog.get(this.model.robot)?.device_id;
+      const box=create('details');box.className='device-group spaced';box.open=!!this.robotDetails;
+      box.addEventListener('toggle',()=>{this.robotDetails=box.open;});
+      box.append(create('summary',this.t('Entità del robot')),
+        create('p',this.t('Collega le entità che la tua integrazione espone per il robot.')));
+      if(device)box.append(this.check(this.t('Mostra entità di altri dispositivi'),this.robotShowAll,value=>{
+        this.robotShowAll=value;this.robotDetails=true;this.render();
+      }));
+      const fields=create('div');fields.className='fields spaced';
+      for(const field of Vacuum.options){
+        const [key,d]=field;
+        fields.append(this.entityField(Vacuum.optionLabel(this,field),options[key],id=>{
+          if(id)options[key]=id;else delete options[key];
+        },id=>domain(id)===d&&(!device||this.robotShowAll||id===options[key]||this.catalog.get(id)?.device_id===device)));
+      }
+      box.append(fields,this.check(tr(this,'Zone Ecovacs (avanzato)'),options.ecovacs_zones,v=>{options.ecovacs_zones=v;}));
+      main.append(box);
     }
     intercomCandidates(kind,all=false){return this.ids().filter(id=>{const d=domain(id);if(kind==='ding'&&!['event','binary_sensor'].includes(d)||kind==='door'&&d!=='button')return false;if(all)return true;const n=normalize(id+' '+this.display(id));return kind==='ding'?/\b(?:ding|doorbell|campanello|citofono|intercom|chiamata|suoneria)\b/.test(n):/\b(?:apri|apertura|unlock|open|release|sblocca|sblocco)\b/.test(n)&&/\b(?:porta|portone|door|gate|ingresso|intercom|citofono|lock)\b/.test(n);});}
     suggestedEnergyTotals(){
@@ -1048,6 +1119,7 @@ const tr=globalThis.ARGlassI18n.t;
           this.field(this.t('Nome stream go2rtc (audio facoltativo)'),this.model.intercomStream,v=>this.model.intercomStream=v));
         main.append(create('h3',this.t('Citofono')),create('p',this.t('Seleziona esplicitamente il pulsante di apertura. L’audio richiede uno stream go2rtc e WebRTC Camera compatibile.')),intercom,this.check(this.t('Mostra altri eventi e pulsanti'),this.intercomShowAll,v=>{this.intercomShowAll=v;this.render();}));
       }
+      if(f.robot)this.renderRobot(main);
       if(this.quick){
         main.append(create('p',this.t('I dettagli dei centri sono facoltativi: puoi configurarli dopo la creazione.')));
         if(f.energy){
@@ -1058,11 +1130,9 @@ const tr=globalThis.ARGlassI18n.t;
           if(!assigned.length)box.append(create('p',this.t('Energia: nessun sensore totale selezionato. Configuralo ora o più avanti.')));
           box.append(this.button(this.t('Usa i suggerimenti per i totali'),()=>{this.suggestedEnergyTotals();this.status(this.t('Sono stati proposti solo i totali con un unico candidato. Verifica le selezioni.'));this.render();}));main.append(box);
         }
-        if(f.air||f.energy||f.robot||f.security){main.append(this.button(this.t(this.featureDetails?'Nascondi dettagli':'Personalizza le funzioni'),()=>{this.featureDetails=!this.featureDetails;this.render();}));if(!this.featureDetails)return;}
+        if(f.air||f.energy||f.security){main.append(this.button(this.t(this.featureDetails?'Nascondi dettagli':'Personalizza le funzioni'),()=>{this.featureDetails=!this.featureDetails;this.render();}));if(!this.featureDetails)return;}
       }
-      const fields=create('div');fields.className='fields spaced';
-      if(f.robot)fields.append(this.entityField(this.t('Robot'),this.model.robot,v=>this.model.robot=v,id=>domain(id)==='vacuum'));
-      main.append(fields);if(f.energy)this.renderEnergy(main);
+      if(f.energy)this.renderEnergy(main);
     }
     renderReview(main){
       let cfg;

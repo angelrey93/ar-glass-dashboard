@@ -19,6 +19,30 @@ const tr=globalThis.ARGlassI18n.t;
     last_duration: ''
   };
 
+  const optionalFields = [
+    ['battery', 'sensor', 'Batteria'],
+    ['work_mode', 'select', 'Modalita di pulizia (opzionale)'],
+    ['water', 'select', 'Quantita acqua'],
+    ['clean_count', 'number', 'Numero di passaggi'],
+    ['mop_interval', 'number', 'Intervallo lavaggio mop (min)'],
+    ['advanced', 'switch', 'Modalità avanzata'],
+    ['preference', 'switch', 'Preferenze pulizia'],
+    ['mop_mounted', 'binary_sensor', 'Mocio montato', 'Mop attached'],
+    ['active_map', 'select', 'Mappa attiva', 'Active map'],
+    ['map', 'image', 'Mappa'],
+    ['filter', 'sensor', 'Filtro'],
+    ['side_brush', 'sensor', 'Spazzola laterale'],
+    ['main_brush', 'sensor', 'Spazzola principale'],
+    ['total_jobs', 'sensor', 'Pulizie totali'],
+    ['total_area', 'sensor', 'Superficie totale'],
+    ['total_duration', 'sensor', 'Tempo totale', 'Total duration'],
+    ['last_area', 'sensor', 'Ultima superficie'],
+    ['last_duration', 'sensor', 'Ultima durata']
+  ];
+  const locale = globalThis.ARGlassI18n;
+  const fieldLabel = (scope, [, , label, english]) =>
+    english && locale.language(scope) !== 'it' ? english : tr(scope, label);
+
   /* AR_VACUUM_110 */
   const labels = {
     vacuum: 'Solo aspirazione',
@@ -79,6 +103,31 @@ const tr=globalThis.ARGlassI18n.t;
       return {...defaults};
     }
 
+    static get options() {
+      return optionalFields;
+    }
+
+    static optionLabel(scope, field) {
+      return fieldLabel(scope, field);
+    }
+
+    static statusLabel(scope, state) {
+      return Object.hasOwn(labels, state) ? tr(scope, labels[state]) : state || '—';
+    }
+
+    static batteryLabel(hass, config) {
+      const states = hass?.states || {};
+      const battery = states[config.battery];
+      const robot = states[config.entity];
+      const level = [battery?.state, robot?.attributes?.battery_level].find(value =>
+        ['number', 'string'].includes(typeof value) && String(value).trim() !== '' &&
+        Number.isFinite(Number(value)) && Number(value) >= 0 && Number(value) <= 100
+      );
+      return level === undefined ? '' : (Number(level) / 100).toLocaleString(locale.locale(hass), {
+        style: 'percent', maximumFractionDigits: 1
+      });
+    }
+
     static getConfigForm() {
       const field = (name, domain) => ({
         name,
@@ -88,39 +137,17 @@ const tr=globalThis.ARGlassI18n.t;
       return {
         schema: [
           {name:'name', selector:{text:{}}},
-          {name:'ecovacs_zones', selector:{boolean:{}}},
           field('entity','vacuum'),
-          field('battery','sensor'),
-          field('water','select'),
-          field('work_mode','select'),
-          field('clean_count','number'),
-          field('mop_interval','number'),
-          field('advanced','switch'),
-          field('preference','switch'),
-          field('map','image'),
-          field('filter','sensor'),
-          field('side_brush','sensor'),
-          field('main_brush','sensor'),
-          field('total_jobs','sensor'),
-          field('total_area','sensor'),
-          field('last_area','sensor'),
-          field('last_duration','sensor')
+          ...optionalFields.map(([name, domain]) => field(name, domain)),
+          {name:'ecovacs_zones', selector:{boolean:{}}}
         ],
-        computeLabel: s => ({
-          name:tr(this,"Nome"),ecovacs_zones:tr(this,"Zone Ecovacs (avanzato)"),clean_count:tr(this,"Numero di passaggi"),mop_interval:tr(this,"Intervallo lavaggio mop (min)"),advanced:tr(this,"Modalità avanzata"),preference:tr(this,"Preferenze pulizia"),
-          entity:tr(this,"Robot aspirapolvere"),
-          battery:tr(this,"Batteria"),
-          water:tr(this,"Quantita acqua"),
-          work_mode:tr(this,"Modalita di pulizia (opzionale)"),
-          map:tr(this,"Mappa"),
-          filter:tr(this,"Filtro"),
-          side_brush:tr(this,"Spazzola laterale"),
-          main_brush:tr(this,"Spazzola principale"),
-          total_jobs:tr(this,"Pulizie totali"),
-          total_area:tr(this,"Superficie totale"),
-          last_area:tr(this,"Ultima superficie"),
-          last_duration:tr(this,"Ultima durata")
-        }[s.name] || s.name)
+        computeLabel: ({name}) => {
+          const option = optionalFields.find(([key]) => key === name);
+          if (option) return fieldLabel(this, option);
+          return tr(this, {
+            name: 'Nome', entity: 'Robot aspirapolvere', ecovacs_zones: 'Zone Ecovacs (avanzato)'
+          }[name] || name);
+        }
       };
     }
 
@@ -185,7 +212,7 @@ const tr=globalThis.ARGlassI18n.t;
         if(action==='set_fan_speed'&&!e.attributes?.fan_speed_list?.includes(data.fan_speed))return;
         if(action==='send_command'&&(!this.c.ecovacs_zones||!['custom_area','spot_area'].includes(data.command)))return;
       }else if(domain==='select'){
-        if(action!=='select_option'||![this.c.water,this.c.work_mode].includes(id)||!e.attributes?.options?.includes(data.option))return;
+        if(action!=='select_option'||![this.c.water,this.c.work_mode,this.c.active_map].includes(id)||!e.attributes?.options?.includes(data.option))return;
       }else if(domain==='number'){
         if(action!=='set_value'||![this.c.clean_count,this.c.mop_interval].includes(id)||!Number.isFinite(data.value)||data.value<Number(e.attributes?.min)||data.value>Number(e.attributes?.max))return;
       }else if(domain==='switch'){
@@ -606,7 +633,7 @@ const tr=globalThis.ARGlassI18n.t;
 
       const selector = (key,title) => {
         const s = this.state(key);
-        if (!s || !s.attributes.options ||
+        if (!s || !Array.isArray(s.attributes?.options) || !s.attributes.options.length ||
             ['unknown','unavailable'].includes(s.state))
           return '';
 
@@ -688,12 +715,31 @@ const tr=globalThis.ARGlassI18n.t;
       };
 
       const map = localMap(this.state('map')?.attributes?.entity_picture);
+      const battery = ARGlassVacuum.batteryLabel(this.h, this.c);
+      const mop = this.state('mop_mounted')?.state;
+      const activeMapLabel = fieldLabel(this, optionalFields.find(([key]) => key === 'active_map'));
 
-      const stat = (key,title,unit='') => `
-        <div class="stat">
-          <small>${title}</small>
-          <strong>${escape(this.value(key))} ${unit}</strong>
-        </div>`;
+      const stat = (key,title,unit='') => {
+        if (!this.c[key]) return '';
+        const value = this.value(key);
+        const displayUnit = value === tr(this, 'N/D') ? '' : this.state(key)?.attributes?.unit_of_measurement || unit;
+        return `<div class="stat"><small>${title}</small><strong>${escape(value)} ${escape(displayUnit)}</strong></div>`;
+      };
+      const advancedControls = [
+        switchControl('advanced',tr(this,"Modalità avanzata")),
+        switchControl('preference',tr(this,"Preferenze pulizia"))
+      ].join('');
+      const consumables = [
+        ['filter', 'Filtro'], ['side_brush', 'Spazzola laterale'], ['main_brush', 'Spazzola principale']
+      ].filter(([key]) => this.c[key]).map(([key, title]) => consumable(key, tr(this, title))).join('');
+      const stats = [
+        stat('total_jobs',tr(this,"Pulizie totali")),
+        stat('total_area',tr(this,"Superficie totale"),'m²'),
+        stat('total_duration',fieldLabel(this, optionalFields.find(([key]) => key === 'total_duration'))),
+        stat('last_area',tr(this,"Ultima pulizia"),'m²'),
+        stat('last_duration',tr(this,"Ultima durata"),'min')
+      ].join('');
+      const mapSelector = selector('active_map', activeMapLabel);
 
       const button = (action,title,icon,flag) =>
         has(flag) ? `
@@ -818,14 +864,14 @@ const tr=globalThis.ARGlassI18n.t;
                 a.friendly_name || 'Robot')}</div>
               <small>AR Glass Dashboard · ${tr(this,"Centro pulizia")}</small>
               <div class="state">
-                ${escape(labels[v.state]?tr(this,labels[v.state]):v.state)}
+                ${escape(ARGlassVacuum.statusLabel(this, v.state))}
               </div>
             </div>
 
-            <div class="battery">
+            ${battery ? `<div class="battery">
               <ha-icon icon="mdi:battery"></ha-icon>
-              ${escape(this.value('battery'))}%
-            </div>
+              ${escape(battery)}
+            </div>` : ''}
           </div>
 
           <label>${tr(this,"Area di pulizia")}</label>
@@ -855,13 +901,10 @@ const tr=globalThis.ARGlassI18n.t;
           ${numberControl('clean_count',tr(this,"Numero di passaggi"))}
           ${numberControl('mop_interval',tr(this,"Intervallo lavaggio mop (min)"))}
 
-          <details class="detail">
+          ${advancedControls ? `<details class="detail">
             <summary>${tr(this,"Impostazioni avanzate")}</summary>
-            <div class="grid">
-              ${switchControl('advanced',tr(this,"Modalità avanzata"))}
-              ${switchControl('preference',tr(this,"Preferenze pulizia"))}
-            </div>
-          </details>
+            <div class="grid">${advancedControls}</div>
+          </details>` : ''}
 
           ${has(32) && a.fan_speed_list?.length ? `
             <label>${tr(this,"Potenza aspirazione")}</label>
@@ -871,6 +914,7 @@ const tr=globalThis.ARGlassI18n.t;
           `:''}
 
           ${selector('water',tr(this,"Quantita acqua"))}
+          ${mop === 'on' || mop === 'off' ? `<div class="line"><span>${fieldLabel(this, optionalFields.find(([key]) => key === 'mop_mounted'))}</span><strong>${mop === 'off' ? 'No' : locale.language(this) === 'it' ? 'Sì' : 'Yes'}</strong></div>` : ''}
 
           <div class="controls">
             <button id="start" class="start"
@@ -886,25 +930,13 @@ const tr=globalThis.ARGlassI18n.t;
               ${escape(this.message)}
             </div>`:''}
 
-          <details class="detail" ${this.expanded?'open':''}>
+          ${map || mapSelector || consumables || stats ? `<details class="detail map-details" ${this.expanded?'open':''}>
             <summary>${tr(this,"Mappa e manutenzione")}</summary>
-
-            ${map?`<img src="${escape(map)}"
-              alt="${tr(this,'Mappa abitazione')}">`:''}
-
-            <h4>${tr(this,"Consumabili")}</h4>
-            ${consumable('filter',tr(this,"Filtro"))}
-            ${consumable('side_brush',tr(this,"Spazzola laterale"))}
-            ${consumable('main_brush',tr(this,"Spazzola principale"))}
-
-            <h4>${tr(this,"Statistiche")}</h4>
-            <div class="grid">
-              ${stat('total_jobs',tr(this,"Pulizie totali"))}
-              ${stat('total_area',tr(this,"Superficie totale"),'m²')}
-              ${stat('last_area',tr(this,"Ultima pulizia"),'m²')}
-              ${stat('last_duration',tr(this,"Ultima durata"),'min')}
-            </div>
-          </details>
+            ${mapSelector}
+            ${map?`<img src="${escape(map)}" alt="${tr(this,'Mappa abitazione')}">`:''}
+            ${consumables ? `<h4>${tr(this,"Consumabili")}</h4>${consumables}` : ''}
+            ${stats ? `<h4>${tr(this,"Statistiche")}</h4><div class="grid">${stats}</div>` : ''}
+          </details>` : ''}
         </ha-card>`;
 
       const root = this.shadowRoot;
@@ -982,8 +1014,8 @@ const tr=globalThis.ARGlassI18n.t;
         };
       });
 
-      const details=root.querySelector('details:last-child');
-      details.ontoggle=()=>{
+      const details=root.querySelector('.map-details');
+      if(details) details.ontoggle=()=>{
         if(details.isConnected) this.expanded=details.open;
       };
     }

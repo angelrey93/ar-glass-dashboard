@@ -20,11 +20,17 @@
 | Energia | Totali del periodo per kWh e/o euro, dispositivi opzionali; [guida energia](ENERGY.md). |
 | Sicurezza | Un allarme `alarm_control_panel.*` per la card Home. Il centro sicurezza può essere configurato separatamente per gli altri sensori. |
 | Citofono | Evento di chiamata o Ding, pulsante di apertura esplicito, audio facoltativo; [guida Ring](INTERCOM.md). |
-| Pulizia | Entità `vacuum.*`; funzioni avanzate dipendono dall'integrazione. |
+| Pulizia | Seleziona un robot `vacuum.*`. Apri **Entità del robot** per associare i controlli e i sensori facoltativi. |
 | Batterie | Centro automatico, verificare che le entità siano effettive batterie. |
 | Planimetria | Facoltativa; carica l'immagine o usa `/local/`, poi scegli e posiziona gli indicatori. [Guida](FLOORPLAN.md). |
 
 Se un dispositivo manca, cerca prima il suo nome in **Impostazioni → Dispositivi e servizi → Entità** di Home Assistant. Se è presente, apri una stanza in AR Glass e cerca per nome o ID. Se non ha un'area, puoi sceglierlo comunque. Le entità disabilitate o nascoste restano escluse. Se un registro non risponde, il configuratore usa quelli che sono disponibili e la ricerca manuale resta attiva.
+
+### Centro pulizia
+
+In **Impostazioni → Funzioni → Robot aspirapolvere**, scegli il robot e apri **Entità del robot**. Associa batteria, modalità di pulizia, quantità d’acqua, passaggi, intervallo di lavaggio, mappa e sensori di manutenzione o statistiche secondo le entità disponibili. L’elenco privilegia il dispositivo selezionato. Se l’integrazione assegna un’entità a un dispositivo diverso, usa **Mostra entità di altri dispositivi**.
+
+Salva da **Riepilogo** per aggiornare una dashboard già gestita. La Home mostra il nome del robot, lo stato e la batteria, se disponibile. Le zone Ecovacs sono facoltative: abilita l’opzione solo per un robot compatibile e verifica che la selezione delle aree corrisponda alla mappa reale.
 
 ### Planimetria visuale (v1.0.0-rc.2 e successive)
 
@@ -103,7 +109,7 @@ Se non usi la pagina Aria, imposta esplicitamente l'entità del sensore con l'ed
 5. **Features:** enable only the centers you want. Air, Security and Intercom fields are shown when those centers are enabled. Use Customize features or Full setup for extra options. Switching modes retains choices.
 6. **Review:** check selections and create the dashboard. A separate dashboard is the default destination. You can explicitly replace the guided setup card on a dedicated dashboard containing only that card. If saving fails, copy the proposed configuration to a new dashboard.
 
-Air: select distinct air-quality, humidity, PM2.5 and TVOC sensors. Energy: consult [ENERGY.md](ENERGY.md). Security: select an `alarm_control_panel.*`; available modes depend on capabilities, PIN is native and disarm always opens the native panel. Intercom: follow [INTERCOM.md](INTERCOM.md). Cleaning: `vacuum.*`. Batteries: check automatic detection. Floor plan: upload your image and visually place markers; see [guide](FLOORPLAN.md).
+Air: select distinct air-quality, humidity, PM2.5 and TVOC sensors. Energy: consult [ENERGY.md](ENERGY.md). Security: select an `alarm_control_panel.*`; available modes depend on capabilities, PIN is native and disarm always opens the native panel. Intercom: follow [INTERCOM.md](INTERCOM.md). Cleaning: select a `vacuum.*` and expand **Robot entities** to link the optional battery, cleaning modes, water, pass count, mop interval, maps, maintenance and statistics entities that your integration exposes. Use **Show entities from other devices** if the integration groups them separately. Save from **Review** to update an existing managed dashboard. Enable Ecovacs zones only for a compatible robot and verify the areas on the real map. Batteries: check automatic detection. Floor plan: upload your image and visually place markers; see [guide](FLOORPLAN.md).
 
 If a device is missing, first check **Settings → Devices & services → Entities** in Home Assistant. If the entity exists, open a room in AR Glass and search by name or ID. You can add entities without an area manually. Disabled or hidden entities remain excluded. If a registry is unavailable, the wizard uses the remaining registry data and manual search still works.
 

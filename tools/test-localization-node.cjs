@@ -286,6 +286,35 @@ const gather=e=>[e.textContent,...e.children.flatMap(gather)].join(' ');
   const adoption=Setup.buildConfig(imported,ui.h.states);
   const adopted=Manager.plan(Manager.settingsCard(adoption).managed_baseline,legacy,adoption,Manager.settingsCard(adoption));
   assert.equal(Manager.settingsCard(adopted).managed_version,1);
+  // Cleaning center settings reach both cards and adopt auxiliary entities configured manually.
+  const cleaning=Setup.buildConfig({...ui.targetModel(),features:{...ui.model.features,robot:true},
+    robot:'vacuum.demo',robotOptions:{water:'select.water',battery:'sensor.battery',map:'button.invalid'}},ui.h.states);
+  const robotCard=cfg=>cfg.views.find(v=>v.path==='pulizia').sections[0].cards[0];
+  const robotSummary=cfg=>cfg.views[0].sections.flatMap(s=>s.cards).find(c=>c.entity==='vacuum.demo');
+  assert.equal(robotCard(cleaning).water,'select.water');
+  assert.equal(robotCard(cleaning).map,undefined);
+  assert.equal(robotCard(cleaning).ecovacs_zones,false);
+  assert.equal(robotSummary(cleaning).battery,'sensor.battery');
+  const robotSettings=Manager.settingsCard(cleaning),robotLive=Manager.clone(cleaning);
+  robotCard(robotLive).work_mode='select.mode';
+  const robotManager=new Setup();
+  const priorPath=ctx.location;
+  const robotPath=robotSettings.managed_model.path;
+  ctx.location={pathname:'/'+robotPath+'/configurazione'};
+  robotManager.setConfig(robotSettings);
+  robotManager.hass={...ui.h,user:{is_admin:true},callWS:async req=>{
+    if(req.type==='lovelace/dashboards/list')return [{url_path:robotPath,mode:'storage'}];
+    if(req.type==='lovelace/config')return Manager.clone(robotLive);
+    return ui.h.callWS(req);
+  }};
+  await robotManager.startPromise;
+  assert.equal(robotManager.model.robotOptions.work_mode,'select.mode');
+  robotManager.model.robotOptions.active_map='select.map';
+  const robotNext=Setup.buildConfig(robotManager.targetModel(),ui.h.states);
+  const robotMerged=Manager.plan(robotManager.baseline,robotLive,robotNext,Manager.settingsCard(robotNext));
+  assert.equal(robotCard(robotMerged).work_mode,'select.mode');
+  assert.equal(robotCard(robotMerged).active_map,'select.map');
+  ctx.location=priorPath;
   // Actual managed save targets exactly the existing dashboard and rejects concurrent changes.
   const mgr=new Setup();const previousLocation=ctx.location;const path=oldSettings.managed_model.path;let saves=[],live=Manager.clone(original);
   ctx.location={pathname:'/'+path+'/configurazione',assign(){}};

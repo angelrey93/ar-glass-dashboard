@@ -6,6 +6,8 @@ The project remains independent and experimental until the real-device checks be
 
 ### Code review / Revisione codice
 
+- Verify robot setup, a working battery reading, cleaning options and active map on a real integration. / Verifica configurazione robot, lettura batteria, opzioni di pulizia e mappa attiva su un’integrazione reale.
+
 - Check source-to-bundle reproduction and syntax; run Node and browser regression tests. / Verifica build, sintassi e test.
 - Check security center and Home confirmation, native PIN/disarm, valid entity and capability checks, administrator-only wizard writes. / Allarmi, PIN, permessi, rifiuto comandi non validi.
 - Check local-only map URLs and cleanup of stale map requests/object URLs; confirm microphone use only on an explicit call and release after ending. / Mappe locali, gestione risorse, microfono.
