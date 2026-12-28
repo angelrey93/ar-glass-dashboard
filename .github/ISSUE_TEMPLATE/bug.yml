@@ -1,18 +1,48 @@
 name: Beta bug / Bug beta
 description: Report a reproducible issue / Segnala un problema riproducibile
 body:
-  - type: textarea
+  - type: input
     attributes:
-      label: Environment / Ambiente
-      description: Home Assistant version, browser, device, language, AR Glass version.
+      label: Home Assistant version / Versione HA
+      placeholder: "2026.12.x"
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: AR Glass Dashboard version / Versione AR Glass
+      placeholder: "v1.0.0-rc.5"
+    validations:
+      required: true
+  - type: dropdown
+    attributes:
+      label: Installation method / Metodo d'installazione
+      options:
+        - Marketplace (custom repository)
+        - HACS (custom repository)
+        - Manual
+        - Other / Altro
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Device, OS, browser or HA app, language / Dispositivo, sistema, browser o app HA, lingua
     validations:
       required: true
   - type: textarea
     attributes:
-      label: Steps / Passaggi
-      description: Describe steps, expected and actual result. Redact all private data.
+      label: Steps to reproduce / Passaggi per riprodurre
+      description: Explain the page/card and steps. Use a separate test dashboard, with non-critical devices.
     validations:
       required: true
+  - type: textarea
+    attributes:
+      label: Expected vs actual behavior / Risultato atteso ed effettivo
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Optional anonymized diagnostics / Diagnostica anonima facoltativa
+      description: Only counts-only summaries or redacted screenshots/log excerpts. Never include full dashboard backups, tokens or private URLs.
   - type: checkboxes
     attributes:
       label: Privacy

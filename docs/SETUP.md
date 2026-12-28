@@ -66,7 +66,7 @@ Espandi le categorie per vedere le segnalazioni locali e **Copia riepilogo anoni
 
 ### Collaudo release candidate
 
-Prima di passare alla 1.0 stabile, segui la [checklist](RELEASE-CHECKLIST.md). Mantieni la v0.9.0 o altra versione già collaudata sulla dashboard operativa; prova la candidata su una dashboard separata. Il backup della dashboard contiene ID e configurazione e non va condiviso pubblicamente.
+Prima di passare alla 1.0 stabile, segui la [checklist](RELEASE-CHECKLIST.md). Per provare una versione diversa da quella già in uso, utilizza preferibilmente un'istanza HA separata: la risorsa JavaScript è condivisa e cambiarla può influire anche sulle dashboard AR Glass operative. Non caricare due versioni dello stesso modulo. Il backup della dashboard contiene ID e configurazione e non va condiviso pubblicamente.
 
 ### Dashboard già esistente e aggiornamenti
 
@@ -133,7 +133,7 @@ Open **Settings → Home → Check saved dashboard**. This read-only audit check
 
 ### Release candidate testing
 
-Follow the [release checklist](RELEASE-CHECKLIST.md) before adopting 1.0 stable. Keep a previously tested release on the operational dashboard and test the candidate separately. Dashboard backups contain entity IDs and configuration; do not share them publicly.
+Follow the [release checklist](RELEASE-CHECKLIST.md) before adopting 1.0 stable. To test a different version while retaining a previously tested release, prefer a separate HA instance: the JS resource is shared by AR Glass dashboards and changing it can affect all existing installations on that instance. Do not load two versions of the module together. Dashboard backups contain entity IDs and configuration; do not share them publicly.
 
 ### Updating and editing existing dashboards
 

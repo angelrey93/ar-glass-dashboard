@@ -7,13 +7,24 @@
 
 A glass-style, customizable dashboard and card collection for Home Assistant.
 
-![Status: release candidate](https://img.shields.io/badge/status-release%20candidate-orange)
+[![Release: v1.0.0-rc.5](https://img.shields.io/badge/release-v1.0.0--rc.5-orange)](https://github.com/angelrey93/ar-glass-dashboard/releases/tag/v1.0.0-rc.5)
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue)
 ![Languages: IT EN](https://img.shields.io/badge/languages-IT%20%7C%20EN-7dd3fc)
-[![Support via PayPal](https://img.shields.io/badge/Support%20the%20project-PayPal-0070BA?logo=paypal&logoColor=white)](https://www.paypal.me/reitanoangelo)
 
 [English](#english) · [Italiano](#italiano) · [Quick start / Guida rapida](docs/SETUP.md) · [Ring Intercom](docs/INTERCOM.md) · [Energy / Energia](docs/ENERGY.md)
 </div>
+
+## At a glance / In breve
+
+**Free, MIT-licensed and independently developed.** AR Glass Dashboard combines a guided setup with 18 custom cards in one JavaScript module. It uses the devices already integrated into Home Assistant rather than a preconfigured household.
+
+**Gratuita, con licenza MIT.** Configurazione guidata, 18 card personalizzate in un unico modulo JavaScript e dispositivi della propria installazione Home Assistant.
+
+- [Latest release candidate v1.0.0-rc.5](https://github.com/angelrey93/ar-glass-dashboard/releases/tag/v1.0.0-rc.5)
+- [Install and configure / Installa e configura](docs/SETUP.md)
+- [Beta testing / Collaudo beta](docs/BETA-TEST.md) · [Report a bug / Segnala un problema](https://github.com/angelrey93/ar-glass-dashboard/issues/new?template=bug.yml)
+
+> **Testing notice / Avviso:** This is a release candidate, not a fully validated stable release. Use a separate test dashboard on a fresh installation or, for testing upgrades, preferably a separate Home Assistant instance. The JS module is a shared dashboard resource; changing its version can affect existing AR Glass dashboards. / È una release candidate, non una versione stabile collaudata. Usa una dashboard di prova per la prima installazione e preferibilmente un'istanza HA separata per testare gli aggiornamenti: cambiare il modulo condiviso può influire sulle dashboard AR Glass esistenti.
 
 ## Dashboard previews / Anteprime della dashboard
 
@@ -33,7 +44,7 @@ Anteprime illustrative basate sul design della dashboard, con entità e valori f
 
 ## English
 
-> **Release candidate v1.0.0-rc.4 (development branch).** Automated simulated checks passed. The complete real-device and multi-household test is pending. Start with a separate test dashboard and non-critical devices. The project is independent and not affiliated with Home Assistant, its Marketplace or HACS.
+> **Release candidate [v1.0.0-rc.5](https://github.com/angelrey93/ar-glass-dashboard/releases/tag/v1.0.0-rc.5).** [Automated checks](https://github.com/angelrey93/ar-glass-dashboard/actions/runs/52315811068) passed for the release commit. Complete real-device and multi-household testing is pending. Start with a separate test dashboard and non-critical devices. The project is independent and not affiliated with Home Assistant, its Marketplace or HACS.
 
 ### Features
 
@@ -71,10 +82,10 @@ This is a custom repository, not a listing in the default HACS catalog. See the 
 
 ### Manual installation
 
-1. Download `ar-glass-dashboard.js` from the repository at the [published release tag](https://github.com/angelrey93/ar-glass-dashboard/releases).
+1. Download [`ar-glass-dashboard.js` from the published RC5 tag](https://github.com/angelrey93/ar-glass-dashboard/blob/v1.0.0-rc.5/ar-glass-dashboard.js) using the raw/download option (the release has no standalone JS asset).
 2. Copy it to `/config/www/ar-glass-dashboard/ar-glass-dashboard.js` on Home Assistant (create the directory if needed).
 3. Open **Settings → Dashboards → Resources** (enable advanced mode in your profile if necessary).
-4. Add `/local/ar-glass-dashboard/ar-glass-dashboard.js?v=1.0.0-rc.4` as a **JavaScript module**. Reload the browser.
+4. Add `/local/ar-glass-dashboard/ar-glass-dashboard.js?v=1.0.0-rc.5` as a **JavaScript module**. Reload the browser.
 5. Update an older Universal installation by replacing its existing resource rather than loading both bundles. Existing card IDs remain compatible.
 
 ### Guided setup
@@ -87,7 +98,7 @@ This is a custom repository, not a listing in the default HACS catalog. See the 
 4. Select rooms, assign devices and choose which optional centers to include.
 5. Review the configuration and create the dashboard. An administrator is needed for automatic creation. If the wizard cannot save, copy its generated configuration to a new dashboard using the raw editor.
 6. In the Rooms step, search by entity or device name across all areas, including entities without an area. Use the area label to verify the match; only explicitly assigned controls are preselected.
-7. Open a room to access its dedicated page. Edit individual cards to select or change their entities. Existing dashboards and custom names remain unchanged.
+7. Open a room to access its dedicated page. Edit individual cards to select or change their entities. The default new-dashboard path leaves existing dashboard configurations untouched. Review the destination before saving.
 
 Since v0.7.0: the permanent Settings view allows editing generated dashboards, with local backup and conflict detection. Older compatible wizard dashboards can adopt it using the [setup guide](docs/SETUP.md#permanent-configuration-center-v070).
 
@@ -100,6 +111,8 @@ New in v1.0.0-rc.1: larger room icons and temperatures, Fahrenheit display suppo
 New in v1.0.0-rc.2: native image upload and visual marker placement in the floor plan editor and guided setup. [Floor plan guide](docs/FLOORPLAN.md).
 
 New in v1.0.0-rc.3: temperature markers can open a selected room; other markers keep the native entity panel. [Floor plan guide](docs/FLOORPLAN.md).
+
+New in v1.0.0-rc.4 and rc.5: safer separate-dashboard setup, improved entity discovery including unassigned devices, configurable robot entities and locale-aware cleaning statistics with up to two decimals. See [changelog](CHANGELOG.md).
 
 ### Requirements and dependencies
 
@@ -126,7 +139,7 @@ See [quick start and updates](docs/SETUP.md), [Ring Intercom](docs/INTERCOM.md),
 
 ## Italiano
 
-> **Release candidate v1.0.0-rc.4 (ramo di sviluppo).** I controlli automatici simulati sono riusciti. Il collaudo completo su dispositivi reali e abitazioni diverse è ancora da effettuare. Inizia con una dashboard di prova separata e dispositivi non critici. Progetto indipendente, non affiliato a Home Assistant, al suo Marketplace o a HACS.
+> **Release candidate [v1.0.0-rc.5](https://github.com/angelrey93/ar-glass-dashboard/releases/tag/v1.0.0-rc.5).** I [controlli automatici](https://github.com/angelrey93/ar-glass-dashboard/actions/runs/52315811068) sul commit della release sono riusciti. Il collaudo completo su dispositivi reali e abitazioni diverse è ancora da effettuare. Inizia con una dashboard di prova separata e dispositivi non critici. Progetto indipendente, non affiliato a Home Assistant, al suo Marketplace o a HACS.
 
 ### Funzioni
 
@@ -164,10 +177,10 @@ Il progetto è predisposto come repository personalizzato; non è ancora present
 
 ### Installazione manuale
 
-1. Scarica `ar-glass-dashboard.js` dal repository alla [versione pubblicata](https://github.com/angelrey93/ar-glass-dashboard/releases).
+1. Scarica [`ar-glass-dashboard.js` dal tag RC5 pubblicato](https://github.com/angelrey93/ar-glass-dashboard/blob/v1.0.0-rc.5/ar-glass-dashboard.js) con l’opzione raw/download (la release non ha un allegato JS separato).
 2. Copialo in `/config/www/ar-glass-dashboard/ar-glass-dashboard.js` (crea la cartella se mancante).
 3. In Home Assistant apri **Impostazioni → Dashboard → Risorse** (se necessario abilita la modalità avanzata nel profilo).
-4. Aggiungi `/local/ar-glass-dashboard/ar-glass-dashboard.js?v=1.0.0-rc.4` come **Modulo JavaScript**. Ricarica il browser.
+4. Aggiungi `/local/ar-glass-dashboard/ar-glass-dashboard.js?v=1.0.0-rc.5` come **Modulo JavaScript**. Ricarica il browser.
 5. Se possiedi una precedente installazione Universal, sostituisci la risorsa esistente. Gli ID tecnici delle card rimangono compatibili.
 
 ### Configurazione guidata
@@ -194,6 +207,8 @@ Novità v1.0.0-rc.2: caricamento immagini e posizionamento visuale degli indicat
 
 Novità v1.0.0-rc.3: gli indicatori temperatura possono aprire la stanza associata; gli altri mantengono il pannello nativo. [Guida planimetria](docs/FLOORPLAN.md).
 
+Novità v1.0.0-rc.4 e rc.5: configurazione con destinazione separata predefinita, ricerca migliorata anche per entità senza area, entità del robot configurabili e statistiche di pulizia con massimo due decimali localizzati. Vedi [changelog](CHANGELOG.md).
+
 ### Requisiti e dipendenze
 
 Per la dashboard base servono soltanto Home Assistant e il modulo JavaScript di AR Glass Dashboard. Si consiglia il Marketplace (Home Assistant 2026.11+) oppure HACS (versioni precedenti); resta disponibile l'installazione manuale. Non occorrono altre custom card. I dispositivi devono già essere integrati in Home Assistant. Fa eccezione il citofono audio facoltativo, che richiede WebRTC Camera/go2rtc compatibili e le relative autorizzazioni del browser.
@@ -216,6 +231,12 @@ Per la dashboard base servono soltanto Home Assistant e il modulo JavaScript di 
 - Prima verificare la sola visualizzazione e poi i comandi, soprattutto per riscaldamento, aperture e prese. Conservare un backup e non sostituire la dashboard operativa senza collaudo.
 
 [Configurazione e aggiornamenti](docs/SETUP.md) · [Citofono Ring](docs/INTERCOM.md) · [Vedi la checklist di collaudo](docs/BETA-TEST.md) · [Changelog](CHANGELOG.md) · [Sicurezza](SECURITY.md).
+
+## Feedback / Segnalazioni
+
+Please share your Home Assistant version, AR Glass version, installation method, device/browser and reproducible steps. Start with read-only checks and non-critical devices; never share private configuration, credentials or camera footage. [Bug report](https://github.com/angelrey93/ar-glass-dashboard/issues/new?template=bug.yml).
+
+Indica versione Home Assistant e AR Glass, metodo di installazione, dispositivo/browser e passaggi per riprodurre il problema. Prima verifica la sola lettura e dispositivi non critici, senza condividere configurazioni o dati privati.
 
 ## Development / Sviluppo
 

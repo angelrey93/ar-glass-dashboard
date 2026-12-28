@@ -1,7 +1,7 @@
 # Beta testing / Collaudo beta
 
 Do not test on a production/primary panel first. / Non testare subito sul pannello operativo.
-Keep a backup; use a separate dashboard. / Conserva un backup; usa una dashboard separata.
+Keep a backup; use a separate dashboard for first-time setup. On an existing AR Glass installation, prefer a separate HA instance for version testing: updating the shared JavaScript resource can affect all AR Glass dashboards. / Conserva un backup; usa una dashboard separata per la prima configurazione. Se AR Glass è già installata, prova nuove versioni preferibilmente su un'altra istanza HA: il modulo JavaScript è condiviso.
 
 | Check / Verifica | Pass criteria / Risultato atteso |
 |---|---|
