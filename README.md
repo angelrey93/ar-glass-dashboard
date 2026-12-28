@@ -28,12 +28,12 @@ A glass-style, customizable dashboard and card collection for Home Assistant.
 
 ## Dashboard previews / Anteprime della dashboard
 
-Illustrative mockups based on the dashboard's visual design, with fictional entities and values — not screenshots from a live installation.
-Anteprime illustrative basate sul design della dashboard, con entità e valori fittizi — non schermate di un impianto reale.
+The tablet preview is a privacy-edited dashboard screenshot with a fictional eight-area floor plan and demo readings. The smartphone previews are illustrative design mockups with fictional values. None are unmodified live-system screenshots.
+L'anteprima iPad è una schermata della dashboard modificata per la privacy, con planimetria fittizia a otto ambienti e letture dimostrative. Le anteprime smartphone sono mockup illustrativi con valori fittizi. Non sono screenshot immutati di un impianto reale.
 
 ### Tablet · Home
 
-<img src="assets/previews/tablet-home.webp" alt="AR Glass Dashboard tablet preview: home overview, energy metrics, room cards and example floor plan" width="100%">
+<img src="assets/previews/tablet-home.webp" alt="AR Glass Dashboard iPad demo: eight room cards, seven temperature markers, fictional floor plan, energy and home controls" width="100%">
 
 ### Smartphone · Home & room / Home e stanza
 
