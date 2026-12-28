@@ -1,8 +1,10 @@
 # Release candidate checklist / Checklist release candidate
 
-## v1.0.0-rc.4
+## v1.0.0-rc.5
 
 The project remains independent and experimental until the real-device checks below are completed. / Il progetto resta indipendente e sperimentale finché non vengono completate le prove reali.
+
+[RC5 release](https://github.com/angelrey93/ar-glass-dashboard/releases/tag/v1.0.0-rc.5) · [Automated workflow run: passed](https://github.com/angelrey93/ar-glass-dashboard/actions/runs/52315811068). These tests do not certify a real HA installation. / I test automatici non certificano un impianto HA reale.
 
 ### Code review / Revisione codice
 
@@ -34,8 +36,8 @@ Record HA version, installation type, browser/OS, result and anonymized diagnost
 
 ### Rollback / Ripristino
 
-Before changing version, back up raw dashboard configuration locally and record the working resource/version. Reinstall the previous tested version via its installation method (or replace the manual JS module), update the resource cache parameter if manual, reload, and confirm the native HA controls work. Restore the configuration backup through HA's raw editor only if needed. Do not remove unrelated resources or share backup contents.
+A separate dashboard isolates configuration, not the shared JavaScript module. Use a separate HA instance for version comparison when possible. Before changing version, back up raw dashboard configuration locally and record the working resource/version. Reinstall the previous tested version via its installation method (or replace the manual JS module), update the resource cache parameter if manual, reload, and confirm the native HA controls work. Restore the configuration backup through HA's raw editor only if needed. Do not remove unrelated resources or share backup contents.
 
-Prima di aggiornare, esporta la configurazione grezza e annota la risorsa/versione funzionante. Reinstalla la versione precedente col metodo usato, ricarica completamente il browser e verifica i controlli nativi. Ripristina la configurazione grezza solo se necessario. Non rimuovere risorse di altri progetti e non condividere il backup.
+Una dashboard separata isola la configurazione, non il modulo JavaScript condiviso. Per confrontare versioni usa, quando possibile, un'istanza HA separata. Prima di aggiornare, esporta la configurazione grezza e annota la risorsa/versione funzionante. Reinstalla la versione precedente col metodo usato, ricarica completamente il browser e verifica i controlli nativi. Ripristina la configurazione grezza solo se necessario. Non rimuovere risorse di altri progetti e non condividere il backup.
 
 Do not mark 1.0 stable until the above real-device evidence is adequate. / Non contrassegnare la 1.0 come stabile finché non ci sono prove reali sufficienti.

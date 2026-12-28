@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v1.0.0-rc.5 — Cleaning statistic formatting
 
 - Format cleaning statistics using the dashboard locale and at most two decimal places. Preserve sensor units and omit redundant trailing zeros.
 
